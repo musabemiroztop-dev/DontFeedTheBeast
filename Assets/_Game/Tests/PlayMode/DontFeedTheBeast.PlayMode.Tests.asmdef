@@ -1,0 +1,4 @@
+{
+  "name": "DontFeedTheBeast.PlayMode.Tests",
+  "optionalUnityReferences": ["TestAssemblies"]
+}
