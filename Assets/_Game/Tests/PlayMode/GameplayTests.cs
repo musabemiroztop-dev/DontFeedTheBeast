@@ -1,4 +1,6 @@
 using System.Collections;
+using DontFeedTheBeast.Core;
+using DontFeedTheBeast.Player;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,16 +15,21 @@ namespace DontFeedTheBeast.Tests
         private const string ScenePath = "Assets/_Game/Scenes/Gameplay.unity";
         private Keyboard keyboard;
         private InputSettings.BackgroundBehavior originalBackgroundBehavior;
+        private float originalMaximumDeltaTime;
 #if UNITY_EDITOR
         private InputSettings.EditorInputBehaviorInPlayMode originalEditorInputBehavior;
 #endif
         private Scene scene;
         private Transform player;
         private Camera camera;
+        private GameClock clock;
+        private PlayerDodge dodge;
 
         [UnitySetUp]
         public IEnumerator LoadGameplay()
         {
+            originalMaximumDeltaTime = Time.maximumDeltaTime;
+            Time.maximumDeltaTime = 0.05f;
             originalBackgroundBehavior = InputSystem.settings.backgroundBehavior;
 #if UNITY_EDITOR
             originalEditorInputBehavior = InputSystem.settings.editorInputBehaviorInPlayMode;
@@ -39,10 +46,15 @@ namespace DontFeedTheBeast.Tests
                     player = controller.transform;
                 if (root.TryGetComponent(out Camera sceneCamera))
                     camera = sceneCamera;
+                if (root.TryGetComponent(out GameClock sceneClock))
+                    clock = sceneClock;
             }
 
             Assert.That(player, Is.Not.Null);
             Assert.That(camera, Is.Not.Null);
+            Assert.That(clock, Is.Not.Null);
+            dodge = player.GetComponent<PlayerDodge>();
+            Assert.That(dodge, Is.Not.Null);
             yield return null;
         }
 
@@ -54,11 +66,14 @@ namespace DontFeedTheBeast.Tests
             if (keyboard != null)
                 InputSystem.RemoveDevice(keyboard);
             InputSystem.settings.backgroundBehavior = originalBackgroundBehavior;
+            Time.maximumDeltaTime = originalMaximumDeltaTime;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = originalEditorInputBehavior;
 #endif
             player = null;
             camera = null;
+            clock = null;
+            dodge = null;
         }
 
         [UnityTest]
@@ -178,6 +193,181 @@ namespace DontFeedTheBeast.Tests
             Assert.That(stopped.z, Is.InRange(11f, 12f));
             yield return new WaitForSeconds(0.35f);
             Assert.That(Horizontal(player.position - stopped).magnitude, Is.LessThan(0.1f));
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeUsesFacingAndRequiresANewPressAfterCooldown()
+        {
+            int starts = 0;
+            double firstStart = -1d;
+            double latestStart = -1d;
+            Vector3 reportedDirection = Vector3.zero;
+            dodge.DodgeStarted += (time, direction) =>
+            {
+                if (starts == 0)
+                    firstStart = time;
+                starts++;
+                latestStart = time;
+                reportedDirection = direction;
+            };
+
+            Vector3 initialPosition = player.position;
+            Vector3 initialFacing = player.forward;
+            SetKeys(Key.Space);
+            yield return new WaitForSeconds(0.3f);
+            Vector3 displacement = Horizontal(player.position - initialPosition);
+            Assert.That(starts, Is.EqualTo(1));
+            Assert.That(displacement.magnitude, Is.EqualTo(2.64f).Within(0.08f));
+            Assert.That(Vector3.Dot(displacement.normalized, initialFacing), Is.GreaterThan(0.99f));
+            Assert.That(Vector3.Dot(reportedDirection, initialFacing), Is.GreaterThan(0.99f));
+            Assert.That(player.position.y, Is.EqualTo(initialPosition.y).Within(0.1f));
+            Assert.That(dodge.EnergyCost, Is.EqualTo(18f));
+            Assert.That(dodge.CooldownRemaining, Is.EqualTo(1.5f).Within(0.15f));
+
+            SetKeys();
+            yield return null;
+            SetKeys(Key.Space);
+            yield return new WaitForSeconds(0.12f);
+            Assert.That(starts, Is.EqualTo(1));
+            yield return new WaitForSeconds(1.65f);
+            Assert.That(dodge.CooldownRemaining, Is.Zero);
+            Assert.That(starts, Is.EqualTo(1), "Held Space must not replay a rejected press.");
+
+            SetKeys();
+            yield return null;
+            SetKeys(Key.Space);
+            yield return null;
+            Assert.That(starts, Is.EqualTo(2));
+            Assert.That(latestStart - firstStart, Is.GreaterThanOrEqualTo(1.8d));
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeLocksCameraRelativeInputDirectionAndKeepsFeetGrounded()
+        {
+            Vector3 start = player.position;
+            Vector3 right = Horizontal(camera.transform.right).normalized;
+            SetKeys(Key.D, Key.Space);
+            yield return new WaitForSeconds(0.06f);
+            Assert.That(dodge.IsDodging, Is.True);
+            SetKeys(Key.A, Key.Space);
+            yield return new WaitForSeconds(0.08f);
+
+            Vector3 displacement = Horizontal(player.position - start);
+            Assert.That(displacement.magnitude, Is.GreaterThan(1.2f));
+            Assert.That(Vector3.Dot(displacement.normalized, right), Is.GreaterThan(0.99f));
+            Assert.That(Vector3.Dot(dodge.Direction, right), Is.GreaterThan(0.99f));
+            Assert.That(player.position.y, Is.EqualTo(start.y).Within(0.1f));
+        }
+
+        [UnityTest]
+        public IEnumerator DodgeCollidesWithCounterAndArenaWall()
+        {
+            PlacePlayer(new Vector3(2.35f, 0.035f, 2.35f));
+            SetKeys(Key.W, Key.Space);
+            yield return new WaitForSeconds(0.08f);
+            SetKeys();
+            yield return new WaitForSeconds(0.24f);
+            Assert.That(player.position.x, Is.InRange(2.75f, 3.5f));
+            Assert.That(player.position.z, Is.InRange(2.75f, 3.5f));
+
+            yield return new WaitForSeconds(1.65f);
+            PlacePlayer(new Vector3(12.55f, 0.035f, 0f));
+            SetKeys(Key.W, Key.D, Key.Space);
+            yield return new WaitForSeconds(0.08f);
+            Assert.That(dodge.IsDodging, Is.True);
+            SetKeys();
+            yield return new WaitForSeconds(0.24f);
+            Assert.That(player.position.x, Is.InRange(13.05f, 14f));
+            Assert.That(player.position.y, Is.InRange(-0.06f, 0.08f));
+        }
+
+        [UnityTest]
+        public IEnumerator PauseFreezesClockPhysicsMovementAndAnActiveDodge()
+        {
+            SetKeys(Key.Space);
+            yield return new WaitForSeconds(0.06f);
+            Assert.That(dodge.IsDodging, Is.True);
+            clock.Pause();
+            Vector3 pausedPosition = player.position;
+            Vector3 pausedCameraPosition = camera.transform.position;
+            double pausedTime = clock.ElapsedTime;
+            double pausedPhysicsTime = Time.fixedTimeAsDouble;
+            float remaining = dodge.CooldownRemaining;
+
+            SetKeys(Key.W);
+            yield return new WaitForSecondsRealtime(0.3f);
+            Assert.That(clock.IsPaused, Is.True);
+            Assert.That(Time.timeScale, Is.Zero);
+            Assert.That(clock.ElapsedTime, Is.EqualTo(pausedTime));
+            Assert.That(Time.fixedTimeAsDouble, Is.EqualTo(pausedPhysicsTime));
+            Assert.That(player.position, Is.EqualTo(pausedPosition));
+            Assert.That(camera.transform.position, Is.EqualTo(pausedCameraPosition));
+            Assert.That(dodge.IsDodging, Is.True);
+            Assert.That(dodge.CooldownRemaining, Is.EqualTo(remaining));
+
+            SetKeys();
+            clock.Resume();
+            yield return new WaitForSeconds(0.25f);
+            Assert.That(clock.IsPaused, Is.False);
+            Assert.That(clock.ElapsedTime, Is.GreaterThan(pausedTime));
+            Assert.That(Time.fixedTimeAsDouble, Is.GreaterThan(pausedPhysicsTime));
+            Assert.That(dodge.IsDodging, Is.False);
+            Assert.That(dodge.CooldownRemaining, Is.LessThan(remaining));
+            Assert.That(Horizontal(player.position - pausedPosition).magnitude, Is.GreaterThan(0.8f));
+        }
+
+        [UnityTest]
+        public IEnumerator SpacePressedWhilePausedIsNotReplayedOnResume()
+        {
+            int starts = 0;
+            dodge.DodgeStarted += (_, _) => starts++;
+            Vector3 start = player.position;
+            clock.Pause();
+            SetKeys(Key.Space, Key.W);
+            yield return new WaitForSecondsRealtime(0.2f);
+            Assert.That(starts, Is.Zero);
+            Assert.That(player.position, Is.EqualTo(start));
+            Assert.That(dodge.CooldownRemaining, Is.Zero);
+
+            clock.Resume();
+            yield return new WaitForSeconds(0.2f);
+            Assert.That(starts, Is.Zero);
+            Assert.That(Horizontal(player.position - start).magnitude, Is.GreaterThan(0.4f));
+
+            SetKeys(Key.W);
+            yield return null;
+            SetKeys(Key.W, Key.Space);
+            yield return null;
+            Assert.That(starts, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator UnloadingPausedGameplayRestoresPreviousTimeScale()
+        {
+            float originalScale = Time.timeScale;
+            try
+            {
+                Time.timeScale = 0.65f;
+                clock.Pause();
+                clock.Pause();
+                Assert.That(Time.timeScale, Is.Zero);
+                yield return SceneManager.UnloadSceneAsync(scene);
+                Assert.That(Time.timeScale, Is.EqualTo(0.65f));
+            }
+            finally
+            {
+                if (clock != null)
+                    clock.Resume();
+                Time.timeScale = originalScale;
+            }
+        }
+
+        private void PlacePlayer(Vector3 position)
+        {
+            var controller = player.GetComponent<CharacterController>();
+            controller.enabled = false;
+            player.position = position;
+            controller.enabled = true;
         }
 
         private void SetKeys(params Key[] keys)

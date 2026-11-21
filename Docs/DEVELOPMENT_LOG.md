@@ -20,6 +20,14 @@
 - Unity 6000.3.29f1 ve Direct3D 11 ile EditMode 4/4, PlayMode 7/7 geçti. PlayMode gerçek Gameplay sahnesini yükledi. Tuşlar, çapraz hız, sprint, dönüş, duruş, tezgâh çarpışması, dört duvar ve güneybatı köşesindeki kamera kadrajı doğrulandı. Son koşuların Unity derleyici ve çalışma zamanı hata sayısı 0.
 - Yerel .NET Release testleri 7/7 geçti. Bu koşu Unity'den bağımsız olarak repo kontrollerini ve oyunla aynı C# hız hesabını test eder.
 
+## 22 Kasım 2026 · Aşama 1B
+
+- Issue #4 kapsamında `Gameplay` sahnesine `GameClock`, `Player` prefabına `PlayerDodge` eklendi. Mevcut Input System varlığı Space tuşunu `Player/Dodge` eylemine bağlar. Kaçınma, giriş varsa kamera düzlemindeki yönü, aksi halde karakterin bakış yönünü kilitler. Yürüyüş, sprint ve kaçınma aynı `CharacterController` üzerinden çarpışır.
+- Başlangıç ayarları 0,22 sn süre, 12 m/sn hız, en çok 2,64 m mesafe ve başlangıçtan itibaren 1,8 sn cooldown. Space basılı kalınca yeni kaçınma başlamaz. 18 enerji değeri Inspector'da yapılandırılır. Gelecekteki oyuncu sistemleri kaçınma iznini ve mesafe ölçeğini değiştirebilir. `DodgeStarted` başarılı başlangıcın simülasyon zamanını ve yönünü bildirir.
+- `GameClock` geçen simülasyon süresini ve kare adımını sunar. Duraklatma Unity `timeScale` değerini sıfırlayarak fizik, hareket, kamera ve cooldown süresini dondurur. Devam etme ve sahneden çıkma önceki zaman ölçeğini geri yükler. Duraklatılmışken basılan Space devam ederken işlenmez.
+- Unity 6000.3.29f1 ile EditMode 5/5, PlayMode 13/13 geçti. PlayMode, Gameplay sahnesini ve önceki WASD, sprint, kamera ve arena sınırı testlerini de çalıştırdı. Yerel .NET Release 10/10 geçti. Cooldown eşiği ve uzun karede kaçınma süresi aynı C# kaynağıyla ayrıca test edildi.
+- Gameplay sahnesi Unity Editor Game ekranında görsel olarak kontrol edildi. Aynı açık Editor oturumunda Test Runner, sanal Input System klavyesiyle PlayMode koşusunu 13/13 tamamladı. Console 0 hata ve 0 uyarı gösterdi.
+
 ## GitHub Issues için P0 sırası
 
 | Sıra | Issue | Kabul ölçütü |

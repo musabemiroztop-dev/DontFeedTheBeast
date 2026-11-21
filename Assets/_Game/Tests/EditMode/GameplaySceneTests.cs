@@ -23,5 +23,13 @@ namespace DontFeedTheBeast.Tests
             Assert.That(player, Is.Not.Null);
             Assert.That(player.GetComponent<CharacterController>(), Is.Not.Null);
         }
+
+        [Test]
+        public void PlayerPrefabIncludesDodge()
+        {
+            var player = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Player.prefab");
+            Assert.That(player, Is.Not.Null);
+            Assert.That(player.GetComponent("PlayerDodge"), Is.Not.Null);
+        }
     }
 }

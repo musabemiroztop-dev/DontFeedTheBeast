@@ -231,6 +231,7 @@ GameObject:
   - component: {fileID: 3214484537990326521}
   - component: {fileID: 2443726819908301285}
   - component: {fileID: 3012372454046715113}
+  - component: {fileID: 659847941561848620}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -293,11 +294,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Player.PlayerMovement
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   movementCamera: {fileID: 0}
+  gameClock: {fileID: 0}
   walkSpeed: 5.9
   sprintMultiplier: 1.25
   acceleration: 36
   deceleration: 28
   turnDegreesPerSecond: 900
+--- !u!114 &659847941561848620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947959699293575087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8269e3a36eec37a4e997abe8c6058c5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Player.PlayerDodge
+  duration: 0.22
+  speed: 12
+  maxDistance: 2.64
+  cooldown: 1.8
+  energyCost: 18
 --- !u!1 &2224824623332985984
 GameObject:
   m_ObjectHideFlags: 0
