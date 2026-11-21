@@ -13,5 +13,6 @@
   </ItemGroup>
   <ItemGroup>
     <AssemblyMetadata Include="RepositoryRoot" Value="$(MSBuildProjectDirectory)/../.." />
+    <Compile Include="../../Assets/_Game/Scripts/Player/PlayerSpeed.cs" Link="PlayerSpeed.cs" />
   </ItemGroup>
 </Project>

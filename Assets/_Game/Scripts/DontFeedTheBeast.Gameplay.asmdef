@@ -1,0 +1,4 @@
+{
+  "name": "DontFeedTheBeast.Gameplay",
+  "references": ["Unity.InputSystem"]
+}

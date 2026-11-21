@@ -12,6 +12,14 @@
 - Şablonun isteğe bağlı Unity AI Assistant paketi Package Manager ile çıkarıldı. Proje yerel olarak oluşturuldu.
 - Yerel .NET 2/2, Unity EditMode 2/2 ve PlayMode 1/1 geçti. Unity testleri aynı kaynakların geçici, başsız test kopyasında çalıştırıldı.
 
+## 22 Kasım 2026 · Aşama 1A
+
+- Kalıcı `Gameplay` sahnesi eklendi ve Build Profiles sahne listesinde ilk etkin sahne oldu. Büyük Açık Büfe'nin 28 × 24 m arenasında dört çarpışmalı duvar, üç tezgâh, değiştirilebilir 3D yer tutucular ve mevcut URP ile uyumlu malzeme ve ışıklandırma var. Sahne ve prefab sahipliği Issue #2'de kaydedildi.
+- `Player` prefabı mevcut Input System varlığındaki Move ve Sprint eylemlerini kullanır. WASD kamera düzleminde hareket ettirir. Çapraz giriş normalize edilir, iki Shift tuşu sprinti etkinleştirir ve oyuncu kademeli hızlanır, durur ve yön değiştirir. 60 kg başlangıç referansına 5,9 m/sn ve 1,25× sprint ayarlandı. Hareket bileşeni sonraki aşamalarda dışarıdan hız ölçeği ve sprint izni alabilir.
+- Perspektif kamera 48° eğim ve 45° yatay açıyla yumuşak takip eder. Takip sınırları oyuncuya arena köşelerinde kadraj payı bırakır. Kamera mesafesi ileride dışarıdan ölçeklenebilir.
+- Unity 6000.3.29f1 ve Direct3D 11 ile EditMode 4/4, PlayMode 7/7 geçti. PlayMode gerçek Gameplay sahnesini yükledi. Tuşlar, çapraz hız, sprint, dönüş, duruş, tezgâh çarpışması, dört duvar ve güneybatı köşesindeki kamera kadrajı doğrulandı. Son koşuların Unity derleyici ve çalışma zamanı hata sayısı 0.
+- Yerel .NET Release testleri 7/7 geçti. Bu koşu Unity'den bağımsız olarak repo kontrollerini ve oyunla aynı C# hız hesabını test eder.
+
 ## GitHub Issues için P0 sırası
 
 | Sıra | Issue | Kabul ölçütü |
