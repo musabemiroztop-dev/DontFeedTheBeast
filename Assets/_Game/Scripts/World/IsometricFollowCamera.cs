@@ -41,7 +41,7 @@ namespace DontFeedTheBeast.World
 
         private void LateUpdate()
         {
-            if (target == null)
+            if (target == null || Time.deltaTime <= 0f || Time.timeScale <= 0f)
                 return;
 
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
