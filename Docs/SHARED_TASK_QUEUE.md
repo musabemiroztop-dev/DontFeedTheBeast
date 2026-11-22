@@ -22,8 +22,8 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 03 | 1B · Kaçınma, cooldown ve GameClock | COMPLETED | [#4](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/4) | [#5](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/5) | — | Aşama 1A |
 | 04 | 2A · PlayerStats ve oyuncu kaynakları | COMPLETED | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | [#9](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/9) | — | Aşama 1B tamamlandı |
 | 05 | 2B · Oyuncu yetenekleri ve HUD | COMPLETED | [#10](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/10) | [#11](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/11) | — | Aşama 2A kaynakları tamamlandı |
-| 06 | 3 · Arena ve yedi yemek | READY | — | — | — | Aşama 2A kaynakları ve Aşama 2B yetenekleri tamamlandı |
-| 07 | 4 · Q-Learning ve saldırı kaydı | BLOCKED | — | — | — | Aşama 3 birleşmesi bekleniyor. Durum girdileri için Aşama 1B–3 kullanılır. |
+| 06 | 3 · Arena ve yedi yemek | COMPLETED | [#12](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/12) | — | — | Aşama 2A kaynakları ve Aşama 2B yetenekleri tamamlandı |
+| 07 | 4 · Q-Learning ve saldırı kaydı | READY | — | — | — | Aşama 3 tamamlandı. Durum girdileri için Aşama 1B–3 kullanılır. |
 | 08 | 5 · Lokmacı ve A1/A2/A3 | BLOCKED | — | — | — | Aşama 4 politika ve saldırı sözleşmesi bekleniyor |
 | 09 | 6 · AI profilleri ve öğrenme kanıtı | BLOCKED | — | — | — | Aşama 5 gerçek saldırı sonuçları bekleniyor |
 | 10 | 7 · Ana menü, pause ve sonuç | BLOCKED | — | — | — | Aşama 6 profil başlangıçları ve kalıcı kayıt bekleniyor |
@@ -64,6 +64,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 
 - **Kapsam ve kabul.** Ekmek, Salata, Mercimek Çorbası, Hamburger, Pizza, Adana Kebap ve İskender Kebap, GDD'deki değer ve ömürlerle `FoodDefinition` olarak bulunur. Erişilebilir ve kotası olan spawn, süresi dolmadan uyarı, despawn ve toplama çalışır. Her `FoodInstanceID` etkilerini ve skoru bir kez uygular.
 - **Test.** Yedi veri kaydının GDD ile eşleşmesi, tekrarlı temasın ödülü yinelememesi, erişilemeyen alana spawn olmaması ve GameClock pause sırasında yemek ömrünün donması.
+- **Doğrulama.** Unity 6000.3.29f1 EditMode 24/24, PlayMode 35/35 ve yerel .NET Release 40/40 geçti. PlayMode gerçek Gameplay sahnesinde spawn, toplama, skor, kaynaklar, pause, despawn ve reseti doğruladı. Manuel Game View kontrolü incelemede yapılacak.
 
 ### 07 · Aşama 4 · Q-Learning ve saldırı kaydı
 

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc577fc9ff1ab72449541f484e523bb4, type: 3}
+  m_Name: hamburger
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Food.FoodDefinition
+  id: hamburger
+  displayName: Hamburger
+  points: 65
+  weightGain: 5.5
+  hungerRelief: 27
+  energyDelta: 0
+  lifetime: 28
+  model: {fileID: 5523701718773180375, guid: 526f8b4c2528ee141b2b94f1e41d2862, type: 3}
