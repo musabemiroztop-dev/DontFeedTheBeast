@@ -7,3 +7,13 @@
 - Unity varlıklarını Unity tarafından üretilen `.meta` dosyalarıyla birlikte taşı ve commit et. Force Text ve Visible Meta Files kullan. `Packages` ve `ProjectSettings` içeriğini takip et. Geçici ve üretilen klasörleri Git dışında tut.
 - Her özellik değişikliği ilgili testi ve gerçek çalıştırma kanıtını içermeli. Unity derlemesi ve EditMode/PlayMode sonuçlarını .NET CI sonuçlarından ayrı raporla.
 - GDD kaynaklarını koru. Teslim takibini ve kararları `Docs/DEVELOPMENT_LOG.md` içine yaz. Kullanıcı hesabı, lisans anahtarı ve erişim bilgilerini koda veya commit’e ekleme.
+
+## Ortak sıra ve görev sahipliği
+
+1. Her yeni oturum başında güncel `main` dalını, [ortak görev sırasını](Docs/SHARED_TASK_QUEUE.md) ve açık GitHub Issue/PR kayıtlarını kontrol et. Yeni geliştirmeye başlamadan önce yerel `main` dalını uzak `main` ile eşitle.
+2. [Ortak görev sırası](Docs/SHARED_TASK_QUEUE.md) iki geliştirici ve tüm yapay zekâ oturumları için tek resmî sıradır. Güncel GitHub kodu, Issue/PR kayıtları ve ortak sıra dosyası eski sohbetlerdeki planlardan önceliklidir.
+3. Görev sahipliği geçicidir. Müsait geliştirici sıradaki boş görevi üstlenebilir. Aynı anda yalnızca bir sıralı geliştirme işi aktif olur. Görev başkasının üzerindeyken veya PR'ı birleşme beklerken inceleme ve test yapılabilir.
+4. Sıradaki görevi üstlenirken ilgili Issue'yu kontrol et, kendi GitHub hesabına ata ve aktif üstlenmeyi Issue'ya kaydet. Tek sahibi ve olası çakışmayı [ekip protokolüne](Docs/TEAM_WORKFLOW.md) göre doğrula. Eşzamanlı taleplerde yalnız Issue'da açıkça kararlaştırılmış sahip ilerleyebilir.
+5. Her görev için eşitlenmiş `main` dalından ayrı bir feature branch aç. `main` dalına doğrudan geliştirme commit'i gönderme. İlgili testleri çalıştır, PR aç ve ekip incelemesini tamamla.
+6. İlgili PR `main` dalına birleştirilene ve ortak sıra dosyası yeni durumu gösterene kadar sonraki geliştirme görevine geçme. Birleştirilecek PR'da tamamlanan satırı, Issue/PR bağlantılarını ve sonraki görevin durumunu güncelle.
+7. Görev sırasını veya GDD kapsamını iki geliştiricinin onayıyla PR üzerinden değiştir. Başka geliştiricinin çalışmalarını, Unity varlıklarını ve yerel değişikliklerini koru. Mevcut bir işin düzeltilmesi gerekiyorsa ilgili Issue veya PR üzerinden anlaş.

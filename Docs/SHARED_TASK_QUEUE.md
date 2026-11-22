@@ -1,0 +1,93 @@
+# Ortak geliştirme sırası
+
+Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için tek resmî geliştirme sırasıdır. Kapsamı [ders GDD v1.0](Dont_Feed_The_Beast_BLM0364_Ders_Projesi_GDD_v1_0.md) belirler. [Tam oyun GDD v1.2](Dont_Feed_The_Beast_GDD_Tam_Oyun_v1_2_Gonderime_Hazir.md) tasarım referansıdır. Ders tesliminin P0 kabulü tamamlanmadan P1 veya P2 işi sıraya alınmaz. Sıra ya da kapsam değişikliği iki geliştiricinin onayıyla PR üzerinden yapılır.
+
+## Durumu okuma
+
+- `COMPLETED` ilgili PR'ın `main` dalına birleştirildiğini ve kabul kanıtının kaydedildiğini gösterir. Bağlı Issue birleştirme sonrası kapanır.
+- `READY` önkoşulları tamamlanmış ve üstlenilebilir tek sıradaki görevi gösterir. Güncel `main` kopyası ve açık Issue/PR kayıtları birlikte kontrol edilir.
+- `IN_PROGRESS` geçici sahibi Issue'da kayıtlı olan aktif işi gösterir. PR incelemesi de bu durumun içindedir.
+- `BLOCKED` önceki birleştirme veya belirli bir önkoşul bekleniyor demektir. Sebep bağımlılık sütununda ya da aktif işin Issue kaydında bulunur. Bekleyen sıranın üzerinden atlanmaz.
+
+`main` üzerindeki tablo birleştirmelerle güncellenir. Bir `READY` satırının Issue'sunda tek geçici sahip ve aktif üstlenme kaydı varsa işin fiilî durumu `IN_PROGRESS` olur. Açık PR incelemesinde de aynı sahiplik sürer. Birleştirmeye hazırlanan PR, kendi satırını `COMPLETED` ve önkoşulları karşılandıysa yalnız sonraki satırı `READY` yapar. Bu geçiş PR birleştirildiğinde yürürlüğe girer. Kayıtlar tutarsızsa [ekip protokolünü](TEAM_WORKFLOW.md) kullanın.
+
+`—` ayrı kayıt veya geçici sahip olmadığını gösterir. Issue bağlantısı boş olan görev üstlenilmeden önce ilgili Issue açılır ya da mevcut kayıt bağlanır. Görev tamamlandığında geçici sahiplik sona erer.
+
+## P0 tablosu
+
+| Sıra | Aşama | Durum | Issue | PR | Geçici sahip | Bağımlılık veya bekleme nedeni |
+|---:|---|---|---|---|---|---|
+| 01 | 0 · Unity ve repo altyapısı | COMPLETED | — | [#1](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/1) | — | Başlangıç |
+| 02 | 1A · Arena, hareket ve kamera | COMPLETED | [#2](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/2) | [#3](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/3) | — | Aşama 0 |
+| 03 | 1B · Kaçınma, cooldown ve GameClock | COMPLETED | [#4](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/4) | [#5](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/5) | — | Aşama 1A |
+| 04 | 2A · PlayerStats ve oyuncu kaynakları | READY | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | — | — | Aşama 1B tamamlandı |
+| 05 | 2B · Oyuncu yetenekleri ve HUD | BLOCKED | — | — | — | Aşama 2A kaynakları bekleniyor |
+| 06 | 3 · Arena ve yedi yemek | BLOCKED | — | — | — | Aşama 2B birleşmesi ve Aşama 2A kaynakları bekleniyor |
+| 07 | 4 · Q-Learning ve saldırı kaydı | BLOCKED | — | — | — | Aşama 3 birleşmesi bekleniyor. Durum girdileri için Aşama 1B–3 kullanılır. |
+| 08 | 5 · Lokmacı ve A1/A2/A3 | BLOCKED | — | — | — | Aşama 4 politika ve saldırı sözleşmesi bekleniyor |
+| 09 | 6 · AI profilleri ve öğrenme kanıtı | BLOCKED | — | — | — | Aşama 5 gerçek saldırı sonuçları bekleniyor |
+| 10 | 7 · Ana menü, pause ve sonuç | BLOCKED | — | — | — | Aşama 6 profil başlangıçları ve kalıcı kayıt bekleniyor |
+| 11 | 8 · Animasyon, olay sesleri ve müzik | BLOCKED | — | — | — | Aşama 7 tur akışı ve önceki aşamaların oyun olayları bekleniyor |
+| 12 | 9 · Teslim kontrolü ve yayın | BLOCKED | — | — | — | Aşama 0–8 P0 kabulü ve entegrasyonu bekleniyor |
+
+## Kapsam, kabul ve testler
+
+### 01 · Aşama 0 · Unity ve repo altyapısı
+
+- **Kapsam ve kabul.** Unity 6000.3.29f1, 3D URP, repo düzeni, Force Text, görünür `.meta` dosyaları, test altyapısı ve Project CI.
+- **Doğrulama.** PR #1 `4b12793` ile `main` dalına birleştirildi. PR'da yerel .NET 2/2, Unity EditMode 2/2, PlayMode 1/1 ve açılışta 0 Console hatası kayıtlı. Ayrı Issue kaydı yok. [Project CI](https://github.com/musabemiroztop-dev/DontFeedTheBeast/actions/runs/44923750438)
+
+### 02 · Aşama 1A · Arena, hareket ve kamera
+
+- **Kapsam ve kabul.** Kalıcı Gameplay sahnesi, URP arena, Player prefabı, kamera göreli WASD, 1,25× sprint, çapraz hız normalizasyonu, dönüş, duruş, tezgâh ve dört duvar çarpışması, köşede kamera takibi ve Build Profiles bağlantısı.
+- **Doğrulama.** PR #3 `31565b4` ile `main` dalına birleştirildi ve Issue #2 kapandı. Yerel .NET 7/7 ve Unity EditMode 4/4, PlayMode 7/7. [Project CI](https://github.com/musabemiroztop-dev/DontFeedTheBeast/actions/runs/44960456719)
+
+### 03 · Aşama 1B · Kaçınma, cooldown ve GameClock
+
+- **Kapsam ve kabul.** Space ile yönlü kaçınma, tek basış, 1,8 sn cooldown, çarpışma ve yere bağlılık. GameClock pause/resume, duraklatılmış Space girdisinin atılması ve sahne kapanınca zaman ölçeğinin geri yüklenmesi.
+- **Doğrulama.** PR #5 `3625abc` ile `main` dalına birleştirildi ve Issue #4 kapandı. Yerel .NET 10/10 ve Unity EditMode 5/5, PlayMode 13/13. Ekip manuel oynanış kontrolünü 7/7 olarak onayladı. [Project CI](https://github.com/musabemiroztop-dev/DontFeedTheBeast/actions/runs/44962966989)
+
+### 04 · Aşama 2A · PlayerStats ve oyuncu kaynakları
+
+- **Kapsam ve kabul.** `PlayerStats` kilo, açlık, enerji ve beş kalbin tek otoritesi olur. Başlangıç 60 kg, 20 açlık, 100 enerji ve 5 kalp. Kilo en az 10 kg olup üst sınır yoktur. Denge değerleri yapılandırılabilir. Kilo hızı etkiler, sprint ve kaçınma enerji tüketir, enerji bitince yürüyüş sürer.
+- **Test.** Unity EditMode/PlayMode ile zaman ölçeği, kaynak değişimi, doygun açlıkta kalp kaybı, hasar koruması, çift hasarın önlenmesi, 0 HP bildirimi ve önceki hareket testleri. Sahne dışı kaynak kuralları ortak C# kaynaklarıyla .NET CI'da doğrulanır.
+
+### 05 · Aşama 2B · Oyuncu yetenekleri ve HUD
+
+- **Kapsam ve kabul.** Her kiloda Omuz Atışı ve Space kaçınma. Belly Slam 40 kg'da açılır ve 37 kg altında kapanır. Shockwave 80 kg'da açılır ve 77 kg altında kapanır. Yetenekler enerji ve cooldown kullanır. HUD kilo, açlık, enerji, beş kalp, skor/süre ve Q/E/Space durumunu gösterir. Kilitli yeteneklerin nedeni okunabilir. En az üç kilo görünümü fark edilir.
+- **Test.** EditMode'da eşik geçişi ve enerji/cooldown kuralları. PlayMode'da basit hedefle etkiler, HUD olayları, üç kilo görünümü ve pause sırasında sayaçların durması. Lokmacı bağlantısı Aşama 5'te doğrulanır.
+
+### 06 · Aşama 3 · Arena ve yedi yemek
+
+- **Kapsam ve kabul.** Ekmek, Salata, Mercimek Çorbası, Hamburger, Pizza, Adana Kebap ve İskender Kebap, GDD'deki değer ve ömürlerle `FoodDefinition` olarak bulunur. Erişilebilir ve kotası olan spawn, süresi dolmadan uyarı, despawn ve toplama çalışır. Her `FoodInstanceID` etkilerini ve skoru bir kez uygular.
+- **Test.** Yedi veri kaydının GDD ile eşleşmesi, tekrarlı temasın ödülü yinelememesi, erişilemeyen alana spawn olmaması ve GameClock pause sırasında yemek ömrünün donması.
+
+### 07 · Aşama 4 · Q-Learning ve saldırı kaydı
+
+- **Kapsam ve kabul.** `StateEncoder`, `QLearningPolicy` ve `AttackAttemptTracker` ile 54 durum, 3 eylem ve 162 Q değeri korunur. Politika geçerli eylemler arasından seçer. Her `AttackID` tek sonuç ve tek öğrenme güncellemesi üretir.
+- **Test.** Saf C# .NET CI testlerinde durum kodlama, geçerli eylem maskesi, sabit Q değerleriyle seçim, güncelleme ve yinelenen `AttackID` reddi. Gerçek saldırı entegrasyonu Aşama 5'te doğrulanır.
+
+### 08 · Aşama 5 · Lokmacı ve A1/A2/A3
+
+- **Kapsam ve kabul.** Tek Lokmacı türü yaklaşır, hasar alır, ölür ve yeniden doğar. Politikaca seçilen A1 mermi, A2 alan bombası ve A3 hazırlık çizgisi ile ayrı aktif hasar hitbox'ı olan hücum uygulanır. Uyarı ile hasar alanı tutarlıdır. Oyuncu yetenekleri ve saldırı sonuçları ortak sağlık ve öğrenme akışına bağlanır.
+- **Test.** PlayMode'da her eylemin politikadan seçilmesi, isabet/kaçırma/kesilme, A3 hitbox hasarı, tek `AttackID` sonucu, canavar hasarı/ölümü/yeniden doğması ve pause sırasında saldırı sürelerinin donması.
+
+### 09 · Aşama 6 · AI profilleri ve öğrenme kanıtı
+
+- **Kapsam ve kabul.** Aynı politika sınıfı sıfır ve gerçek denemelerle ön eğitimli başlangıç sağlar. `pretrained_base` korunur. `untrained_personal` ve `pretrained_personal` ayrı, sürümlü kayıtlarda devam eder. Tur sırasında gözlemlenebilir öğrenme ve kontrollü karşılaştırma belgelenir.
+- **Test.** .NET/Unity ile eksik veya bozuk kayıt, model tabanının korunması, profillerin birbirini ezmemesi ve yeniden açınca öğrenmenin sürmesi. Eğitimden ayrı bir senaryoda durum, eylem, ödül ve güncelleme dağılımı raporlanır.
+
+### 10 · Aşama 7 · Ana menü, pause ve sonuç
+
+- **Kapsam ve kabul.** İki AI profili ana menüden seçilip açılır. ESC pause paneli devam, yeniden başlat ve ana menüyü destekler. 0 HP sonucu skor, süre, en yüksek kilo, yiyecek ve AI güncellemelerini gösterir. Yeniden başlatma turu sıfırlar ve kişisel öğrenme kaydını korur.
+- **Test.** PlayMode'da iki profil ve tam ekran akışı. Pause sırasında fizik, kaynaklar, yemek ömrü, saldırılar ve eğitim durur. Menüye dönüş veya yeniden başlatma zamanı normal hâline getirir.
+
+### 11 · Aşama 8 · Animasyon, olay sesleri ve müzik
+
+- **Kapsam ve kabul.** Oyuncu ve Lokmacı animasyonları ilgili oyun olaylarına ve isabet anlarına bağlıdır. Üç saldırının sesleri ayırt edilir. Yemek, hasar ve oyuncu yetenekleri olay sesi üretir. Döngüsel müzik, müzik/SFX ayarı ve varlık lisans kayıtları vardır.
+- **Test.** Unity PlayMode'da klip ve olay bağları. Görsel/işitsel oynanış kontrolünde üç saldırı işareti, oyuncu dönüşümleri, ses ayrımı, müzik döngüsü ve pause davranışı doğrulanır.
+
+### 12 · Aşama 9 · Teslim kontrolü ve yayın
+
+- **Kapsam ve kabul.** P0 kabul listesi ve Windows smoke testi. Herkese açık repo ve indirilebilir build, 2–5 dk açık video, en az iki gerçek ekran görüntülü README ve LinkedIn ekip gönderisi yayımlanır. İki geliştirici Ekampüs'e ayrı ayrı yalnız GitHub ve LinkedIn URL'lerini girer.
+- **Test.** Temiz Windows makinesinde tam tur, iki AI girişi ve yeniden başlatma. Açık repo/build/video/LinkedIn bağlantıları oturum kapalıyken doğrulanır. Her iki bireysel gönderimin kanıtı ekipçe teyit edilir.
