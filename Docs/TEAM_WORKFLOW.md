@@ -7,12 +7,41 @@
 3. Unity Hub’da `ProjectSettings/ProjectVersion.txt` dosyasındaki tam Editör sürümünü kurun. Hub’da **Projects > Add > Add project from disk** ile klonladığınız klasörü seçin. İlk paket içe aktarımının bitmesini bekleyin.
 4. Codex’te aynı klasörü açın. Issue bağlantısını, kabul kriterini ve değiştireceğiniz varlıkları verin. Örnek istek “Bu Issue için main’den dal aç, kabul kriterini uygula, ilgili testleri çalıştır ve PR hazırla.”
 
-## Sıradaki işi üstlenme
+## Oturum başında Git eşitleme
 
-1. Açık P0 Issue’ları öncelik sırasıyla inceleyin. Bağımlılığı tamamlanmış, boşta olan işi kendi hesabınıza atayın. Hangi sahne veya prefabı düzenleyeceğinizi Issue’da yazın.
-2. Temiz bir çalışma ağacında `git switch main` ve `git pull --ff-only` çalıştırın. `git switch -c feat/kisa-gorev-adi` ile dalı açın.
-3. İlgili testleri çalıştırın. `git status` ile değişenleri kontrol edin ve yeni Unity varlıklarının `.meta` dosyalarını da ekleyin. Commit sonrası `git push -u origin HEAD` ile dalı gönderin.
-4. GitHub’da `main` hedefli PR açın. Kapsamı, Issue numarasını, gerçek test sonuçlarını, varsa görsel kanıtı ve entegrasyon adımını yazın. Diğer üye incelemeye hazır olduğunda gözden geçirsin. Açık yorumlar, ilgili testler ve CI durumunu birleştirmeden önce kontrol edin.
+1. `git status --short --branch` ve `git remote -v` ile dalı, çalışma ağacını ve `origin` adresini kontrol edin. Yerel değişiklikler varsa önce hangi işe ait olduklarını belirleyin ve mevcut dalda veya doğrulanmış bir yedekte koruyun. Temiz olmayan ya da kime ait olduğu belirsiz bir çalışma ağacında dal değiştirmeyin.
+2. Temiz çalışma ağacında `git fetch origin`, `git switch main` ve `git pull --ff-only origin main` çalıştırın. `git rev-parse main origin/main` iki eşit SHA göstermeli. İleri sarma mümkün değilse yerel geçmişi koruyun ve uyuşmazlığı birlikte çözün.
+3. Eşitlenen `main` üzerindeki [ortak görev sırasını](SHARED_TASK_QUEUE.md), açık Issue'ları ve PR'ları okuyun. Yeni iş, mevcut işi sürdürme, inceleme veya test kararını bu kayıtlara göre verin. Başka üyenin işi açıkken veya önceki işin PR'ı birleşmemişken sıra ilerlemez.
+4. Üstlenme onaylandıysa ayrı dalı güncel `main` üzerinden açın. Kendi devam eden işinize dönüyorsanız Issue'daki mevcut dalı kullanın ve `main` güncellemelerini o dalın çalışmasını koruyarak alın.
+
+## Üstlenme ve eşzamanlı talepler
+
+1. Sıradaki aday, bağımlılıkları birleşmiş ilk tamamlanmamış satırdır. Satır `READY` olmalı. Issue bağlantısını açın veya yoksa önce açık kayıtlarda aynı işi arayın. Bir Issue oluşturmanız gerekirse açtıktan sonra yeniden arayın. Yinelenen kayıt varsa ekip tek Issue üzerinde anlaşana kadar kodlamayı bekletin.
+2. Issue'nun açık olduğunu, atanan kişi ve üstlenme kayıtlarını, bağlı açık PR'ları yeniden kontrol edin. Başka üye atanmışsa veya aktif üstlenme kaydı varsa yalnız inceleme ve test yapabilirsiniz. Sahiplik bu görevle sınırlıdır.
+3. Boş Issue'da kendi hesabınızı atananlara ekleyin ve yorumda `IN_PROGRESS`, aşama, GitHub kullanıcı adı, kullanılacak dal ve dokunulacak sahne/prefab yollarını yazın. Atanmış kullanıcıların tamamını değiştiren bir işlemle başka bir atamayı kaldırmayın.
+4. Dal açıp çalışmaya başlamadan önce Issue'yu GitHub'dan tekrar okuyun. Yalnız kendi hesabınız atanmış olmalı ve çakışan üstlenme kaydı bulunmamalı. İki talep, iki atama veya farklı sahip kayıtları görülürse iki taraf da geliştirmeyi durdurur ve çalışmalarını korur. İki geliştirici aynı Issue yorumları üzerinde geçici sahibi açıkça kararlaştırır. Atamalar anlaşmaya göre düzeltilir ve tek sahip yeniden doğrulanır. Sadece o kişi ilerler.
+5. Devam eden bir işin sahibi değişirse iki geliştirici devri aynı Issue'da onaylar. Yeni sahibin hesabı, devraldığı dal/PR, son test durumu ve açık işler yazılır. Böylece devir aynı görevi ve mevcut çalışmayı korur.
+
+## Görevin yaşam döngüsü
+
+**READY → IN_PROGRESS → PR REVIEW → MERGED / COMPLETED → NEXT READY**
+
+| Adım | Ekip kaydı |
+|---|---|
+| READY | Güncel `main` tablosu sıradaki satırı gösterir. Açık GitHub kayıtları satırın henüz üstlenilmediğini doğrular. |
+| IN_PROGRESS | Issue ataması ve üstlenme yorumu canlı durumu gösterir. `main` tablosunda son birleştirmede yayımlanan durum görünür. Bir görev engellenirse sebebi Issue'ya yazılır ve sıra ilerlemez. |
+| PR REVIEW | Issue yorumuna PR bağlantısı ve `PR REVIEW` yazılır. Görev bu sürede aktif kalır ve aynı geçici sahibin üzerindedir. Diğer geliştirici inceleyebilir ve test edebilir. |
+| MERGED / COMPLETED | İlgili PR `main` dalına birleştirilir. PR'daki sıra dosyası güncellemesi tamamlanan satırı `COMPLETED` yapar, geçici sahipliği kaldırır ve Issue/PR ile test kanıtını kaydeder. Bağlı Issue'nun kapandığı doğrulanır. |
+| NEXT READY | Birleştirilen sıra dosyasında yalnız sıradaki satır `READY` olur. Önkoşulu eksikse `BLOCKED` ve bekleme sebebi yazılır. Diğer geliştirici güncel `main` dalını çekerek devam eder. |
+
+İşin tamamlanma kaydı ve sıradaki satır değişikliği aynı geliştirme PR'ında olmalıdır. PR adresi ilk açılıştan sonra satıra eklenebilir. GitHub Issue/PR kaydı ile `main` tablosu çelişirse yeni geliştirme bekler. Ekip kayıtları doğrular ve dosya düzeltmesini PR üzerinden geçirir. Sıra ve GDD kapsamı değişikliği için iki geliştiricinin onayı alınır.
+
+## Gün sonu ve görev devri
+
+- Aktif iş tamamlanmadıysa Issue'ya dalı, son doğrulanan commit'i, geçen ve bekleyen testleri, değişen Unity varlıklarını, engeli ve sonraki somut adımı yazın. Gün sonu kaydı sahipliği bırakmaz.
+- Bitirirken `git status` ile kapsamı kontrol edin. İlgili `.meta` dosyalarını dahil edip commit ve push yapın. `main` hedefli PR'da kapsamı, Issue numarasını, gerçek test ve CI kanıtını, varsa görsel kanıtı ve entegrasyon adımını yazın. Issue kapanışı için PR açıklamasına `Closes #<Issue>` koyun.
+- İnceleyen kişi birleştirmeden önce gerçek test sonuçlarını, CI'yı, açık inceleme itirazlarını, tamamlanan satırın kayıtlarını ve sıradaki tek satırın durumunu kontrol eder. Birleşmeden sonra PR'ın `main` üzerinde olduğunu ve Issue'nun kapandığını doğrular. Gerekirse doğrulanmış merge bağlantısını Issue'ya ekleyip kapatır.
+- Yeni geliştirici işe başlarken yalnız güncel `main`, ortak sıra ve GitHub kayıtlarını kullanarak neyin bittiğini, hangi testlerin geçtiğini ve sırada ne olduğunu görebilmelidir.
 
 ## Unity’de aynı anda çalışmak
 

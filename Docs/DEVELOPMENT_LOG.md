@@ -28,18 +28,7 @@
 - Unity 6000.3.29f1 ile EditMode 5/5, PlayMode 13/13 geçti. PlayMode, Gameplay sahnesini ve önceki WASD, sprint, kamera ve arena sınırı testlerini de çalıştırdı. Yerel .NET Release 10/10 geçti. Cooldown eşiği ve uzun karede kaçınma süresi aynı C# kaynağıyla ayrıca test edildi.
 - Gameplay sahnesi Unity Editor Game ekranında görsel olarak kontrol edildi. Aynı açık Editor oturumunda Test Runner, sanal Input System klavyesiyle PlayMode koşusunu 13/13 tamamladı. Console 0 hata ve 0 uyarı gösterdi.
 
-## GitHub Issues için P0 sırası
+## 22 Kasım 2026 · Ortak geliştirme sırası
 
-| Sıra | Issue | Kabul ölçütü |
-|---|---|---|
-| 1 | Oyuncu hareketi, izometrik kamera ve oyun saati | Hareket, sprint, kaçınma ve kamera çalışır. Saat duraklatma testini geçer. |
-| 2 | Oyuncu kaynakları, yetenekler ve HUD | Kilo, açlık, enerji, beş kalp ve yetenek eşikleri GDD’ye göre çalışır. HUD değişimleri gösterir. |
-| 3 | Arena ve yedi yemek | Yedi doğru tanım, güvenli spawn/despawn ve aynı yemeğe tek ödül. |
-| 4 | Q-Learning ve saldırı kaydı | 54 durum, üç eylem, 162 Q değeri, model seçimi ve AttackID başına tek sonuç. Saf C# testleri CI’da çalışır. |
-| 5 | Lokmacı ve üç saldırı | A1 mermi, A2 alan bombası, A3 hasarlı hitbox. Üçünün de uyarısı, hasarı ve öğrenme bağlantısı PlayMode’da doğrulanır. |
-| 6 | AI profilleri ve öğrenme kanıtı | Sıfır ve ön eğitimli girişler, ayrı kalıcı kayıtlar, korunmuş temel model ve gözlemlenebilir güncellemeler. |
-| 7 | Ana menü, pause ve sonuç | İki AI girişi çalışır. Pause süreleri dondurur. Oyun sonu, skor, tekrar deneme ve menüye dönüş doğrulanır. |
-| 8 | Animasyon, olay sesleri ve müzik | Oyuncu ve Lokmacı animasyonları, üç ayrı saldırı SFX’i, yeme/hasar/yetenek sesleri ve döngüsel BGM doğrulanır. |
-| 9 | Teslim kontrolü ve yayın | Windows smoke testi, herkese açık repo ve build, 2–5 dk video, README’de iki ekran görüntüsü, LinkedIn ve iki ayrı Ekampüs gönderimi. |
-
-P0 tamamlanıp testleri geçene kadar P1 ve tam oyun özellikleri bekler. Issue’lar bu tablodan açılabilir ve bağımlılıklar tamamlandıkça ekip üyeleri tarafından üstlenilir.
+- P0 görev sırası ve güncel görev durumları [ortak sıra dosyasında](SHARED_TASK_QUEUE.md) tutulur. Üstlenme, inceleme ve devir kuralları [ekip iş akışındadır](TEAM_WORKFLOW.md).
+- Aşama 0, 1A ve 1B'nin `main` dalına birleştirildiği GitHub'da doğrulandı. Sonraki P0 işinde kaynak çekirdeği Aşama 2A, yetenekler ve HUD Aşama 2B olarak sıralandı. Aşama 2A Issue'su atanmadan açıldı. [Altyapı Issue #6](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/6) · [Aşama 2A Issue #7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7)
