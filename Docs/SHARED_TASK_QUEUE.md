@@ -21,8 +21,8 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 02 | 1A · Arena, hareket ve kamera | COMPLETED | [#2](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/2) | [#3](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/3) | — | Aşama 0 |
 | 03 | 1B · Kaçınma, cooldown ve GameClock | COMPLETED | [#4](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/4) | [#5](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/5) | — | Aşama 1A |
 | 04 | 2A · PlayerStats ve oyuncu kaynakları | COMPLETED | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | [#9](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/9) | — | Aşama 1B tamamlandı |
-| 05 | 2B · Oyuncu yetenekleri ve HUD | READY | — | — | — | Aşama 2A kaynakları tamamlandı |
-| 06 | 3 · Arena ve yedi yemek | BLOCKED | — | — | — | Aşama 2B birleşmesi ve Aşama 2A kaynakları bekleniyor |
+| 05 | 2B · Oyuncu yetenekleri ve HUD | COMPLETED | [#10](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/10) | [#11](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/11) | — | Aşama 2A kaynakları tamamlandı |
+| 06 | 3 · Arena ve yedi yemek | READY | — | — | — | Aşama 2A kaynakları ve Aşama 2B yetenekleri tamamlandı |
 | 07 | 4 · Q-Learning ve saldırı kaydı | BLOCKED | — | — | — | Aşama 3 birleşmesi bekleniyor. Durum girdileri için Aşama 1B–3 kullanılır. |
 | 08 | 5 · Lokmacı ve A1/A2/A3 | BLOCKED | — | — | — | Aşama 4 politika ve saldırı sözleşmesi bekleniyor |
 | 09 | 6 · AI profilleri ve öğrenme kanıtı | BLOCKED | — | — | — | Aşama 5 gerçek saldırı sonuçları bekleniyor |
@@ -55,8 +55,10 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 
 ### 05 · Aşama 2B · Oyuncu yetenekleri ve HUD
 
-- **Kapsam ve kabul.** Her kiloda Omuz Atışı ve Space kaçınma. Belly Slam 40 kg'da açılır ve 37 kg altında kapanır. Shockwave 80 kg'da açılır ve 77 kg altında kapanır. Yetenekler enerji ve cooldown kullanır. HUD kilo, açlık, enerji, beş kalp, skor/süre ve Q/E/Space durumunu gösterir. Kilitli yeteneklerin nedeni okunabilir. En az üç kilo görünümü fark edilir.
-- **Test.** EditMode'da eşik geçişi ve enerji/cooldown kuralları. PlayMode'da basit hedefle etkiler, HUD olayları, üç kilo görünümü ve pause sırasında sayaçların durması. Lokmacı bağlantısı Aşama 5'te doğrulanır.
+- **Kapsam ve kabul.** Her kiloda Omuz Atışı ve Space kaçınma. Belly Slam 40 kg'da açılır ve 37 kg altında kapanır. Shockwave 80 kg'da açılır ve 77 kg altında kapanır. Yetenekler enerji ve cooldown kullanır. HUD kilo, açlık, enerji, beş kalp, skor, süre ve Sol Tık/Q/E/Space durumunu gösterir. Kilitli yetenekler gereken kiloyu gösterir. Şefin görünümü ağırlıkla sürekli değişir. En az üç genel form ayırt edilir.
+- **Test.** EditMode'da kesintisiz görsel büyüme ve prefab denetimi. .NET'te eşik ve cooldown kuralları. PlayMode'da Gameplay sahnesindeki hedefe hasar, itme ve sersemletme, HUD'un gerçek değerleri, 16–2.000 kg arası görsel değişim, duraklatma ve reset. Lokmacı bağlantısı Aşama 5'te doğrulanır.
+- **Doğrulama.** Unity EditMode 12/12, PlayMode 30/30, yerel .NET Release 32/32. Game View'da 16–2.000 kg örnekleri kaydedildi. Unity Console 0 hata ve 0 uyarı gösterdi.
+- [Görsel yön ve referanslar](VisualReferences/VISUAL_DIRECTION.md)
 
 ### 06 · Aşama 3 · Arena ve yedi yemek
 

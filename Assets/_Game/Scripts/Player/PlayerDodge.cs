@@ -32,13 +32,19 @@ namespace DontFeedTheBeast.Player
         {
             stats = GetComponent<PlayerStats>();
             if (stats != null)
+            {
                 stats.Died += timing.Reset;
+                stats.RunReset += timing.Reset;
+            }
         }
 
         private void OnDestroy()
         {
             if (stats != null)
+            {
                 stats.Died -= timing.Reset;
+                stats.RunReset -= timing.Reset;
+            }
         }
 
         public void SetDistanceScale(float scale)

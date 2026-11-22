@@ -87,6 +87,33 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "ShoulderBash",
+                    "type": "Button",
+                    "id": "619287c9-485b-4f14-9312-9bdf599750fe",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "BellySlam",
+                    "type": "Button",
+                    "id": "02fafce2-a104-4f0f-bc14-ebe63a005cb2",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Shockwave",
+                    "type": "Button",
+                    "id": "c7c43674-88ae-4798-aa27-f24d7c08a50d",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Dodge",
                     "type": "Button",
                     "id": "65453208-3da9-4e6a-9e22-418db0521807",
@@ -97,6 +124,50 @@
                 }
             ],
             "bindings": [
+                {
+                    "name": "",
+                    "id": "43fbc6f1-6364-4121-99bb-d8032ff6796f",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "ShoulderBash",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f7e106d5-5236-4d4d-92ee-066f0aa53a4f",
+                    "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "ShoulderBash",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e4665f64-05ce-48e5-8b94-56a62d02ad3f",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "BellySlam",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "510a009e-b4f6-4c21-91ab-462680534dd9",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Shockwave",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
                 {
                     "name": "",
                     "id": "978bfe49-cc26-4a3d-ab7b-7d7a29327403",

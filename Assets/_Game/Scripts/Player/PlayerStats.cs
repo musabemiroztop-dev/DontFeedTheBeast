@@ -24,6 +24,7 @@ namespace DontFeedTheBeast.Player
 
         public event Action<PlayerResourceSnapshot> ResourcesChanged;
         public event Action Died;
+        public event Action RunReset;
 
         private PlayerResources Resources => resources ??= new PlayerResources(
             balance != null ? balance.Rates : PlayerResourceRates.Default);
@@ -37,7 +38,9 @@ namespace DontFeedTheBeast.Player
             PlayerResourceSnapshot before = Current;
             Resources.Reset();
             activity = PlayerActivity.Resting;
+            gameClock?.MarkRunStart();
             PublishChanges(before);
+            RunReset?.Invoke();
         }
 
         public bool ApplyResourceDelta(double weightKg = 0d, double hunger = 0d, double energy = 0d)
@@ -104,7 +107,10 @@ namespace DontFeedTheBeast.Player
                 before.Energy != after.Energy || before.Health != after.Health)
                 ResourcesChanged?.Invoke(after);
             if (died)
+            {
+                gameClock?.MarkRunEnd();
                 Died?.Invoke();
+            }
         }
     }
 }

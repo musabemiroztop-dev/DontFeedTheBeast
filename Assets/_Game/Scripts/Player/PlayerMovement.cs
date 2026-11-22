@@ -50,6 +50,10 @@ namespace DontFeedTheBeast.Player
                 dodgeAction = inputActions.FindAction("Player/Dodge", throwIfNotFound: true).Clone();
                 dodgeAction.performed += RequestDodge;
             }
+            if (gameClock != null)
+                gameClock.Paused += ClearDodgeRequest;
+            if (stats != null)
+                stats.RunReset += ClearDodgeRequest;
         }
 
         private void OnEnable()
@@ -72,6 +76,10 @@ namespace DontFeedTheBeast.Player
 
         private void OnDestroy()
         {
+            if (gameClock != null)
+                gameClock.Paused -= ClearDodgeRequest;
+            if (stats != null)
+                stats.RunReset -= ClearDodgeRequest;
             move?.Dispose();
             sprint?.Dispose();
             if (dodgeAction != null)
@@ -81,9 +89,11 @@ namespace DontFeedTheBeast.Player
             }
         }
 
+        private void ClearDodgeRequest() => dodgeRequested = false;
+
         private void RequestDodge(InputAction.CallbackContext context)
         {
-            if (Time.timeScale > 0f && (gameClock == null || !gameClock.IsPaused))
+            if (GameClock.AcceptsInput(context.time))
                 dodgeRequested = true;
         }
 
