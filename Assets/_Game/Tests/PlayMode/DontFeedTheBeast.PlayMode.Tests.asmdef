@@ -1,5 +1,5 @@
 {
   "name": "DontFeedTheBeast.PlayMode.Tests",
-  "references": ["Unity.InputSystem", "DontFeedTheBeast.Gameplay"],
+  "references": ["Unity.InputSystem", "UnityEngine.UI", "DontFeedTheBeast.Gameplay"],
   "optionalUnityReferences": ["TestAssemblies"]
 }

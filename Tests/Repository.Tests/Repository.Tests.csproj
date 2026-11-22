@@ -17,5 +17,6 @@
     <Compile Include="../../Assets/_Game/Scripts/Player/DodgeTiming.cs" Link="DodgeTiming.cs" />
     <Compile Include="../../Assets/_Game/Scripts/Player/PlayerResources.cs" Link="PlayerResources.cs" />
     <Compile Include="../../Assets/_Game/Scripts/Player/PlayerResourceRates.cs" Link="PlayerResourceRates.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/Player/AttackTiming.cs" Link="AttackTiming.cs" />
   </ItemGroup>
 </Project>
