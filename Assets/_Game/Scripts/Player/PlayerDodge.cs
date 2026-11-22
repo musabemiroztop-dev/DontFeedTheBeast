@@ -14,6 +14,7 @@ namespace DontFeedTheBeast.Player
         [SerializeField, Min(0f)] private float energyCost = 18f;
 
         private readonly DodgeTiming timing = new();
+        private PlayerStats stats;
         private double simulationTime;
         private float activeSpeed;
 
@@ -27,6 +28,19 @@ namespace DontFeedTheBeast.Player
         /// <summary>Raised once per accepted dodge with simulation time and world direction.</summary>
         public event Action<double, Vector3> DodgeStarted;
 
+        private void Awake()
+        {
+            stats = GetComponent<PlayerStats>();
+            if (stats != null)
+                stats.Died += timing.Reset;
+        }
+
+        private void OnDestroy()
+        {
+            if (stats != null)
+                stats.Died -= timing.Reset;
+        }
+
         public void SetDistanceScale(float scale)
         {
             DistanceScale = Mathf.Max(0f, scale);
@@ -37,11 +51,15 @@ namespace DontFeedTheBeast.Player
             this.simulationTime = simulationTime;
             float activeDuration = Mathf.Min(duration, maxDistance / speed);
             if (!isActiveAndEnabled || !DodgeAllowed || DistanceScale <= 0f ||
+                (stats != null && !stats.CanSpendEnergy(energyCost)) ||
                 !timing.TryStart(activeDuration, cooldown, simulationTime))
                 return false;
 
             activeSpeed = speed * DistanceScale;
             Direction = direction.normalized;
+            // Commit the cost only after the dodge state is established, before notifying listeners.
+            if (stats != null)
+                stats.TrySpendEnergy(energyCost);
             DodgeStarted?.Invoke(simulationTime, Direction);
             return true;
         }
