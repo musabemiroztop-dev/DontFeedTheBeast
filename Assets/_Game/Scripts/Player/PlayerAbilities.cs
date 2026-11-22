@@ -31,40 +31,34 @@ namespace DontFeedTheBeast.Player
     [RequireComponent(typeof(PlayerStats))]
     public sealed class PlayerAbilities : MonoBehaviour
     {
-        private sealed class Attack
+        [Serializable]
+        private struct AttackSettings
         {
-            public readonly float energy;
-            public readonly float cooldown;
-            public readonly double unlockWeight;
-            public readonly float radius;
-            public readonly float forwardDot;
-            public readonly int damage;
-            public readonly float push;
-            public readonly float stun;
-            public readonly AttackTiming timing;
+            [SerializeField, Min(0f)] private float energyCost;
+            [SerializeField, Min(0f)] private float cooldownSeconds;
+            [SerializeField, Min(0)] private int damage;
+            [SerializeField, Min(0f)] private float range;
+            [SerializeField, Min(0f)] private float knockback;
+            [SerializeField, Min(0f)] private float stunSeconds;
 
-            public Attack(float energy, float cooldown, double unlockWeight, double relockWeight,
-                float radius, float forwardDot, int damage, float push, float stun)
-            {
-                this.energy = energy;
-                this.cooldown = cooldown;
-                this.unlockWeight = unlockWeight;
-                this.radius = radius;
-                this.forwardDot = forwardDot;
-                this.damage = damage;
-                this.push = push;
-                this.stun = stun;
-                timing = new AttackTiming(unlockWeight, relockWeight);
-            }
+            public float EnergyCost => energyCost;
+            public float CooldownSeconds => cooldownSeconds;
+            public int Damage => damage;
+            public float Range => range;
+            public float Knockback => knockback;
+            public float StunSeconds => stunSeconds;
         }
 
         [SerializeField] private InputActionAsset inputActions;
         [SerializeField] private GameClock gameClock;
         [SerializeField] private LayerMask targetLayers = Physics.DefaultRaycastLayers;
+        [SerializeField] private AttackSettings shoulderBash;
+        [SerializeField] private AttackSettings bellySlam;
+        [SerializeField] private AttackSettings shockwave;
 
-        private readonly Attack shoulderBash = new(6f, 1.2f, 0d, 0d, 1.85f, 0.6f, 1, 2.5f, 0f);
-        private readonly Attack bellySlam = new(24f, 5f, 40d, 37d, 2.45f, 0.15f, 3, 0f, 0.8f);
-        private readonly Attack shockwave = new(36f, 9f, 80d, 77d, 3.65f, -1f, 2, 5f, 0f);
+        private readonly AttackTiming shoulderBashTiming = new(0d, 0d);
+        private readonly AttackTiming bellySlamTiming = new(40d, 37d);
+        private readonly AttackTiming shockwaveTiming = new(80d, 77d);
         private readonly InputAction[] actions = new InputAction[3];
         private PlayerStats stats;
         private PlayerDodge dodge;
@@ -72,6 +66,8 @@ namespace DontFeedTheBeast.Player
         public event Action<PlayerAttack, Vector3, Vector3, float> AttackUsed;
 
         private double SimulationTime => gameClock != null ? gameClock.ElapsedTime : Time.timeAsDouble;
+        private bool CanAct => isActiveAndEnabled && stats != null && Time.timeScale > 0f &&
+                               (gameClock == null || !gameClock.IsPaused) && (dodge == null || !dodge.IsDodging);
 
         private void Awake()
         {
@@ -125,46 +121,42 @@ namespace DontFeedTheBeast.Player
                 TryUse((PlayerAttack)Array.IndexOf(actions, context.action));
         }
 
-        private Attack GetAttack(PlayerAttack attack) => attack switch
+        private (AttackSettings Settings, AttackTiming Timing, float ForwardDot) GetAttack(PlayerAttack attack) => attack switch
         {
-            PlayerAttack.ShoulderBash => shoulderBash,
-            PlayerAttack.BellySlam => bellySlam,
-            PlayerAttack.Shockwave => shockwave,
+            PlayerAttack.ShoulderBash => (shoulderBash, shoulderBashTiming, 0.6f),
+            PlayerAttack.BellySlam => (bellySlam, bellySlamTiming, 0.15f),
+            PlayerAttack.Shockwave => (shockwave, shockwaveTiming, -1f),
             _ => throw new ArgumentOutOfRangeException(nameof(attack))
         };
 
         public AbilityStatus GetStatus(PlayerAttack attack)
         {
-            Attack definition = GetAttack(attack);
-            bool unlocked = definition.timing.IsUnlocked;
-            float remaining = definition.timing.RemainingAt(SimulationTime);
-            bool canUse = isActiveAndEnabled && unlocked && remaining <= 0f &&
-                          Time.timeScale > 0f && (gameClock == null || !gameClock.IsPaused) &&
-                          (dodge == null || !dodge.IsDodging) &&
-                          stats != null && stats.CanSpendEnergy(definition.energy);
-            return new AbilityStatus(unlocked, definition.unlockWeight, remaining, definition.energy, canUse);
+            var (settings, timing, _) = GetAttack(attack);
+            double time = SimulationTime;
+            bool canUse = CanAct && timing.CanStart(time) && stats.CanSpendEnergy(settings.EnergyCost);
+            return new AbilityStatus(timing.IsUnlocked, timing.UnlockWeightKg, timing.RemainingAt(time),
+                settings.EnergyCost, canUse);
         }
 
         public bool TryUse(PlayerAttack attack)
         {
-            if (!GetStatus(attack).CanUse)
+            var (settings, timing, forwardDot) = GetAttack(attack);
+            if (!CanAct || !timing.TryStart(SimulationTime, settings.CooldownSeconds,
+                    () => stats.TrySpendEnergy(settings.EnergyCost)))
                 return false;
 
-            Attack definition = GetAttack(attack);
-            definition.timing.StartCooldown(SimulationTime, definition.cooldown);
-            stats.TrySpendEnergy(definition.energy);
             Vector3 origin = transform.position;
             Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
-            ApplyHits(definition, origin, forward);
-            AttackUsed?.Invoke(attack, origin, forward, definition.radius);
+            ApplyHits(settings, forwardDot, origin, forward);
+            AttackUsed?.Invoke(attack, origin, forward, settings.Range);
             return true;
         }
 
-        private void ApplyHits(Attack attack, Vector3 origin, Vector3 forward)
+        private void ApplyHits(AttackSettings settings, float forwardDot, Vector3 origin, Vector3 forward)
         {
             Vector3 center = origin + Vector3.up * 0.85f;
             var hitTargets = new HashSet<IAttackTarget>();
-            Collider[] colliders = Physics.OverlapSphere(center, attack.radius, targetLayers, QueryTriggerInteraction.Ignore);
+            Collider[] colliders = Physics.OverlapSphere(center, settings.Range, targetLayers, QueryTriggerInteraction.Ignore);
             foreach (Collider collider in colliders)
             {
                 IAttackTarget target = collider.GetComponentInParent<IAttackTarget>();
@@ -173,13 +165,13 @@ namespace DontFeedTheBeast.Player
 
                 Vector3 offset = Vector3.ProjectOnPlane(collider.bounds.center - center, Vector3.up);
                 Vector3 direction = offset.sqrMagnitude > 0.0001f ? offset.normalized : forward;
-                if (attack.forwardDot > -1f && Vector3.Dot(forward, direction) < attack.forwardDot)
+                if (forwardDot > -1f && Vector3.Dot(forward, direction) < forwardDot)
                     continue;
                 if (IsObstructed(center, collider.bounds.center))
                     continue;
 
                 hitTargets.Add(target);
-                target.ReceiveHit(new AttackHit(attack.damage, direction * attack.push, attack.stun));
+                target.ReceiveHit(new AttackHit(settings.Damage, direction * settings.Knockback, settings.StunSeconds));
             }
         }
 
@@ -203,16 +195,16 @@ namespace DontFeedTheBeast.Player
 
         private void UpdateUnlocks(PlayerResourceSnapshot resources)
         {
-            bellySlam.timing.UpdateWeight(resources.WeightKg);
-            shockwave.timing.UpdateWeight(resources.WeightKg);
+            bellySlamTiming.UpdateWeight(resources.WeightKg);
+            shockwaveTiming.UpdateWeight(resources.WeightKg);
         }
 
         private void ResetAttacks()
         {
             double weight = stats.Current.WeightKg;
-            shoulderBash.timing.Reset(weight);
-            bellySlam.timing.Reset(weight);
-            shockwave.timing.Reset(weight);
+            shoulderBashTiming.Reset(weight);
+            bellySlamTiming.Reset(weight);
+            shockwaveTiming.Reset(weight);
         }
     }
 }

@@ -7,6 +7,7 @@ namespace DontFeedTheBeast.Player
         private readonly double unlockWeight;
         private readonly double relockWeight;
         private double readyAt;
+        private bool isStarting;
 
         public AttackTiming(double unlockWeight, double relockWeight)
         {
@@ -15,6 +16,7 @@ namespace DontFeedTheBeast.Player
         }
 
         public bool IsUnlocked { get; private set; }
+        public double UnlockWeightKg => unlockWeight;
 
         public void UpdateWeight(double weight)
         {
@@ -29,6 +31,27 @@ namespace DontFeedTheBeast.Player
 
         public float RemainingAt(double time) => (float)Math.Max(0d, readyAt - time);
 
-        public void StartCooldown(double time, float cooldown) => readyAt = time + cooldown;
+        public bool CanStart(double time) => IsUnlocked && !isStarting && time >= readyAt;
+
+        public bool TryStart(double time, float cooldown, Func<bool> trySpendEnergy)
+        {
+            if (!CanStart(time))
+                return false;
+
+            // Spending can notify resource listeners synchronously.
+            isStarting = true;
+            try
+            {
+                if (!trySpendEnergy())
+                    return false;
+
+                readyAt = time + cooldown;
+                return true;
+            }
+            finally
+            {
+                isStarting = false;
+            }
+        }
     }
 }

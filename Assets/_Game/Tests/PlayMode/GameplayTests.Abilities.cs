@@ -78,6 +78,9 @@ namespace DontFeedTheBeast.Tests
             PutTargetInDirection(target, player.forward, 1.55f);
 
             var mouse = InputSystem.AddDevice<Mouse>();
+            float previousCaptureDeltaTime = Time.captureDeltaTime;
+            // Keep per-frame displacement above the target controller's minimum motion in fast batch runs.
+            Time.captureDeltaTime = 1f / 60f;
             try
             {
                 Vector3 originalPosition = target.transform.position;
@@ -99,6 +102,7 @@ namespace DontFeedTheBeast.Tests
             }
             finally
             {
+                Time.captureDeltaTime = previousCaptureDeltaTime;
                 InputSystem.RemoveDevice(mouse);
             }
         }
@@ -240,6 +244,81 @@ namespace DontFeedTheBeast.Tests
             Assert.That(target.Health, Is.EqualTo(health));
             yield return null;
         }
+
+        [UnityTest]
+        public IEnumerator InsufficientEnergyDoesNotStartCooldownHitTargetOrPublishEffect()
+        {
+            stats.ResetForRun();
+            AbilityTestTarget target = Target;
+            PutTargetInDirection(target, player.forward, 1.6f);
+            stats.ApplyResourceDelta(energy: -99d);
+            int health = target.Health;
+            int effects = 0;
+            Abilities.AttackUsed += (_, _, _, _) => effects++;
+
+            Assert.That(Abilities.TryUse(PlayerAttack.BellySlam), Is.False);
+            Assert.That(stats.Current.Energy, Is.EqualTo(1d));
+            Assert.That(Abilities.GetStatus(PlayerAttack.BellySlam).CooldownRemaining, Is.Zero);
+            Assert.That(target.Health, Is.EqualTo(health));
+            Assert.That(target.IsStunned, Is.False);
+            Assert.That(effects, Is.Zero);
+            Assert.That(player.Find("Ability Pulse"), Is.Null);
+            yield return null;
+        }
+
+#if UNITY_EDITOR
+        [UnityTest]
+        public IEnumerator SerializedTuningDrivesCostCooldownDamageRangeKnockbackAndStun()
+        {
+            stats.ResetForRun();
+            using var serialized = new UnityEditor.SerializedObject(Abilities);
+            Assert.That(serialized.FindProperty("gameClock").objectReferenceValue, Is.EqualTo(clock));
+            Assert.That(serialized.FindProperty("inputActions").objectReferenceValue, Is.Not.Null);
+            UnityEditor.SerializedProperty settings = serialized.FindProperty("bellySlam");
+            Assert.That(settings, Is.Not.Null);
+            settings.FindPropertyRelative("energyCost").floatValue = 9f;
+            settings.FindPropertyRelative("cooldownSeconds").floatValue = 2f;
+            settings.FindPropertyRelative("damage").intValue = 4;
+            settings.FindPropertyRelative("range").floatValue = 1.2f;
+            settings.FindPropertyRelative("knockback").floatValue = 3f;
+            settings.FindPropertyRelative("stunSeconds").floatValue = 0.4f;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            AbilityTestTarget target = Target;
+            PutTargetInDirection(target, player.forward, 2f);
+            int health = target.Health;
+            Assert.That(Abilities.TryUse(PlayerAttack.BellySlam), Is.True);
+            Assert.That(target.Health, Is.EqualTo(health));
+            Assert.That(stats.Current.Energy, Is.EqualTo(91d));
+            AbilityStatus status = Abilities.GetStatus(PlayerAttack.BellySlam);
+            Assert.That(status.EnergyCost, Is.EqualTo(9f));
+            Assert.That(status.CooldownRemaining, Is.EqualTo(2f));
+
+            stats.ResetForRun();
+            PutTargetInDirection(target, player.forward, 1.45f);
+            Vector3 before = target.transform.position;
+            float effectRange = 0f;
+            Abilities.AttackUsed += (_, _, _, radius) => effectRange = radius;
+            bool? nestedUse = null;
+            void TryAgain(PlayerResourceSnapshot resources)
+            {
+                stats.ResourcesChanged -= TryAgain;
+                nestedUse = Abilities.TryUse(PlayerAttack.BellySlam);
+            }
+            stats.ResourcesChanged += TryAgain;
+            Assert.That(Abilities.TryUse(PlayerAttack.BellySlam), Is.True);
+            Assert.That(nestedUse, Is.False);
+            Assert.That(stats.Current.Energy, Is.EqualTo(91d));
+            Assert.That(target.Health, Is.EqualTo(health - 4));
+            Assert.That(target.IsStunned, Is.True);
+            Assert.That(effectRange, Is.EqualTo(1.2f));
+            yield return new WaitForSeconds(0.17f);
+            Assert.That(Vector3.Dot(target.transform.position - before, player.forward), Is.GreaterThan(0.08f));
+            Assert.That(target.IsStunned, Is.True);
+            yield return new WaitForSeconds(0.28f);
+            Assert.That(target.IsStunned, Is.False);
+        }
+#endif
 
         [UnityTest]
         public IEnumerator PausedInputEventDeliveredAfterResumeIsDiscarded()

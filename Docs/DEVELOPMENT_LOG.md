@@ -49,3 +49,10 @@
 - Sekiz özgün PNG'nin SHA-256 değerleri Masaüstü kaynaklarıyla eşleşir. 01–04 şef, kilo görünümü, HUD ve VFX'e temel olur. 05–08 stadyum, yemek ve Lokmacı için sonraki aşamalarda kullanılacak konseptlerdir. [Issue #10](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/10) · [PR #11](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/11) · [Görsel yön](VisualReferences/VISUAL_DIRECTION.md)
 - Unity 6000.3.29f1 EditMode 12/12, PlayMode 30/30 ve yerel .NET Release 32/32 geçti. PlayMode gerçek Gameplay sahnesinde sanal fare ve klavyeyle yetenekleri, hedefi, HUD mesh'lerini, collider ayrımını ve önceki hareket testlerini doğruladı.
 - Unity Editor Game View'da HUD, üç saldırının efekt kayıtları ve 16/26/36/60/80/120/220/320/500/1.000/2.000 kg örnekleri kaydedildi. Play Mode Console sayaçları 0 hata ve 0 uyarı gösterdi. Nihai karakter ve HUD görünümü ekip onayı bekleyen prototiptir.
+
+### PR #11 kod inceleme düzeltmesi
+
+- Üç saldırının enerji, bekleme süresi, hasar, menzil, itme ve sersemletme ayarları Player prefabındaki `PlayerAbilities` bileşeninde düzenlenir. Başlangıç değerleri ve GDD kilo eşikleri korundu. Oyun, HUD ve efektler aynı ayarları kullanır.
+- Cooldown ancak enerji harcaması başarılı olursa başlar. Başarısız harcama hedefe ve efektlere ulaşmaz. Kaynak değişikliği bildiriminden aynı saldırı yeniden çağrılırsa ikinci harcama engellenir.
+- Unity 6000.3.29f1 EditMode 16/16, PlayMode 32/32 ve yerel .NET Release 34/34 geçti. Gameplay sahnesinde prefab kaynağı, GameClock ve Input Actions bağlantıları doğrulandı. PlayMode testi düzenlenen altı değerin saldırıya ve HUD için sunulan duruma yansıdığını doğruladı.
+- Açık kullanıcı oturumu korunarak ayrı proje kopyasında Gameplay açıldı. Son Play Mode Console kontrolü 0 hata ve 0 uyarı verdi.

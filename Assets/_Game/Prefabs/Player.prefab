@@ -368,6 +368,27 @@ MonoBehaviour:
   targetLayers:
     serializedVersion: 2
     m_Bits: 4294967291
+  shoulderBash:
+    energyCost: 6
+    cooldownSeconds: 1.2
+    damage: 1
+    range: 1.85
+    knockback: 2.5
+    stunSeconds: 0
+  bellySlam:
+    energyCost: 24
+    cooldownSeconds: 5
+    damage: 3
+    range: 2.45
+    knockback: 0
+    stunSeconds: 0.8
+  shockwave:
+    energyCost: 36
+    cooldownSeconds: 9
+    damage: 2
+    range: 3.65
+    knockback: 5
+    stunSeconds: 0
 --- !u!114 &7903593186608584505
 MonoBehaviour:
   m_ObjectHideFlags: 0

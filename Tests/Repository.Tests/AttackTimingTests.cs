@@ -31,12 +31,61 @@ public sealed class AttackTimingTests
         var timing = new AttackTiming(0d, 0d);
         timing.Reset(10d);
         Assert.That(timing.IsUnlocked, Is.True);
-        timing.StartCooldown(100d, duration);
+        Assert.That(timing.TryStart(100d, duration, () => true), Is.True);
         Assert.That(timing.RemainingAt(100d), Is.EqualTo(duration));
         Assert.That(timing.RemainingAt(100d + duration / 2d), Is.EqualTo(duration / 2f));
         Assert.That(timing.RemainingAt(100d + duration), Is.Zero);
-        timing.StartCooldown(200d, duration);
+        Assert.That(timing.TryStart(200d, duration, () => true), Is.True);
         timing.Reset(60d);
         Assert.That(timing.RemainingAt(200d), Is.Zero);
+    }
+
+    [Test]
+    public void DeclinedPaymentLeavesCooldownReadyForARetry()
+    {
+        var timing = new AttackTiming(0d, 0d);
+        timing.Reset(60d);
+        int charges = 0;
+
+        Assert.That(timing.TryStart(10d, 5f, () =>
+        {
+            charges++;
+            Assert.That(timing.RemainingAt(10d), Is.Zero);
+            return false;
+        }), Is.False);
+        Assert.That(timing.RemainingAt(10d), Is.Zero);
+
+        Assert.That(timing.TryStart(10d, 5f, () =>
+        {
+            charges++;
+            Assert.That(timing.RemainingAt(10d), Is.Zero);
+            return true;
+        }), Is.True);
+        Assert.That(charges, Is.EqualTo(2));
+        Assert.That(timing.RemainingAt(10d), Is.EqualTo(5f));
+    }
+
+    [Test]
+    public void LockedCoolingDownAndReentrantUsesDoNotCharge()
+    {
+        var timing = new AttackTiming(40d, 37d);
+        timing.Reset(30d);
+        int charges = 0;
+        bool Pay()
+        {
+            charges++;
+            return true;
+        }
+
+        Assert.That(timing.TryStart(10d, 5f, Pay), Is.False);
+        timing.UpdateWeight(40d);
+        Assert.That(timing.TryStart(10d, 0f, () =>
+        {
+            Assert.That(timing.TryStart(10d, 5f, Pay), Is.False);
+            return Pay();
+        }), Is.True);
+        Assert.That(timing.TryStart(10d, 5f, Pay), Is.True);
+        Assert.That(timing.TryStart(11d, 5f, Pay), Is.False);
+        Assert.That(charges, Is.EqualTo(2));
     }
 }
