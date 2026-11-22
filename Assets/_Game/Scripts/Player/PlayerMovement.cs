@@ -19,15 +19,16 @@ namespace DontFeedTheBeast.Player
 
         private CharacterController controller;
         private PlayerDodge dodge;
+        private PlayerStats stats;
         private InputAction move;
         private InputAction sprint;
         private InputAction dodgeAction;
         private bool dodgeRequested;
+        private bool sprintRequiresRelease;
         private Vector3 planarVelocity;
         private float verticalSpeed;
 
-        // The walk speed is tuned for the GDD's 60 kg starting weight.
-        // Future weight and energy components can supply these modifiers.
+        // An external speed scale composes with the player's weight-based speed.
         public float SpeedScale { get; private set; } = 1f;
         public bool SprintAllowed { get; set; } = true;
 
@@ -40,6 +41,7 @@ namespace DontFeedTheBeast.Player
         {
             controller = GetComponent<CharacterController>();
             dodge = GetComponent<PlayerDodge>();
+            stats = GetComponent<PlayerStats>();
             move = inputActions.FindAction("Player/Move", throwIfNotFound: true).Clone();
             sprint = inputActions.FindAction("Player/Sprint", throwIfNotFound: true).Clone();
             sprint.AddBinding("<Keyboard>/rightShift");
@@ -63,6 +65,7 @@ namespace DontFeedTheBeast.Player
             sprint?.Disable();
             dodgeAction?.Disable();
             dodgeRequested = false;
+            sprintRequiresRelease = false;
             planarVelocity = Vector3.zero;
             verticalSpeed = 0f;
         }
@@ -91,21 +94,35 @@ namespace DontFeedTheBeast.Player
             float deltaTime = gameClock != null ? gameClock.DeltaTime : Time.deltaTime;
             if (deltaTime <= 0f || Time.timeScale <= 0f)
                 return;
+            if (stats != null && !stats.Current.IsAlive)
+            {
+                planarVelocity = Vector3.zero;
+                verticalSpeed = 0f;
+                sprintRequiresRelease = false;
+                return;
+            }
 
             Vector3 direction = ReadMoveDirection();
             bool moving = direction.sqrMagnitude > 0.0001f;
+            bool sprintHeld = sprint.IsPressed();
+            if (!sprintHeld)
+                sprintRequiresRelease = false;
+            else if (stats != null && stats.Current.Energy <= 0d)
+                sprintRequiresRelease = true;
+
             double simulationTime = gameClock != null ? gameClock.ElapsedTime : Time.timeAsDouble;
             if (tryDodge && dodge != null)
             {
                 Vector3 dodgeDirection = moving ? direction : Vector3.ProjectOnPlane(transform.forward, Vector3.up);
                 dodge.TryStart(dodgeDirection, simulationTime);
-                if (Time.timeScale <= 0f)
+                if (Time.timeScale <= 0f || (stats != null && !stats.Current.IsAlive))
                     return;
             }
 
             bool dodging = dodge != null && dodge.isActiveAndEnabled && dodge.IsDodging;
             float dodgeDistance = dodge != null ? dodge.Step(deltaTime, simulationTime) : 0f;
             Vector3 planarDisplacement;
+            bool sprinting = false;
             if (dodging)
             {
                 planarVelocity = Vector3.zero;
@@ -114,8 +131,9 @@ namespace DontFeedTheBeast.Player
             }
             else
             {
-                float speed = PlayerSpeed.Resolve(walkSpeed, sprintMultiplier, SpeedScale,
-                    sprint.IsPressed(), SprintAllowed);
+                float walkingSpeed = stats != null ? PlayerSpeed.AtWeight(stats.Current.WeightKg) : walkSpeed;
+                sprinting = moving && sprintHeld && SprintAllowed && !sprintRequiresRelease;
+                float speed = PlayerSpeed.Resolve(walkingSpeed, sprintMultiplier, SpeedScale, sprinting, true);
                 Vector3 targetVelocity = moving ? direction * speed : Vector3.zero;
                 planarVelocity = Vector3.MoveTowards(planarVelocity, targetVelocity,
                     (moving ? acceleration : deceleration) * deltaTime);
@@ -124,8 +142,21 @@ namespace DontFeedTheBeast.Player
                     TurnTowards(direction, deltaTime);
             }
 
+            Vector3 positionBeforeMove = transform.position;
             verticalSpeed = controller.isGrounded ? -2f : verticalSpeed + Physics.gravity.y * deltaTime;
             controller.Move(planarDisplacement + Vector3.up * (verticalSpeed * deltaTime));
+            if (stats != null)
+            {
+                Vector3 displacement = Vector3.ProjectOnPlane(transform.position - positionBeforeMove, Vector3.up);
+                float minimumTravel = 0.01f * deltaTime;
+                bool traveled = displacement.sqrMagnitude > minimumTravel * minimumTravel;
+                PlayerActivity activity = PlayerActivity.Resting;
+                if (dodging)
+                    activity = PlayerActivity.Dodging;
+                else if (traveled)
+                    activity = sprinting ? PlayerActivity.Sprinting : PlayerActivity.Walking;
+                stats.ReportActivity(activity);
+            }
         }
 
         private Vector3 ReadMoveDirection()

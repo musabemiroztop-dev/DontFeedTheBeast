@@ -14,6 +14,12 @@ namespace DontFeedTheBeast.Player
             return (float)Math.Max(0d, readyAt - simulationTime);
         }
 
+        public void Reset()
+        {
+            activeRemaining = 0f;
+            readyAt = 0d;
+        }
+
         public bool TryStart(float duration, float cooldown, double simulationTime)
         {
             if (IsActive || simulationTime < readyAt || duration <= 0f)

@@ -20,8 +20,8 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 01 | 0 · Unity ve repo altyapısı | COMPLETED | — | [#1](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/1) | — | Başlangıç |
 | 02 | 1A · Arena, hareket ve kamera | COMPLETED | [#2](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/2) | [#3](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/3) | — | Aşama 0 |
 | 03 | 1B · Kaçınma, cooldown ve GameClock | COMPLETED | [#4](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/4) | [#5](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/5) | — | Aşama 1A |
-| 04 | 2A · PlayerStats ve oyuncu kaynakları | READY | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | — | — | Aşama 1B tamamlandı |
-| 05 | 2B · Oyuncu yetenekleri ve HUD | BLOCKED | — | — | — | Aşama 2A kaynakları bekleniyor |
+| 04 | 2A · PlayerStats ve oyuncu kaynakları | COMPLETED | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | — | — | Aşama 1B tamamlandı |
+| 05 | 2B · Oyuncu yetenekleri ve HUD | READY | — | — | — | Aşama 2A kaynakları tamamlandı |
 | 06 | 3 · Arena ve yedi yemek | BLOCKED | — | — | — | Aşama 2B birleşmesi ve Aşama 2A kaynakları bekleniyor |
 | 07 | 4 · Q-Learning ve saldırı kaydı | BLOCKED | — | — | — | Aşama 3 birleşmesi bekleniyor. Durum girdileri için Aşama 1B–3 kullanılır. |
 | 08 | 5 · Lokmacı ve A1/A2/A3 | BLOCKED | — | — | — | Aşama 4 politika ve saldırı sözleşmesi bekleniyor |
@@ -51,6 +51,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 
 - **Kapsam ve kabul.** `PlayerStats` kilo, açlık, enerji ve beş kalbin tek otoritesi olur. Başlangıç 60 kg, 20 açlık, 100 enerji ve 5 kalp. Kilo en az 10 kg olup üst sınır yoktur. Denge değerleri yapılandırılabilir. Kilo hızı etkiler, sprint ve kaçınma enerji tüketir, enerji bitince yürüyüş sürer.
 - **Test.** Unity EditMode/PlayMode ile zaman ölçeği, kaynak değişimi, doygun açlıkta kalp kaybı, hasar koruması, çift hasarın önlenmesi, 0 HP bildirimi ve önceki hareket testleri. Sahne dışı kaynak kuralları ortak C# kaynaklarıyla .NET CI'da doğrulanır.
+- **Doğrulama.** Unity 6000.3.29f1 EditMode 6/6, PlayMode 19/19. Yerel .NET Release 27/27. PlayMode, Gameplay sahnesinde sanal klavyeyle hareket, sprint, kaçınma maliyeti, çarpışma, pause/resume ve ölüm sonrası kaynakların durmasını doğruladı.
 
 ### 05 · Aşama 2B · Oyuncu yetenekleri ve HUD
 

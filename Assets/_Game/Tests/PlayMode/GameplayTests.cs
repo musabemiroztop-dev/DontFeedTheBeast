@@ -10,7 +10,7 @@ using UnityEngine.TestTools;
 
 namespace DontFeedTheBeast.Tests
 {
-    public sealed class GameplayTests
+    public sealed partial class GameplayTests
     {
         private const string ScenePath = "Assets/_Game/Scenes/Gameplay.unity";
         private Keyboard keyboard;
@@ -24,6 +24,7 @@ namespace DontFeedTheBeast.Tests
         private Camera camera;
         private GameClock clock;
         private PlayerDodge dodge;
+        private PlayerStats stats;
 
         [UnitySetUp]
         public IEnumerator LoadGameplay()
@@ -55,6 +56,8 @@ namespace DontFeedTheBeast.Tests
             Assert.That(clock, Is.Not.Null);
             dodge = player.GetComponent<PlayerDodge>();
             Assert.That(dodge, Is.Not.Null);
+            stats = player.GetComponent<PlayerStats>();
+            Assert.That(stats, Is.Not.Null);
             yield return null;
         }
 
@@ -74,6 +77,7 @@ namespace DontFeedTheBeast.Tests
             camera = null;
             clock = null;
             dodge = null;
+            stats = null;
         }
 
         [UnityTest]

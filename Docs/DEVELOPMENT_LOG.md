@@ -32,3 +32,11 @@
 
 - P0 görev sırası ve güncel görev durumları [ortak sıra dosyasında](SHARED_TASK_QUEUE.md) tutulur. Üstlenme, inceleme ve devir kuralları [ekip iş akışındadır](TEAM_WORKFLOW.md).
 - Aşama 0, 1A ve 1B'nin `main` dalına birleştirildiği GitHub'da doğrulandı. Sonraki P0 işinde kaynak çekirdeği Aşama 2A, yetenekler ve HUD Aşama 2B olarak sıralandı. Aşama 2A Issue'su atanmadan açıldı. [Altyapı Issue #6](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/6) · [Aşama 2A Issue #7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7)
+
+## 22 Kasım 2026 · Aşama 2A
+
+- `PlayerStats` kilo, açlık, enerji ve sağlığın Unity tarafındaki tek erişim noktasıdır. Saf C# `PlayerResources` kuralları Unity ve .NET tarafından paylaşılır. Player prefabı `PlayerStatsBalance` varlığını, Gameplay sahnesi de bileşenin GameClock bağlantısını tutar.
+- Başlangıç 60 kg, 20 açlık, 100 enerji ve 5 kalp. Kilo 10 kg altında kalamaz. GDD formülü 60 kg'da 5,891 m/sn, 10.000 kg'da 2,812 m/sn verir. Yürüme ve sprint kaynak değişimleri çarpışma sonrası yatay yer değiştirmeye dayanır. Enerji tükenince yürüyüş ve yenilenme sürer. Sprint için yeni bir Shift basışı gerekir.
+- Başlayan kaçınma 18 enerji harcar ve 1,8 sn cooldown kullanır. Reddedilen giriş enerji harcamaz. Tam açlıkta geçirilen her 12 simülasyon saniyesi bir kalbe mal olur. Savaş hasarı 1,2 sn koruma başlatır. İki kaynak aynı karede can düşüremez. Ölüm bir kez bildirilir, kaynak ilerleyişini durdurur ve aktif kaçınmayı temizler.
+- Duraklatma kaynakları ve iki hasar zamanlayıcısını GameClock ile dondurur. `ResetForRun()` başlangıç kaynaklarını ve kaynak zamanlayıcılarını geri yükler. [Issue #7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7)
+- Unity 6000.3.29f1 ile EditMode 6/6 ve PlayMode 19/19 geçti. PlayMode gerçek Gameplay sahnesinde Input System sanal klavyesini kullandı ve önceki oynanış testlerini de çalıştırdı. Açık Editor Game ekranında arena ve PlayerStats bağlantıları incelendi. Unity Console 0 hata ve 0 uyarı gösterdi. Yerel .NET Release 27/27 geçti.
