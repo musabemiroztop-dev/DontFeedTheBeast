@@ -20,7 +20,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 01 | 0 · Unity ve repo altyapısı | COMPLETED | — | [#1](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/1) | — | Başlangıç |
 | 02 | 1A · Arena, hareket ve kamera | COMPLETED | [#2](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/2) | [#3](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/3) | — | Aşama 0 |
 | 03 | 1B · Kaçınma, cooldown ve GameClock | COMPLETED | [#4](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/4) | [#5](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/5) | — | Aşama 1A |
-| 04 | 2A · PlayerStats ve oyuncu kaynakları | COMPLETED | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | — | — | Aşama 1B tamamlandı |
+| 04 | 2A · PlayerStats ve oyuncu kaynakları | COMPLETED | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | [#9](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/9) | — | Aşama 1B tamamlandı |
 | 05 | 2B · Oyuncu yetenekleri ve HUD | READY | — | — | — | Aşama 2A kaynakları tamamlandı |
 | 06 | 3 · Arena ve yedi yemek | BLOCKED | — | — | — | Aşama 2B birleşmesi ve Aşama 2A kaynakları bekleniyor |
 | 07 | 4 · Q-Learning ve saldırı kaydı | BLOCKED | — | — | — | Aşama 3 birleşmesi bekleniyor. Durum girdileri için Aşama 1B–3 kullanılır. |
