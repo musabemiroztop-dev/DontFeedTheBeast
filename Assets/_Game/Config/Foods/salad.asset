@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc577fc9ff1ab72449541f484e523bb4, type: 3}
+  m_Name: salad
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Food.FoodDefinition
+  id: salad
+  displayName: Salata
+  points: 20
+  weightGain: 0.4
+  hungerRelief: 22
+  energyDelta: 3
+  lifetime: 32
+  model: {fileID: 6967510266740757585, guid: a189c99f859bd1840972424788496627, type: 3}

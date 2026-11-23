@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc577fc9ff1ab72449541f484e523bb4, type: 3}
+  m_Name: bread
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Food.FoodDefinition
+  id: bread
+  displayName: Ekmek
+  points: 10
+  weightGain: 1.8
+  hungerRelief: 11
+  energyDelta: 0
+  lifetime: 32
+  model: {fileID: 6103456558556979732, guid: 016aec2cf671ede408fa4bd8cfcfb7c5, type: 3}

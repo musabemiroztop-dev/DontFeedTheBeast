@@ -2482,6 +2482,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 492416013}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &531796547
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5355656120213735000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5883359170101924562, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
+      propertyPath: m_Name
+      value: FestivalColiseum
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 61d11e66af4111343bfdca0fdf0f5849, type: 3}
 --- !u!1 &532550147
 GameObject:
   m_ObjectHideFlags: 0
@@ -3077,7 +3134,7 @@ Camera:
     height: 1
   near clip plane: 0.15
   far clip plane: 100
-  field of view: 48
+  field of view: 54
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -4473,6 +4530,80 @@ CharacterController:
   m_SkinWidth: 0.035
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0.76, z: 0}
+--- !u!1 &1206638883
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1206638885}
+  - component: {fileID: 1206638884}
+  m_Layer: 0
+  m_Name: Festival Food Spawns
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1206638884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206638883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90a0c0584673f3942bf09b041323f9ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Food.FoodSpawnDirector
+  player: {fileID: 261753819}
+  clock: {fileID: 305313389}
+  hud: {fileID: 204830673}
+  catalog:
+  - {fileID: 11400000, guid: 53ada653c2d241642b770b61b521cf4a, type: 2}
+  - {fileID: 11400000, guid: c84e04ec702732748abf97c99b6b6226, type: 2}
+  - {fileID: 11400000, guid: 28ecca344d2660c4490b543c8e93a325, type: 2}
+  - {fileID: 11400000, guid: 9b8299321faa4cf41a28e3fc5434c95e, type: 2}
+  - {fileID: 11400000, guid: 66d5624ba109cfc40a344391580e673b, type: 2}
+  - {fileID: 11400000, guid: f75fe07312789cd4a919d28485052197, type: 2}
+  - {fileID: 11400000, guid: bb61a296c5b8d58498e02c24622638cf, type: 2}
+  spawnPoints:
+  - {x: -5, y: 0, z: 2.5}
+  - {x: 5, y: 0, z: -2.5}
+  - {x: -8, y: 0, z: 2}
+  - {x: 8, y: 0, z: -2}
+  - {x: -3.2, y: 0, z: 7}
+  - {x: 3.2, y: 0, z: -7}
+  - {x: 8, y: 0, z: 6.5}
+  - {x: -8, y: 0, z: -6.5}
+  - {x: 11, y: 0, z: 3}
+  - {x: -11, y: 0, z: -3}
+  - {x: 5.5, y: 0, z: 9}
+  - {x: -5.5, y: 0, z: -9}
+  - {x: -10, y: 0, z: 8}
+  - {x: 11, y: 0, z: -8}
+  - {x: 1, y: 0, z: -9}
+  - {x: -1, y: 0, z: 9}
+  expiryMarker: {fileID: 2133420331653035635, guid: 23b40763f7ac35948b21a3b741c2ffd0, type: 3}
+  activeLimit: 7
+--- !u!4 &1206638885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206638883}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1207004340
 GameObject:
   m_ObjectHideFlags: 0
@@ -8269,3 +8400,5 @@ SceneRoots:
   - {fileID: 305313390}
   - {fileID: 204830676}
   - {fileID: 1645565447}
+  - {fileID: 531796547}
+  - {fileID: 1206638885}

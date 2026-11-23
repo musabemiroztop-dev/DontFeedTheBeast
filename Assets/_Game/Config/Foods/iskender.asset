@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc577fc9ff1ab72449541f484e523bb4, type: 3}
+  m_Name: iskender
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Food.FoodDefinition
+  id: iskender
+  displayName: "\u0130skender Kebap"
+  points: 95
+  weightGain: 7
+  hungerRelief: 38
+  energyDelta: 3
+  lifetime: 24
+  model: {fileID: 5736270846122761432, guid: b4b8c8ce0fc018c49b03b2e7ce8a3cdb, type: 3}
