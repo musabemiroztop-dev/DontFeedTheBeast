@@ -9,15 +9,19 @@ namespace DontFeedTheBeast.Core
     public sealed class GameClock : MonoBehaviour
     {
         private static GameClock pauseOwner;
+        private static GameClock introductionOwner;
         private static double lastResumeInputTime = double.NegativeInfinity;
-        private float previousTimeScale;
+        private static float previousTimeScale;
         private double runStartedAt;
         private double? runEndedAt;
 
         public double ElapsedTime { get; private set; }
         public double RunElapsedTime => (runEndedAt ?? ElapsedTime) - runStartedAt;
         public bool IsPaused => pauseOwner != null;
-        public float DeltaTime => !IsPaused && Time.timeScale > 0f ? Time.deltaTime : 0f;
+        public bool IsIntroducing => introductionOwner == this;
+        public float DeltaTime => !IsSimulationHeld && Time.timeScale > 0f ? Time.deltaTime : 0f;
+
+        private static bool IsSimulationHeld => pauseOwner != null || introductionOwner != null;
 
         internal event Action Paused;
 
@@ -29,9 +33,9 @@ namespace DontFeedTheBeast.Core
 
         internal void MarkRunEnd() => runEndedAt = ElapsedTime;
 
-        // An input event can be sampled during pause and delivered after resume.
+        // A queued input event can be sampled during a hold and delivered after it ends.
         internal static bool AcceptsInput(double inputTime) =>
-            pauseOwner == null && Time.timeScale > 0f && inputTime > lastResumeInputTime;
+            !IsSimulationHeld && Time.timeScale > 0f && inputTime > lastResumeInputTime;
 
         private void Update()
         {
@@ -43,9 +47,8 @@ namespace DontFeedTheBeast.Core
             if (!isActiveAndEnabled || IsPaused)
                 return;
 
-            previousTimeScale = Time.timeScale;
+            HoldSimulation();
             pauseOwner = this;
-            Time.timeScale = 0f;
             Paused?.Invoke();
         }
 
@@ -54,13 +57,48 @@ namespace DontFeedTheBeast.Core
             if (pauseOwner != this)
                 return;
 
+            pauseOwner = null;
+            RestoreSimulationIfReady();
+        }
+
+        internal bool BeginIntroduction()
+        {
+            if (!isActiveAndEnabled || introductionOwner != null)
+                return false;
+
+            HoldSimulation();
+            introductionOwner = this;
+            return true;
+        }
+
+        internal void EndIntroduction()
+        {
+            if (introductionOwner != this)
+                return;
+
+            introductionOwner = null;
+            RestoreSimulationIfReady();
+        }
+
+        private static void HoldSimulation()
+        {
+            if (!IsSimulationHeld)
+                previousTimeScale = Time.timeScale;
+            Time.timeScale = 0f;
+        }
+
+        private static void RestoreSimulationIfReady()
+        {
+            if (IsSimulationHeld)
+                return;
+
             lastResumeInputTime = InputState.currentTime;
             Time.timeScale = previousTimeScale;
-            pauseOwner = null;
         }
 
         private void OnDisable()
         {
+            EndIntroduction();
             Resume();
         }
     }

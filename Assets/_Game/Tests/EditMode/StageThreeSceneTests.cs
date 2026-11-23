@@ -39,6 +39,50 @@ namespace DontFeedTheBeast.Tests
         }
 
         [Test]
+        public void ExpandedArenaKeepsEveryFoodPointInsideClearWalkableFloor()
+        {
+            Scene scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.isLoaded;
+            if (opened)
+                scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                GameObject[] roots = scene.GetRootGameObjects();
+                Transform walls = roots.Single(root => root.name == "Arena").transform.Find("Boundary Walls");
+                Physics.SyncTransforms();
+                float west = walls.Find("West Wall/Wall Body").GetComponent<BoxCollider>().bounds.max.x;
+                float east = walls.Find("East Wall/Wall Body").GetComponent<BoxCollider>().bounds.min.x;
+                float south = walls.Find("South Wall/Wall Body").GetComponent<BoxCollider>().bounds.max.z;
+                float north = walls.Find("North Wall/Wall Body").GetComponent<BoxCollider>().bounds.min.z;
+                Assert.That(east - west, Is.EqualTo(40f).Within(0.01f));
+                Assert.That(north - south, Is.EqualTo(34f).Within(0.01f));
+                Component director = roots.Single(root => root.name == "Festival Food Spawns").GetComponent("FoodSpawnDirector");
+                using var settings = new SerializedObject(director);
+                SerializedProperty points = settings.FindProperty("spawnPoints");
+                int innerPoints = 0;
+                for (int i = 0; i < points.arraySize; i++)
+                {
+                    Vector3 point = director.transform.TransformPoint(points.GetArrayElementAtIndex(i).vector3Value);
+                    Assert.That(point.x, Is.InRange(west + 1f, east - 1f), $"Spawn {i}");
+                    Assert.That(point.z, Is.InRange(south + 1f, north - 1f), $"Spawn {i}");
+                    Assert.That(Physics.Raycast(point + Vector3.up * 0.95f, Vector3.down, out RaycastHit floor,
+                        1.2f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.True, $"Spawn {i}");
+                    Assert.That(floor.point.y, Is.EqualTo(point.y).Within(0.15f), $"Spawn {i}");
+                    Assert.That(Physics.CheckCapsule(point + Vector3.up * 0.6f, point + Vector3.up * 1.25f,
+                        0.52f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.False, $"Spawn {i}");
+                    if (i < 7 && new Vector2(point.x, point.z).magnitude < 11f)
+                        innerPoints++;
+                }
+                Assert.That(innerPoints, Is.GreaterThanOrEqualTo(5), "The opening fill stays reachable from the center.");
+            }
+            finally
+            {
+                if (opened)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
         public void GameplayBindsStadiumAndFoodToItsOriginalSystems()
         {
             Scene scene = SceneManager.GetSceneByPath(ScenePath);

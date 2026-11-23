@@ -45,6 +45,7 @@ namespace DontFeedTheBeast.UI
         private readonly HudShape[] heartFills = new HudShape[HeartCount];
         private readonly AbilityCard[] cards = new AbilityCard[4];
         private Font font;
+        private Canvas canvas;
         private UnityEngine.UI.Text weightValue;
         private UnityEngine.UI.Text hungerValue;
         private UnityEngine.UI.Text energyValue;
@@ -78,6 +79,12 @@ namespace DontFeedTheBeast.UI
             if (stats == null)
                 return;
 
+            bool introducing = clock != null && clock.IsIntroducing;
+            if (canvas.enabled == introducing)
+                canvas.enabled = !introducing;
+            if (introducing)
+                return;
+
             PlayerResourceSnapshot current = stats.Current;
             weightValue.text = current.WeightKg.ToString("N0", Turkish) + " kg";
             hungerValue.text = Percentage(current.Hunger);
@@ -104,7 +111,7 @@ namespace DontFeedTheBeast.UI
 
         private void Build()
         {
-            var canvas = GetComponent<Canvas>();
+            canvas = GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 10;
             var scaler = GetComponent<CanvasScaler>();

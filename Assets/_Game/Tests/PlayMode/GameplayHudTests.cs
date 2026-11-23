@@ -38,6 +38,8 @@ namespace DontFeedTheBeast.Tests
             Assert.That(stats, Is.Not.Null);
             Assert.That(abilities, Is.Not.Null);
             Assert.That(clock, Is.Not.Null);
+            foreach (GameObject root in scene.GetRootGameObjects())
+                root.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>()?.SkipIntroduction();
             stats.ResetForRun();
             yield return null;
         }

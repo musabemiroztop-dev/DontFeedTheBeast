@@ -55,7 +55,7 @@ namespace DontFeedTheBeast.Tests
 
             SetKeys();
             yield return new WaitForSeconds(0.4f);
-            PlacePlayer(new Vector3(12.6f, 0.035f, 0f));
+            PlacePlayer(new Vector3(18.6f, 0.035f, 0f));
             SetKeys(Key.W, Key.D, Key.LeftShift);
             yield return new WaitForSeconds(0.5f);
             before = stats.Current;

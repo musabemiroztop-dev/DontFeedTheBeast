@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Core;
 using UnityEngine;
 
 namespace DontFeedTheBeast.World
@@ -7,6 +8,7 @@ namespace DontFeedTheBeast.World
     public sealed class IsometricFollowCamera : MonoBehaviour
     {
         [SerializeField] private Transform target;
+        [SerializeField] private GameClock gameClock;
         [SerializeField, Range(35f, 55f)] private float pitch = 48f;
         [SerializeField, Range(0f, 360f)] private float yaw = 45f;
         [SerializeField, Min(0.1f)] private float distance = 15f;
@@ -15,8 +17,20 @@ namespace DontFeedTheBeast.World
         [SerializeField] private Vector2 followCenter;
         [SerializeField] private Vector2 followHalfExtents = new(11.5f, 9.5f);
 
+        [Header("Coliseum Introduction")]
+        [SerializeField, Min(0f)] private float introductionDuration = 2.75f;
+        [SerializeField, Min(0.1f)] private float introductionDistance = 72f;
+        [SerializeField, Range(35f, 75f)] private float introductionPitch = 57f;
+        [SerializeField, Range(-90f, 90f)] private float introductionYawOffset = -22f;
+        [SerializeField, Min(0f)] private float introductionPivotHeight = 2.2f;
+
         private Vector3 positionVelocity;
         private float distanceScale = 1f;
+        private float introductionElapsed;
+        private bool introductionStarted;
+        private int introductionStartFrame;
+
+        public bool IsIntroductionPlaying { get; private set; }
 
         public void SetDistanceScale(float scale)
         {
@@ -25,8 +39,42 @@ namespace DontFeedTheBeast.World
 
         private void OnEnable()
         {
-            if (target != null)
-                SnapToTarget();
+            if (target == null)
+                return;
+
+            if (!introductionStarted && introductionDuration > 0f && gameClock != null &&
+                gameClock.BeginIntroduction())
+            {
+                introductionStarted = true;
+                IsIntroductionPlaying = true;
+                introductionStartFrame = Time.frameCount;
+                ApplyIntroductionPose(0f);
+                return;
+            }
+
+            SnapToTarget();
+        }
+
+        private void OnDisable()
+        {
+            if (IsIntroductionPlaying)
+                EndIntroduction();
+        }
+
+        public void SkipIntroduction()
+        {
+            if (!IsIntroductionPlaying)
+                return;
+
+            SnapToTarget();
+            EndIntroduction();
+        }
+
+        private void EndIntroduction()
+        {
+            IsIntroductionPlaying = false;
+            if (gameClock != null)
+                gameClock.EndIntroduction();
         }
 
         public void SnapToTarget()
@@ -36,28 +84,67 @@ namespace DontFeedTheBeast.World
 
             positionVelocity = Vector3.zero;
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            transform.SetPositionAndRotation(GetDesiredPosition(rotation), rotation);
+            transform.SetPositionAndRotation(GetFollowPivot() - rotation * Vector3.forward * (distance * distanceScale), rotation);
         }
 
         private void LateUpdate()
         {
+            if (IsIntroductionPlaying)
+            {
+                AdvanceIntroduction();
+                return;
+            }
+
             if (target == null || Time.deltaTime <= 0f || Time.timeScale <= 0f)
                 return;
 
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 position = Vector3.SmoothDamp(transform.position, GetDesiredPosition(rotation),
-                ref positionVelocity, smoothTime);
+            Vector3 desiredPosition = GetFollowPivot() - rotation * Vector3.forward * (distance * distanceScale);
+            Vector3 position = Vector3.SmoothDamp(transform.position, desiredPosition, ref positionVelocity, smoothTime);
             transform.SetPositionAndRotation(position, rotation);
         }
 
-        private Vector3 GetDesiredPosition(Quaternion rotation)
+        private void AdvanceIntroduction()
+        {
+            if (target == null || gameClock == null || !gameClock.isActiveAndEnabled)
+            {
+                SkipIntroduction();
+                return;
+            }
+
+            if (gameClock.IsPaused || Time.frameCount == introductionStartFrame)
+                return;
+
+            introductionElapsed += Time.unscaledDeltaTime;
+            if (introductionElapsed >= introductionDuration)
+            {
+                SkipIntroduction();
+                return;
+            }
+
+            ApplyIntroductionPose(introductionElapsed / introductionDuration);
+        }
+
+        private void ApplyIntroductionPose(float progress)
+        {
+            // Hold the panorama briefly, then ease the orbit and zoom into the follow view.
+            float blend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 1f, progress));
+            Quaternion rotation = Quaternion.Euler(Mathf.Lerp(introductionPitch, pitch, blend),
+                Mathf.Lerp(yaw + introductionYawOffset, yaw, blend), 0f);
+            Vector3 panoramaPivot = new(followCenter.x, introductionPivotHeight, followCenter.y);
+            Vector3 pivot = Vector3.Lerp(panoramaPivot, GetFollowPivot(), blend);
+            float orbitDistance = Mathf.Lerp(introductionDistance, distance * distanceScale, blend);
+            transform.SetPositionAndRotation(pivot - rotation * Vector3.forward * orbitDistance, rotation);
+        }
+
+        private Vector3 GetFollowPivot()
         {
             Vector3 pivot = target.position + Vector3.up * targetHeight;
             float halfWidth = Mathf.Max(0f, followHalfExtents.x);
             float halfDepth = Mathf.Max(0f, followHalfExtents.y);
             pivot.x = Mathf.Clamp(pivot.x, followCenter.x - halfWidth, followCenter.x + halfWidth);
             pivot.z = Mathf.Clamp(pivot.z, followCenter.y - halfDepth, followCenter.y + halfDepth);
-            return pivot - rotation * Vector3.forward * (distance * distanceScale);
+            return pivot;
         }
     }
 }

@@ -34,6 +34,8 @@ namespace DontFeedTheBeast.Tests
             stats = roots.Select(root => root.GetComponent<PlayerStats>()).Single(item => item != null);
             clock = roots.Select(root => root.GetComponent<GameClock>()).Single(item => item != null);
             hud = roots.Select(root => root.GetComponent<GameplayHud>()).Single(item => item != null);
+            roots.Select(root => root.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>())
+                .Single(item => item != null).SkipIntroduction();
             yield return null;
         }
 
@@ -57,8 +59,8 @@ namespace DontFeedTheBeast.Tests
             foreach (var food in director.ActiveFoods)
             {
                 Vector3 p = food.Position;
-                Assert.That(Mathf.Abs(p.x), Is.LessThan(13f));
-                Assert.That(Mathf.Abs(p.z), Is.LessThan(11f));
+                Assert.That(Mathf.Abs(p.x), Is.LessThan(19f));
+                Assert.That(Mathf.Abs(p.z), Is.LessThan(16f));
                 Assert.That(Physics.Raycast(p + Vector3.up, Vector3.down, out var hit, 1.1f), Is.True);
                 Assert.That(hit.point.y, Is.EqualTo(p.y).Within(0.09));
             }
