@@ -17,8 +17,8 @@ namespace DontFeedTheBeast.Player
 
         public static PlayerResourceRates Default => new()
         {
-            WalkWeightLossPerSecond = 0.05f,
-            SprintWeightLossPerSecond = 0.25f,
+            WalkWeightLossPerSecond = 0.08f,
+            SprintWeightLossPerSecond = 0.50f,
             SprintEnergyCostPerSecond = 9f,
             WalkEnergyRecoveryPerSecond = 4f,
             RestEnergyRecoveryPerSecond = 7f,

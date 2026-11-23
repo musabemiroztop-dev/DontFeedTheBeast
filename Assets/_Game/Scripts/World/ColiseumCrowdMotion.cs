@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Core;
 using UnityEngine;
 
 namespace DontFeedTheBeast.World
@@ -5,33 +6,40 @@ namespace DontFeedTheBeast.World
     [DisallowMultipleComponent]
     public sealed class ColiseumCrowdMotion : MonoBehaviour
     {
-        [SerializeField] private Transform[] sections;
+        private static readonly int CheerClock = Shader.PropertyToID("_CheerClock");
 
-        private Vector3[] restingPositions;
+        [SerializeField] private Renderer[] renderers;
+        private MaterialPropertyBlock properties;
+        private GameClock gameClock;
+        private float elapsed;
 
-        public void Configure(Transform[] crowdSections) => sections = crowdSections;
+        public void Configure(Renderer[] crowdRenderers) => renderers = crowdRenderers;
 
-        private void Awake()
+        private void Start()
         {
-            if (sections == null)
-                return;
-
-            restingPositions = new Vector3[sections.Length];
-            for (int i = 0; i < sections.Length; i++)
-                restingPositions[i] = sections[i].localPosition;
+            properties = new MaterialPropertyBlock();
+            foreach (GameObject root in gameObject.scene.GetRootGameObjects())
+            {
+                if (root.TryGetComponent(out gameClock))
+                    break;
+            }
         }
 
         private void LateUpdate()
         {
-            if (restingPositions == null)
+            if (renderers == null || gameClock != null && gameClock.IsPaused)
                 return;
 
-            double time = Time.timeAsDouble;
-            for (int i = 0; i < sections.Length; i++)
+            float delta = gameClock != null && gameClock.IsIntroducing ? Time.unscaledDeltaTime : Time.deltaTime;
+            if (delta <= 0f)
+                return;
+
+            elapsed += delta;
+            foreach (Renderer renderer in renderers)
             {
-                double wave = System.Math.Sin(time * (2.1d + i % 3 * 0.31d) + i * 2.4d);
-                float lift = Mathf.Max(0f, (float)wave) * (0.065f + i % 3 * 0.019f);
-                sections[i].localPosition = restingPositions[i] + Vector3.up * lift;
+                renderer.GetPropertyBlock(properties);
+                properties.SetFloat(CheerClock, elapsed);
+                renderer.SetPropertyBlock(properties);
             }
         }
     }

@@ -9,26 +9,54 @@ namespace DontFeedTheBeast.Core
     public sealed class GameClock : MonoBehaviour
     {
         private static GameClock pauseOwner;
-        private static GameClock introductionOwner;
+        private static int activeIntroductions;
         private static double lastResumeInputTime = double.NegativeInfinity;
         private static float previousTimeScale;
+        private int clockPlaySession = -1;
         private double runStartedAt;
         private double? runEndedAt;
 
+        internal static int PlaySession { get; private set; }
         public double ElapsedTime { get; private set; }
         public double RunElapsedTime => (runEndedAt ?? ElapsedTime) - runStartedAt;
         public bool IsPaused => pauseOwner != null;
-        public bool IsIntroducing => introductionOwner == this;
+        public bool IsIntroducing { get; private set; }
         public float DeltaTime => !IsSimulationHeld && Time.timeScale > 0f ? Time.deltaTime : 0f;
 
-        private static bool IsSimulationHeld => pauseOwner != null || introductionOwner != null;
+        private static bool IsSimulationHeld => pauseOwner != null || activeIntroductions > 0;
 
         internal event Action Paused;
+        internal event Action RunStarted;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void BeginPlaySession()
+        {
+            if (IsSimulationHeld)
+                Time.timeScale = previousTimeScale;
+
+            PlaySession++;
+            pauseOwner = null;
+            activeIntroductions = 0;
+            lastResumeInputTime = double.NegativeInfinity;
+        }
+
+        private void OnEnable()
+        {
+            if (clockPlaySession == PlaySession)
+                return;
+
+            clockPlaySession = PlaySession;
+            IsIntroducing = false;
+            ElapsedTime = 0d;
+            runStartedAt = 0d;
+            runEndedAt = null;
+        }
 
         internal void MarkRunStart()
         {
             runStartedAt = ElapsedTime;
             runEndedAt = null;
+            RunStarted?.Invoke();
         }
 
         internal void MarkRunEnd() => runEndedAt = ElapsedTime;
@@ -63,20 +91,24 @@ namespace DontFeedTheBeast.Core
 
         internal bool BeginIntroduction()
         {
-            if (!isActiveAndEnabled || introductionOwner != null)
+            if (!isActiveAndEnabled)
                 return false;
+            if (IsIntroducing)
+                return true;
 
             HoldSimulation();
-            introductionOwner = this;
+            IsIntroducing = true;
+            activeIntroductions++;
             return true;
         }
 
         internal void EndIntroduction()
         {
-            if (introductionOwner != this)
+            if (clockPlaySession != PlaySession || !IsIntroducing)
                 return;
 
-            introductionOwner = null;
+            IsIntroducing = false;
+            activeIntroductions--;
             RestoreSimulationIfReady();
         }
 

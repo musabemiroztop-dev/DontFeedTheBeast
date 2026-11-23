@@ -39,45 +39,49 @@ public static class FestivalColiseumAuthoring
             var motion = root.GetComponent<ColiseumCrowdMotion>();
             if (motion == null)
                 motion = root.AddComponent<ColiseumCrowdMotion>();
-            var crowdSections = new List<Transform>(8);
+            var visibility = root.GetComponent<ColiseumVisibility>();
+            if (visibility == null)
+                visibility = root.AddComponent<ColiseumVisibility>();
+
+            Material crowdSurface = GetCrowdSurface();
+            var crowdRenderers = new List<Renderer>(12);
+            var sections = new List<ColiseumVisibility.Section>(12);
+            const int segmentsPerSection = 4;
             for (int sector = 0; sector < SegmentCount / SegmentsPerSector; sector++)
             {
-                var stonework = new Batch();
-                var crowdA = new Batch();
-                var crowdB = new Batch();
-                for (int local = 0; local < SegmentsPerSector; local++)
-                {
-                    int segment = sector * SegmentsPerSector + local;
-                    if (segment < 2 || segment >= SegmentCount - 2)
-                        continue;
-
-                    BuildSeating(stonework, local < 6 ? crowdA : crowdB, track, segment, random);
-                }
-
-                switch (sector)
-                {
-                    case 0:
-                        MainGate(stonework);
-                        Tower(stonework, track.Facing(7, 12.5f), 13.2f);
-                        SideScreen(stonework, track.Facing(12, 9.2f), 8.05f, true);
-                        break;
-                    case 1:
-                        SideScreen(stonework, track.Facing(17, 6.1f), 5.5f, false);
-                        break;
-                    case 3:
-                        Tower(stonework, track.Facing(43, 11.15f), 12.65f);
-                        SideScreen(stonework, track.Facing(40, 6.9f), 5.5f, true);
-                        break;
-                }
-
                 string id = (sector + 1).ToString("00");
                 Transform sectorRoot = Child(root.transform, "Coliseum Sector " + id);
-                stonework.Bake(sectorRoot, "Architecture", "Architecture_" + id, castShadows: true);
-                crowdSections.Add(crowdA.Bake(sectorRoot, "Home Stand", "Crowd_" + id + "_A", castShadows: false));
-                crowdSections.Add(crowdB.Bake(sectorRoot, "Away Stand", "Crowd_" + id + "_B", castShadows: false));
+                var foundation = new Batch();
+                for (int group = 0; group < SegmentsPerSector / segmentsPerSection; group++)
+                {
+                    var terraces = new Batch();
+                    var crowd = new Batch();
+                    int from = sector * SegmentsPerSector + group * segmentsPerSection;
+                    for (int segment = from; segment < from + segmentsPerSection; segment++)
+                    {
+                        if (segment < 2 || segment >= SegmentCount - 2)
+                            continue;
+
+                        BuildSeating(foundation, terraces, crowd, track, segment, random);
+                        BuildLandmark(terraces, track, segment);
+                    }
+
+                    char letter = (char)('A' + group);
+                    string groupId = id + "_" + letter;
+                    Transform groupRoot = Child(sectorRoot, "Tier Section " + letter);
+                    MeshRenderer arch = terraces.Bake(groupRoot, "Terraces", "Terraces_" + groupId);
+                    MeshRenderer audience = crowd.Bake(groupRoot, "Crowd", "Crowd_" + groupId, crowdSurface);
+                    crowdRenderers.Add(audience);
+                    sections.Add(new ColiseumVisibility.Section(arch, audience));
+                }
+
+                if (sector == 0)
+                    MainGate(foundation);
+                foundation.Bake(sectorRoot, "Architecture", "Architecture_" + id);
             }
 
-            motion.Configure(crowdSections.ToArray());
+            motion.Configure(crowdRenderers.ToArray());
+            visibility.Configure(sections.ToArray(), new Vector2(20f, 17f));
             if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                 throw new InvalidOperationException("Could not save the FestivalColiseum prefab.");
             AssetDatabase.SaveAssets();
@@ -88,15 +92,41 @@ public static class FestivalColiseumAuthoring
         }
     }
 
-    private static void BuildSeating(Batch stonework, Batch spectators, Track track, int segment,
+    private static Material GetCrowdSurface()
+    {
+        const string path = MeshDirectory + "/CrowdSurface.mat";
+        var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (material != null)
+            return material;
+
+        var shader = AssetDatabase.LoadAssetAtPath<Shader>(Art + "/ColiseumCrowd.shader");
+        if (shader == null)
+            throw new InvalidOperationException("The coliseum crowd shader is missing.");
+
+        material = new Material(shader) { name = "CrowdSurface" };
+        AssetDatabase.CreateAsset(material, path);
+        return material;
+    }
+
+    private static void BuildLandmark(Batch terraces, Track track, int segment)
+    {
+        switch (segment)
+        {
+            case 7: Tower(terraces, track.Facing(7, 12.5f), 13.2f); break;
+            case 12: SideScreen(terraces, track.Facing(12, 9.2f), 8.05f, true); break;
+            case 17: SideScreen(terraces, track.Facing(17, 6.1f), 5.5f, false); break;
+            case 40: SideScreen(terraces, track.Facing(40, 6.9f), 5.5f, true); break;
+            case 43: Tower(terraces, track.Facing(43, 11.15f), 12.65f); break;
+        }
+    }
+
+    private static void BuildSeating(Batch foundation, Batch stonework, Batch spectators, Track track, int segment,
         System.Random random)
     {
-        int tiers = TierCount(segment);
-        bool foreground = tiers == 1;
-        stonework.Band(track, segment, .03f, .98f, .06f, foreground ? .64f : .89f, "Stone");
-        float copingHeight = foreground ? .64f : .89f;
-        stonework.Band(track, segment, -.11f, 1.06f, copingHeight, copingHeight + .16f, "CreamStone");
-        stonework.Band(track, segment, .005f, .15f, .28f, .50f, segment % 3 == 0 ? "CreamStone" : "FestivalRed");
+        int tiers = segment <= 17 || segment >= 41 ? 5 : 4;
+        foundation.Band(track, segment, .03f, .98f, .06f, .89f, "Stone");
+        foundation.Band(track, segment, -.11f, 1.06f, .89f, 1.05f, "CreamStone");
+        foundation.Band(track, segment, .005f, .15f, .28f, .50f, segment % 3 == 0 ? "CreamStone" : "FestivalRed");
 
         for (int tier = 0; tier < tiers; tier++)
         {
@@ -109,14 +139,14 @@ public static class FestivalColiseumAuthoring
                 (segment + tier) % 2 == 0 ? "TileRose" : "Copper");
 
             bool aisle = segment % 5 == 2;
-            for (int row = 0; row < (foreground ? 1 : 2); row++)
+            for (int row = 0; row < 2; row++)
             {
                 float rowOffset = offset + (row == 0 ? .87f : 1.77f);
                 float rowHeight = height + row * .20f;
                 stonework.Band(track, segment, rowOffset + .15f, rowOffset + .50f,
                     height, rowHeight + .115f, aisle ? "Stone" : "DarkStone");
                 if (!aisle)
-                    PopulateRow(spectators, track, segment, rowOffset, rowHeight, row, random);
+                    PopulateRow(spectators, track, segment, rowOffset, rowHeight, row, tier >= 3, random);
             }
 
             if (aisle && tier + 1 < tiers)
@@ -132,8 +162,6 @@ public static class FestivalColiseumAuthoring
         float back = FirstTierOffset + tiers * TierDepth;
         stonework.Band(track, segment, back, back + 1.76f, .02f, crest + .58f, "Stone");
         stonework.Band(track, segment, back - .18f, back + 1.89f, crest + .51f, crest + .83f, "CreamStone");
-        if (foreground)
-            return;
 
         Frame gallery = track.Facing(segment + .5f, back + .62f);
         float width = (track.Edge(segment + 1, back + .62f) - track.Edge(segment, back + .62f)).magnitude;
@@ -154,19 +182,8 @@ public static class FestivalColiseumAuthoring
             facia.Ellipsoid(stonework, new Vector3(0f, crest + .89f, .25f), new Vector3(.32f, .34f, .24f), "GoldGlow");
     }
 
-    private static int TierCount(int segment)
-    {
-        if (segment <= 13 || segment >= 44)
-            return 5;
-        if (segment <= 17 || segment >= 41)
-            return 4;
-        if (segment <= 20 || segment >= 38)
-            return 2;
-        return 1;
-    }
-
     private static void PopulateRow(Batch crowd, Track track, int segment, float offset, float height,
-        int row, System.Random random)
+        int row, bool distant, System.Random random)
     {
         float width = (track.Edge(segment + 1, offset) - track.Edge(segment, offset)).magnitude;
         int count = Mathf.Clamp(Mathf.FloorToInt(width / .81f), 3, 7);
@@ -182,21 +199,29 @@ public static class FestivalColiseumAuthoring
             float broad = size * RandomBetween(random, .81f, 1.19f);
             string shirt = Wardrobe[random.Next(Wardrobe.Length)];
             string skin = Skin[random.Next(Skin.Length)];
-            person.Box(crowd, new Vector3(0f, height + .20f * size, .02f),
-                new Vector3(.26f * broad, .35f * size, .28f * size), "DarkStone");
+            int firstVertex = crowd.VertexCount;
+            if (!distant)
+                person.Box(crowd, new Vector3(0f, height + .20f * size, .02f),
+                    new Vector3(.26f * broad, .35f * size, .28f * size), "DarkStone");
             person.Ellipsoid(crowd, new Vector3(0f, height + .58f * size, 0f),
-                new Vector3(.46f * broad, .62f * size, .36f * size), shirt);
+                new Vector3(.46f * broad, .62f * size, .36f * size), shirt, distant);
             Vector3 head = new(0f, height + 1.01f * size, .035f);
-            person.Ellipsoid(crowd, head, new Vector3(.34f, .38f, .33f) * size, skin);
-            if (random.NextDouble() < .29d)
+            person.Ellipsoid(crowd, head, new Vector3(.34f, .38f, .33f) * size, skin, distant);
+            if (!distant && random.NextDouble() < .29d)
             {
                 person.Ellipsoid(crowd, head + new Vector3(0f, .11f, -.025f) * size,
                     new Vector3(.36f, .26f, .35f) * size, row == 0 ? "Grill" : shirt);
             }
 
             int gesture = random.Next(6);
-            Arm(crowd, person, height, size, broad, -1, gesture < 3, shirt, skin);
-            Arm(crowd, person, height, size, broad, 1, gesture == 1 || gesture == 3, shirt, skin);
+            if (!distant || gesture < 2)
+                Arm(crowd, person, height, size, broad, -1, gesture < 3, shirt, skin);
+            if (!distant)
+                Arm(crowd, person, height, size, broad, 1, gesture == 1 || gesture == 3, shirt, skin);
+
+            float amplitude = random.NextDouble() < .24d ? 0f : RandomBetween(random, .30f, 1f);
+            crowd.MarkSpectator(firstVertex, height, size, RandomBetween(random, 0f, 2f * Mathf.PI),
+                RandomBetween(random, .83f, 2.7f), amplitude);
         }
     }
 
@@ -497,8 +522,8 @@ public static class FestivalColiseumAuthoring
         public void Box(Batch batch, Vector3 position, Vector3 size, string material) =>
             batch.Box(World(position), size, Rotation, material);
 
-        public void Ellipsoid(Batch batch, Vector3 position, Vector3 size, string material) =>
-            batch.Ellipsoid(World(position), size, Rotation, material);
+        public void Ellipsoid(Batch batch, Vector3 position, Vector3 size, string material, bool distant = false) =>
+            batch.Ellipsoid(World(position), size, Rotation, material, distant);
 
         public void Polygon(Batch batch, Vector2[] outline, float z, float thickness, string material) =>
             batch.Polygon(this, outline, z, thickness, material);
@@ -559,6 +584,19 @@ public static class FestivalColiseumAuthoring
     {
         private readonly List<Vector3> vertices = new();
         private readonly Dictionary<string, List<int>> triangles = new();
+        private readonly List<Vector4> spectatorMotion = new();
+
+        public int VertexCount => vertices.Count;
+
+        public void MarkSpectator(int firstVertex, float height, float size, float phase, float speed, float amplitude)
+        {
+            for (int i = firstVertex; i < vertices.Count; i++)
+            {
+                float influence = Mathf.SmoothStep(0f, 1f,
+                    Mathf.InverseLerp(height + .3f * size, height + 1.12f * size, vertices[i].y));
+                spectatorMotion.Add(new Vector4(phase, speed, amplitude, influence));
+            }
+        }
 
         private List<int> For(string material)
         {
@@ -625,10 +663,10 @@ public static class FestivalColiseumAuthoring
             Quad(bb, bt, ct, cb, indices);
         }
 
-        public void Ellipsoid(Vector3 center, Vector3 size, Quaternion rotation, string material)
+        public void Ellipsoid(Vector3 center, Vector3 size, Quaternion rotation, string material, bool distant)
         {
-            const int slices = 8;
-            const int steps = 3;
+            int slices = distant ? 6 : 8;
+            int steps = distant ? 2 : 3;
             Vector3 r = size * .5f;
             List<int> indices = For(material);
             int south = vertices.Count;
@@ -680,7 +718,7 @@ public static class FestivalColiseumAuthoring
             target.Add(c);
         }
 
-        public Transform Bake(Transform parent, string name, string assetName, bool castShadows)
+        public MeshRenderer Bake(Transform parent, string name, string assetName, Material crowdSurface = null)
         {
             string[] keys = triangles.Keys.OrderBy(key => key, StringComparer.Ordinal).ToArray();
             Material[] materials = keys.Select(key => AssetDatabase.LoadAssetAtPath<Material>(Art + "/" + key + ".mat")).ToArray();
@@ -689,11 +727,42 @@ public static class FestivalColiseumAuthoring
 
             var mesh = new Mesh { name = assetName, indexFormat = vertices.Count >= 65536 ? IndexFormat.UInt32 : IndexFormat.UInt16 };
             mesh.SetVertices(vertices);
-            mesh.subMeshCount = keys.Length;
-            for (int i = 0; i < keys.Length; i++)
-                mesh.SetTriangles(triangles[keys[i]], i, calculateBounds: false);
+            if (crowdSurface == null)
+            {
+                mesh.subMeshCount = keys.Length;
+                for (int i = 0; i < keys.Length; i++)
+                    mesh.SetTriangles(triangles[keys[i]], i, calculateBounds: false);
+            }
+            else
+            {
+                if (spectatorMotion.Count != vertices.Count)
+                    throw new InvalidOperationException("A crowd vertex is missing independent animation data.");
+
+                var colors = new Color32[vertices.Count];
+                var mergedTriangles = new List<int>();
+                for (int i = 0; i < keys.Length; i++)
+                {
+                    Color tint = materials[i].GetColor("_BaseColor");
+                    Color32 color = QualitySettings.activeColorSpace == ColorSpace.Linear ? tint.linear : tint;
+                    List<int> indices = triangles[keys[i]];
+                    foreach (int index in indices)
+                        colors[index] = color;
+                    mergedTriangles.AddRange(indices);
+                }
+                mesh.colors32 = colors;
+                mesh.SetUVs(1, spectatorMotion);
+                mesh.SetTriangles(mergedTriangles, 0, calculateBounds: false);
+                materials = new[] { crowdSurface };
+            }
+
             mesh.RecalculateNormals();
             mesh.RecalculateBounds();
+            if (crowdSurface != null)
+            {
+                Bounds bounds = mesh.bounds;
+                bounds.Expand(.18f);
+                mesh.bounds = bounds;
+            }
 
             string path = MeshDirectory + "/" + assetName + ".asset";
             var asset = AssetDatabase.LoadAssetAtPath<Mesh>(path);
@@ -712,10 +781,10 @@ public static class FestivalColiseumAuthoring
             child.gameObject.AddComponent<MeshFilter>().sharedMesh = asset;
             MeshRenderer renderer = child.gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterials = materials;
-            renderer.shadowCastingMode = castShadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+            renderer.shadowCastingMode = crowdSurface == null ? ShadowCastingMode.On : ShadowCastingMode.Off;
             renderer.lightProbeUsage = LightProbeUsage.Off;
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
-            return child;
+            return renderer;
         }
     }
 }

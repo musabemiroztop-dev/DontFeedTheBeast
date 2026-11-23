@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq;
+using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Player;
 using NUnit.Framework;
@@ -50,12 +51,14 @@ namespace DontFeedTheBeast.Tests
                     camera = sceneCamera;
                 if (root.TryGetComponent(out GameClock sceneClock))
                     clock = sceneClock;
+                if (root.TryGetComponent(out FoodSpawnDirector food))
+                    food.enabled = false;
             }
 
             Assert.That(player, Is.Not.Null);
             Assert.That(camera, Is.Not.Null);
             Assert.That(clock, Is.Not.Null);
-            camera.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>().SkipIntroduction();
+            camera.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>().SkipIntroduction(includeFutureRuns: true);
             dodge = player.GetComponent<PlayerDodge>();
             Assert.That(dodge, Is.Not.Null);
             stats = player.GetComponent<PlayerStats>();

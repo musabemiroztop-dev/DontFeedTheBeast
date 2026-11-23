@@ -7,6 +7,8 @@ namespace DontFeedTheBeast.World
     [RequireComponent(typeof(Camera))]
     public sealed class IsometricFollowCamera : MonoBehaviour
     {
+        private const float MaximumIntroductionFrameStep = 0.1f;
+
         [SerializeField] private Transform target;
         [SerializeField] private GameClock gameClock;
         [SerializeField, Range(35f, 55f)] private float pitch = 48f;
@@ -18,7 +20,8 @@ namespace DontFeedTheBeast.World
         [SerializeField] private Vector2 followHalfExtents = new(11.5f, 9.5f);
 
         [Header("Coliseum Introduction")]
-        [SerializeField, Min(0f)] private float introductionDuration = 2.75f;
+        [SerializeField, Min(0f)] private float introductionDuration = 3.6f;
+        [SerializeField, Min(0f)] private float introductionHoldDuration = 0.9f;
         [SerializeField, Min(0.1f)] private float introductionDistance = 72f;
         [SerializeField, Range(35f, 75f)] private float introductionPitch = 57f;
         [SerializeField, Range(-90f, 90f)] private float introductionYawOffset = -22f;
@@ -27,7 +30,8 @@ namespace DontFeedTheBeast.World
         private Vector3 positionVelocity;
         private float distanceScale = 1f;
         private float introductionElapsed;
-        private bool introductionStarted;
+        private bool skipFutureIntroductions;
+        private int introductionPlaySession = -1;
         private int introductionStartFrame;
 
         public bool IsIntroductionPlaying { get; private set; }
@@ -39,35 +43,50 @@ namespace DontFeedTheBeast.World
 
         private void OnEnable()
         {
-            if (target == null)
-                return;
+            if (gameClock != null)
+                gameClock.RunStarted += PlayIntroduction;
 
-            if (!introductionStarted && introductionDuration > 0f && gameClock != null &&
-                gameClock.BeginIntroduction())
+            if (introductionPlaySession != GameClock.PlaySession)
             {
-                introductionStarted = true;
-                IsIntroductionPlaying = true;
-                introductionStartFrame = Time.frameCount;
-                ApplyIntroductionPose(0f);
-                return;
+                introductionPlaySession = GameClock.PlaySession;
+                skipFutureIntroductions = false;
+                IsIntroductionPlaying = false;
+                PlayIntroduction();
             }
 
-            SnapToTarget();
+            if (!IsIntroductionPlaying)
+                SnapToTarget();
         }
 
         private void OnDisable()
         {
+            if (gameClock != null)
+                gameClock.RunStarted -= PlayIntroduction;
             if (IsIntroductionPlaying)
                 EndIntroduction();
         }
 
-        public void SkipIntroduction()
+        public void SkipIntroduction(bool includeFutureRuns = false)
         {
+            if (includeFutureRuns)
+                skipFutureIntroductions = true;
             if (!IsIntroductionPlaying)
                 return;
 
             SnapToTarget();
             EndIntroduction();
+        }
+
+        private void PlayIntroduction()
+        {
+            if (skipFutureIntroductions || target == null || gameClock == null || introductionDuration <= 0f ||
+                !gameClock.BeginIntroduction())
+                return;
+
+            IsIntroductionPlaying = true;
+            introductionStartFrame = Time.frameCount;
+            introductionElapsed = 0f;
+            ApplyIntroductionPose(0f);
         }
 
         private void EndIntroduction()
@@ -115,20 +134,22 @@ namespace DontFeedTheBeast.World
             if (gameClock.IsPaused || Time.frameCount == introductionStartFrame)
                 return;
 
-            introductionElapsed += Time.unscaledDeltaTime;
+            // Loading and Editor stalls can make a single unscaled frame longer than the shot.
+            // Limit progress per frame so a stall cannot skip the reveal or approach.
+            introductionElapsed += Mathf.Min(Time.unscaledDeltaTime, MaximumIntroductionFrameStep);
             if (introductionElapsed >= introductionDuration)
             {
                 SkipIntroduction();
                 return;
             }
 
-            ApplyIntroductionPose(introductionElapsed / introductionDuration);
+            ApplyIntroductionPose(introductionElapsed);
         }
 
-        private void ApplyIntroductionPose(float progress)
+        private void ApplyIntroductionPose(float elapsed)
         {
-            // Hold the panorama briefly, then ease the orbit and zoom into the follow view.
-            float blend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.12f, 1f, progress));
+            float hold = Mathf.Min(introductionHoldDuration, introductionDuration * 0.75f);
+            float blend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(hold, introductionDuration, elapsed));
             Quaternion rotation = Quaternion.Euler(Mathf.Lerp(introductionPitch, pitch, blend),
                 Mathf.Lerp(yaw + introductionYawOffset, yaw, blend), 0f);
             Vector3 panoramaPivot = new(followCenter.x, introductionPivotHeight, followCenter.y);

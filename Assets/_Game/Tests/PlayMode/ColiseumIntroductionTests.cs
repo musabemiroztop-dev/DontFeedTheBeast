@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Threading;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Player;
@@ -40,6 +41,16 @@ namespace DontFeedTheBeast.Tests
                 InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
 #endif
             keyboard = InputSystem.AddDevice<Keyboard>();
+            yield return LoadGameplayScene();
+        }
+
+        private IEnumerator LoadGameplayScene()
+        {
+            clock = null;
+            followCamera = null;
+            food = null;
+            hud = null;
+            player = null;
             yield return SceneManager.LoadSceneAsync(GameplayPath, LoadSceneMode.Additive);
             scene = SceneManager.GetSceneByPath(GameplayPath);
             foreach (GameObject root in scene.GetRootGameObjects())
@@ -57,6 +68,7 @@ namespace DontFeedTheBeast.Tests
             Assert.That(hud, Is.Not.Null);
             Assert.That(player, Is.Not.Null);
             Assert.That(followCamera.IsIntroductionPlaying, Is.True);
+            Assert.That(Vector3.Distance(followCamera.transform.position, player.transform.position), Is.GreaterThan(60f));
         }
 
         [UnityTearDown]
@@ -86,7 +98,7 @@ namespace DontFeedTheBeast.Tests
             PlayerResourceSnapshot resources = player.Current;
             InputState.Change(keyboard, new KeyboardState(Key.W, Key.Space), InputUpdateType.Dynamic);
             Assert.That(keyboard.spaceKey.isPressed, Is.True);
-            yield return new WaitForSecondsRealtime(0.8f);
+            yield return new WaitForSecondsRealtime(0.35f);
 
             Assert.That(followCamera.IsIntroductionPlaying, Is.True);
             Assert.That(clock.IsPaused, Is.False);
@@ -98,10 +110,17 @@ namespace DontFeedTheBeast.Tests
             Assert.That(player.Current.Hunger, Is.EqualTo(resources.Hunger));
             Assert.That(player.Current.WeightKg, Is.EqualTo(resources.WeightKg));
             Assert.That(player.Current.Energy, Is.EqualTo(resources.Energy));
-            Assert.That(Vector3.Distance(followCamera.transform.position, openingPosition), Is.GreaterThan(1f));
+            Assert.That(followCamera.transform.position, Is.EqualTo(openingPosition));
+
+            double approachTimeout = Time.realtimeSinceStartupAsDouble + 3d;
+            while (Vector3.Distance(followCamera.transform.position, openingPosition) < 2f &&
+                   Time.realtimeSinceStartupAsDouble < approachTimeout)
+                yield return null;
+            Assert.That(followCamera.IsIntroductionPlaying, Is.True);
+            Assert.That(Vector3.Distance(followCamera.transform.position, openingPosition), Is.GreaterThanOrEqualTo(2f));
 
             InputState.Change(keyboard, new KeyboardState(Key.Space), InputUpdateType.Dynamic);
-            double timeout = Time.realtimeSinceStartupAsDouble + 4d;
+            double timeout = Time.realtimeSinceStartupAsDouble + 6d;
             while (followCamera.IsIntroductionPlaying && Time.realtimeSinceStartupAsDouble < timeout)
                 yield return null;
 
@@ -116,6 +135,56 @@ namespace DontFeedTheBeast.Tests
             Assert.That(player.Current.Energy, Is.EqualTo(resources.Energy));
             Assert.That(Quaternion.Angle(followCamera.transform.rotation, Quaternion.Euler(48f, 45f, 0f)),
                 Is.LessThan(0.01f));
+        }
+
+        [UnityTest]
+        public IEnumerator StartingAnotherRunRestoresTheWideShotAndGatesFoodAndHud()
+        {
+            Vector3 openingPosition = followCamera.transform.position;
+            followCamera.SkipIntroduction();
+            yield return null;
+            yield return null;
+            Assert.That(hud.enabled, Is.True);
+            Assert.That(food.ActiveFoods.Count, Is.EqualTo(food.ActiveLimit));
+
+            player.ResetForRun();
+            Assert.That(clock.RunElapsedTime, Is.Zero);
+            Assert.That(clock.IsIntroducing, Is.True);
+            Assert.That(followCamera.IsIntroductionPlaying, Is.True);
+            Assert.That(followCamera.transform.position, Is.EqualTo(openingPosition));
+            yield return null;
+            yield return null;
+            Assert.That(clock.RunElapsedTime, Is.Zero);
+            Assert.That(food.ActiveFoods, Is.Empty);
+            Assert.That(hud.enabled, Is.False);
+        }
+
+        [UnityTest]
+        public IEnumerator AStartupStallDoesNotSkipTheWideShot()
+        {
+            Vector3 openingPosition = followCamera.transform.position;
+            // Force a main-thread stall longer than the panorama hold.
+            Thread.Sleep(1100);
+            yield return null;
+            yield return null;
+
+            Assert.That(followCamera.IsIntroductionPlaying, Is.True);
+            Assert.That(followCamera.transform.position, Is.EqualTo(openingPosition));
+            Assert.That(clock.RunElapsedTime, Is.Zero);
+        }
+
+        [UnityTest]
+        public IEnumerator ReloadingGameplayStartsASeparateOpeningAfterReleasingThePreviousHold()
+        {
+            yield return SceneManager.UnloadSceneAsync(scene);
+            Assert.That(Time.timeScale, Is.EqualTo(initialTimeScale));
+
+            yield return LoadGameplayScene();
+            Assert.That(clock.RunElapsedTime, Is.Zero);
+            Assert.That(Time.timeScale, Is.Zero);
+            yield return null;
+            Assert.That(food.ActiveFoods, Is.Empty);
+            Assert.That(hud.enabled, Is.False);
         }
 
         [UnityTest]

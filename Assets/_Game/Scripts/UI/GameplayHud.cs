@@ -86,7 +86,7 @@ namespace DontFeedTheBeast.UI
                 return;
 
             PlayerResourceSnapshot current = stats.Current;
-            weightValue.text = current.WeightKg.ToString("N0", Turkish) + " kg";
+            weightValue.text = current.WeightKg.ToString("N1", Turkish) + " kg";
             hungerValue.text = Percentage(current.Hunger);
             energyValue.text = Percentage(current.Energy);
             scoreValue.text = score.ToString("N0", Turkish);

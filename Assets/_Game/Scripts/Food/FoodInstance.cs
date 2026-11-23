@@ -5,12 +5,11 @@ namespace DontFeedTheBeast.Food
     public sealed class FoodInstance
     {
         internal FoodInstance(FoodDefinition definition, GameObject view, GameObject warning,
-            int spawnIndex, double spawnedAt, double warningDuration)
+            double spawnedAt, double warningDuration)
         {
             Definition = definition;
             View = view;
             Warning = warning;
-            SpawnIndex = spawnIndex;
             Lifetime = new FoodLifetime(spawnedAt, definition.Lifetime, warningDuration);
         }
 
@@ -21,6 +20,5 @@ namespace DontFeedTheBeast.Food
 
         internal GameObject View { get; }
         internal GameObject Warning { get; }
-        internal int SpawnIndex { get; }
     }
 }

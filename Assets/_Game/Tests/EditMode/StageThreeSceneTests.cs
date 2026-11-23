@@ -39,7 +39,7 @@ namespace DontFeedTheBeast.Tests
         }
 
         [Test]
-        public void ExpandedArenaKeepsEveryFoodPointInsideClearWalkableFloor()
+        public void ExpandedArenaBindsRandomSpawningToTheActualWallsAndFloor()
         {
             Scene scene = SceneManager.GetSceneByPath(ScenePath);
             bool opened = !scene.isLoaded;
@@ -48,32 +48,30 @@ namespace DontFeedTheBeast.Tests
             try
             {
                 GameObject[] roots = scene.GetRootGameObjects();
-                Transform walls = roots.Single(root => root.name == "Arena").transform.Find("Boundary Walls");
+                Transform arena = roots.Single(root => root.name == "Arena").transform;
+                Transform walls = arena.Find("Boundary Walls");
                 Physics.SyncTransforms();
-                float west = walls.Find("West Wall/Wall Body").GetComponent<BoxCollider>().bounds.max.x;
-                float east = walls.Find("East Wall/Wall Body").GetComponent<BoxCollider>().bounds.min.x;
-                float south = walls.Find("South Wall/Wall Body").GetComponent<BoxCollider>().bounds.max.z;
-                float north = walls.Find("North Wall/Wall Body").GetComponent<BoxCollider>().bounds.min.z;
-                Assert.That(east - west, Is.EqualTo(40f).Within(0.01f));
-                Assert.That(north - south, Is.EqualTo(34f).Within(0.01f));
+                var west = walls.Find("West Wall/Wall Body").GetComponent<BoxCollider>();
+                var east = walls.Find("East Wall/Wall Body").GetComponent<BoxCollider>();
+                var south = walls.Find("South Wall/Wall Body").GetComponent<BoxCollider>();
+                var north = walls.Find("North Wall/Wall Body").GetComponent<BoxCollider>();
+                var floor = arena.Find("Floor/Limestone Foundation").GetComponent<BoxCollider>();
+                Assert.That(east.bounds.min.x - west.bounds.max.x, Is.EqualTo(40f).Within(0.01f));
+                Assert.That(north.bounds.min.z - south.bounds.max.z, Is.EqualTo(34f).Within(0.01f));
+                Assert.That(floor.bounds.max.y, Is.EqualTo(0f).Within(0.01f));
+                Assert.That(floor.bounds.min.x, Is.LessThan(west.bounds.max.x));
+                Assert.That(floor.bounds.max.x, Is.GreaterThan(east.bounds.min.x));
+                Assert.That(floor.bounds.min.z, Is.LessThan(south.bounds.max.z));
+                Assert.That(floor.bounds.max.z, Is.GreaterThan(north.bounds.min.z));
+
                 Component director = roots.Single(root => root.name == "Festival Food Spawns").GetComponent("FoodSpawnDirector");
                 using var settings = new SerializedObject(director);
-                SerializedProperty points = settings.FindProperty("spawnPoints");
-                int innerPoints = 0;
-                for (int i = 0; i < points.arraySize; i++)
-                {
-                    Vector3 point = director.transform.TransformPoint(points.GetArrayElementAtIndex(i).vector3Value);
-                    Assert.That(point.x, Is.InRange(west + 1f, east - 1f), $"Spawn {i}");
-                    Assert.That(point.z, Is.InRange(south + 1f, north - 1f), $"Spawn {i}");
-                    Assert.That(Physics.Raycast(point + Vector3.up * 0.95f, Vector3.down, out RaycastHit floor,
-                        1.2f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.True, $"Spawn {i}");
-                    Assert.That(floor.point.y, Is.EqualTo(point.y).Within(0.15f), $"Spawn {i}");
-                    Assert.That(Physics.CheckCapsule(point + Vector3.up * 0.6f, point + Vector3.up * 1.25f,
-                        0.52f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore), Is.False, $"Spawn {i}");
-                    if (i < 7 && new Vector2(point.x, point.z).magnitude < 11f)
-                        innerPoints++;
-                }
-                Assert.That(innerPoints, Is.GreaterThanOrEqualTo(5), "The opening fill stays reachable from the center.");
+                Assert.That(settings.FindProperty("spawnPoints"), Is.Null);
+                Assert.That(settings.FindProperty("playableFloor").objectReferenceValue, Is.SameAs(floor));
+                Assert.That(settings.FindProperty("westWall").objectReferenceValue, Is.SameAs(west));
+                Assert.That(settings.FindProperty("eastWall").objectReferenceValue, Is.SameAs(east));
+                Assert.That(settings.FindProperty("southWall").objectReferenceValue, Is.SameAs(south));
+                Assert.That(settings.FindProperty("northWall").objectReferenceValue, Is.SameAs(north));
             }
             finally
             {
@@ -107,7 +105,6 @@ namespace DontFeedTheBeast.Tests
                     .Select(i => catalog.GetArrayElementAtIndex(i).objectReferenceValue)
                     .Where(item => item != null).Distinct().Count(), Is.EqualTo(7));
                 Assert.That(config.FindProperty("activeLimit").intValue, Is.EqualTo(7));
-                Assert.That(config.FindProperty("spawnPoints").arraySize, Is.GreaterThan(7));
                 foreach (string name in new[] { "player", "clock", "hud", "expiryMarker" })
                     Assert.That(config.FindProperty(name).objectReferenceValue, Is.Not.Null, name);
             }

@@ -12,13 +12,6 @@ internal static class ArenaLayoutPolishAuthoring
     private const string FloorAsset = "Assets/_Game/Art/Stage3/FestivalFloorInlay.asset";
     private const float HalfWidth = 20f;
     private const float HalfDepth = 17f;
-    private static readonly Vector2[] FoodPoints =
-    {
-        new(-5.8f, 3.3f), new(6.5f, -4.3f), new(-9f, 4.2f), new(9.2f, 1.8f),
-        new(-3.3f, 8.5f), new(3.5f, -8f), new(10f, 7.8f), new(-10.2f, -5.5f),
-        new(14f, 3.6f), new(-14.6f, -3f), new(7f, 12.6f), new(-7.6f, -12.2f),
-        new(-12f, 10f), new(14.2f, -9.8f), new(2.5f, -13f), new(-2.5f, 13f)
-    };
 
     public static void Apply()
     {
@@ -29,7 +22,8 @@ internal static class ArenaLayoutPolishAuthoring
         Transform foundation = floor.Find("Limestone Foundation");
         foundation.localScale = new Vector3(41.6f, 0.6f, 35.6f);
 
-        SyncBoundary(arena.Find("Boundary Walls"));
+        Transform walls = arena.Find("Boundary Walls");
+        SyncBoundary(walls);
         Transform counters = arena.Find("Buffet Counters");
         TuneCounter(counters.Find("Paprika Counter"), 4.25f, 4.25f, "FestivalRed");
         TuneCounter(counters.Find("Mint Counter"), -10.2f, -8.3f, "Teal");
@@ -43,10 +37,13 @@ internal static class ArenaLayoutPolishAuthoring
         var director = roots.Single(root => root.name == "Festival Food Spawns").GetComponent("FoodSpawnDirector");
         using (var serialized = new SerializedObject(director))
         {
-            SerializedProperty points = serialized.FindProperty("spawnPoints");
-            points.arraySize = FoodPoints.Length;
-            for (int i = 0; i < points.arraySize; i++)
-                points.GetArrayElementAtIndex(i).vector3Value = new Vector3(FoodPoints[i].x, 0f, FoodPoints[i].y);
+            serialized.FindProperty("playableFloor").objectReferenceValue = foundation.GetComponent<BoxCollider>();
+            foreach (string side in new[] { "west", "east", "south", "north" })
+            {
+                string wallName = char.ToUpperInvariant(side[0]) + side.Substring(1) + " Wall/Wall Body";
+                serialized.FindProperty(side + "Wall").objectReferenceValue =
+                    walls.Find(wallName).GetComponent<BoxCollider>();
+            }
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -140,7 +137,8 @@ internal static class ArenaLayoutPolishAuthoring
         settings.FindProperty("distance").floatValue = 16.5f;
         settings.FindProperty("targetHeight").floatValue = 1.05f;
         settings.FindProperty("followHalfExtents").vector2Value = new Vector2(17f, 14.6f);
-        settings.FindProperty("introductionDuration").floatValue = 2.75f;
+        settings.FindProperty("introductionDuration").floatValue = 3.6f;
+        settings.FindProperty("introductionHoldDuration").floatValue = .9f;
         settings.FindProperty("introductionDistance").floatValue = 72f;
         settings.FindProperty("introductionPitch").floatValue = 57f;
         settings.FindProperty("introductionYawOffset").floatValue = -22f;
@@ -154,9 +152,9 @@ internal static class ArenaLayoutPolishAuthoring
     private static void BuildFloor(Transform floor)
     {
         RemovePrevious(floor, "Festival Mosaic");
-        var palette = new[] { "CreamStone", "Stone", "TileRose", "Copper", "GoldGlow", "FestivalRed", "Teal", "DarkStone" };
+        var palette = new[] { "CreamStone", "Stone", "TileRose", "Copper", "GoldGlow", "FestivalRed", "DarkStone" };
         var pattern = new FloorPattern(palette.Length);
-        pattern.RoundedPlaza(1, 7, 39.5f, 36.5f, 10.5f, -.14f, -.95f);
+        pattern.RoundedPlaza(1, 6, 39.5f, 36.5f, 10.5f, -.14f, -.95f);
         for (int x = 0; x < 20; x++)
         for (int z = 0; z < 17; z++)
         {
@@ -190,12 +188,6 @@ internal static class ArenaLayoutPolishAuthoring
         pattern.Ring(5, new Vector2(0f, .88f), .65f, 0, .025f, 24);
         pattern.Ring(5, new Vector2(.65f, .65f), .53f, 0, .025f, 24);
         pattern.Rectangle(4, -1.12f, -.54f, 1.12f, -.37f, .027f);
-        foreach (Vector2 point in FoodPoints)
-        {
-            pattern.Ring(0, point, .81f, 0f, .030f, 18);
-            pattern.Ring(3, point, .76f, .67f, .032f, 18);
-            pattern.Ring(6, point, .64f, .55f, .033f, 18);
-        }
 
         Mesh generated = pattern.Build();
         var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(FloorAsset);

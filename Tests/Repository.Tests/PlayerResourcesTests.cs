@@ -34,8 +34,8 @@ public sealed class PlayerResourcesTests
         Assert.That(resources.Current.Hunger, Is.EqualTo(100));
     }
 
-    [TestCase(PlayerActivity.Walking, 59.9, 21, 58)]
-    [TestCase(PlayerActivity.Sprinting, 59.5, 21.6, 32)]
+    [TestCase(PlayerActivity.Walking, 59.84, 21, 58)]
+    [TestCase(PlayerActivity.Sprinting, 59.0, 21.6, 32)]
     [TestCase(PlayerActivity.Resting, 60, 21, 64)]
     [TestCase(PlayerActivity.Dodging, 60, 21, 50)]
     public void EachActivityAppliesOnlyItsOwnRates(PlayerActivity activity,
@@ -60,6 +60,62 @@ public sealed class PlayerResourcesTests
         Assert.That(resources.TrySpendEnergy(18), Is.False);
         resources.Advance(1, PlayerActivity.Walking, 1);
         Assert.That(resources.Current.Energy, Is.EqualTo(4));
+    }
+
+    [Test]
+    public void SprintRecoveryAndFoodKeepTheIntendedRiskAndReward()
+    {
+        resources.Advance(10d, PlayerActivity.Sprinting, 1);
+        Assert.That(resources.Current.WeightKg, Is.EqualTo(55d));
+        Assert.That(resources.Current.Energy, Is.EqualTo(10d));
+        Assert.That(resources.Current.Hunger, Is.EqualTo(28d).Within(.0001d));
+
+        resources.Advance(10d, PlayerActivity.Walking, 2);
+        Assert.That(resources.Current.WeightKg, Is.EqualTo(54.2d).Within(.0001d));
+        Assert.That(resources.Current.Energy, Is.EqualTo(50d));
+        Assert.That(resources.Current.Hunger, Is.EqualTo(33d).Within(.0001d));
+        Assert.That(resources.ApplyResourceDelta(7d, -31d, -2d), Is.True);
+        Assert.That(resources.Current.WeightKg, Is.EqualTo(61.2d).Within(.0001d));
+        Assert.That(resources.Current.Hunger, Is.EqualTo(2d).Within(.0001d));
+        Assert.That(resources.Current.Energy, Is.EqualTo(48d));
+    }
+
+    [TestCase(40d, 37d)]
+    [TestCase(80d, 77d)]
+    public void SprintLossCrossesTheExistingHysteresisWithoutChangingThresholds(double unlock, double lockBelow)
+    {
+        resources.ApplyResourceDelta(unlock - 60d, 0d, 0d);
+        var timing = new AttackTiming(unlock, lockBelow);
+        timing.Reset(resources.Current.WeightKg);
+        Assert.That(timing.IsUnlocked, Is.True);
+        resources.Advance(6d, PlayerActivity.Sprinting, 1);
+        timing.UpdateWeight(resources.Current.WeightKg);
+        Assert.That(resources.Current.WeightKg, Is.EqualTo(lockBelow));
+        Assert.That(timing.IsUnlocked, Is.True);
+        resources.Advance(.1d, PlayerActivity.Sprinting, 2);
+        timing.UpdateWeight(resources.Current.WeightKg);
+        Assert.That(timing.IsUnlocked, Is.False);
+        timing.UpdateWeight(unlock);
+        Assert.That(timing.IsUnlocked, Is.True);
+    }
+
+    [Test]
+    public void StartingWeightReachesFortyInAbout82SecondsWithEnergyLimitedSprint()
+    {
+        const double step = .05d;
+        bool sprint = true;
+        int frame = 0;
+        while (resources.Current.WeightKg > 40d && frame < 3000)
+        {
+            if (resources.Current.Energy <= 0d)
+                sprint = false;
+            else if (resources.Current.Energy >= PlayerResources.MaximumEnergy)
+                sprint = true;
+            resources.Advance(step, sprint ? PlayerActivity.Sprinting : PlayerActivity.Walking, ++frame);
+        }
+        Assert.That(frame * step, Is.InRange(81.5d, 82.5d));
+        Assert.That(resources.Current.Health, Is.EqualTo(5));
+        Assert.That(resources.Current.Hunger, Is.InRange(69d, 73d));
     }
 
     [Test]

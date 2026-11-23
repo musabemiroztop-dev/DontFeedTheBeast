@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PlayerStatsBalance
   m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Player.PlayerStatsBalance
   rates:
-    WalkWeightLossPerSecond: 0.05
-    SprintWeightLossPerSecond: 0.25
+    WalkWeightLossPerSecond: 0.08
+    SprintWeightLossPerSecond: 0.5
     SprintEnergyCostPerSecond: 9
     WalkEnergyRecoveryPerSecond: 4
     RestEnergyRecoveryPerSecond: 7
