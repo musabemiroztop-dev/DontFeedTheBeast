@@ -19,5 +19,6 @@
     <Compile Include="../../Assets/_Game/Scripts/Player/PlayerResourceRates.cs" Link="PlayerResourceRates.cs" />
     <Compile Include="../../Assets/_Game/Scripts/Player/AttackTiming.cs" Link="AttackTiming.cs" />
     <Compile Include="../../Assets/_Game/Scripts/Food/FoodLifetime.cs" Link="FoodLifetime.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/Food/FoodSpawnSampler.cs" Link="FoodSpawnSampler.cs" />
   </ItemGroup>
 </Project>

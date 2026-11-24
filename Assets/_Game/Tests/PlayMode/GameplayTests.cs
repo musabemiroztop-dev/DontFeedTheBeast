@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Linq;
+using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Player;
 using NUnit.Framework;
@@ -49,11 +51,14 @@ namespace DontFeedTheBeast.Tests
                     camera = sceneCamera;
                 if (root.TryGetComponent(out GameClock sceneClock))
                     clock = sceneClock;
+                if (root.TryGetComponent(out FoodSpawnDirector food))
+                    food.enabled = false;
             }
 
             Assert.That(player, Is.Not.Null);
             Assert.That(camera, Is.Not.Null);
             Assert.That(clock, Is.Not.Null);
+            camera.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>().SkipIntroduction(includeFutureRuns: true);
             dodge = player.GetComponent<PlayerDodge>();
             Assert.That(dodge, Is.Not.Null);
             stats = player.GetComponent<PlayerStats>();
@@ -155,12 +160,12 @@ namespace DontFeedTheBeast.Tests
         {
             Vector3 cameraStart = camera.transform.position;
             SetKeys(Key.W, Key.D, Key.LeftShift);
-            yield return new WaitForSeconds(2.5f);
+            yield return new WaitForSeconds(3.45f);
             Vector3 stopped = player.position;
-            Assert.That(stopped.x, Is.InRange(12.5f, 14f));
+            Assert.That(stopped.x, Is.InRange(19f, 19.99f));
             yield return new WaitForSeconds(0.35f);
             Assert.That(Horizontal(player.position - stopped).magnitude, Is.LessThan(0.1f));
-            Assert.That(camera.transform.position.x - cameraStart.x, Is.InRange(6f, 12.3f));
+            Assert.That(camera.transform.position.x - cameraStart.x, Is.InRange(15f, 18.4f));
 
             Vector3 viewport = camera.WorldToViewportPoint(player.position + Vector3.up);
             Assert.That(viewport.z, Is.Positive);
@@ -172,17 +177,22 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator CameraKeepsPlayerVisibleInTheNearCorner()
         {
             SetKeys(Key.S, Key.D, Key.RightShift);
-            yield return new WaitForSeconds(2f);
-            Assert.That(player.position.z, Is.InRange(-12f, -11f));
+            yield return new WaitForSeconds(2.95f);
+            Assert.That(player.position.z, Is.InRange(-16.99f, -16f));
 
             SetKeys(Key.S, Key.A, Key.RightShift);
-            yield return new WaitForSeconds(2.5f);
-            Assert.That(player.position.x, Is.InRange(-14f, -13f));
+            yield return new WaitForSeconds(3.45f);
+            Assert.That(player.position.x, Is.InRange(-19.99f, -19f));
             SetKeys();
             yield return new WaitForSeconds(0.8f);
 
+            stats.ApplyResourceDelta(weightKg: 1940d);
+            yield return null;
+            var chef = player.Find("Replaceable Player Visual/Chef Prototype");
+            Assert.That(chef, Is.Not.Null);
+            float crownHeight = chef.GetComponentsInChildren<Renderer>().Max(renderer => renderer.bounds.max.y);
             Vector3 feet = camera.WorldToViewportPoint(player.position);
-            Vector3 head = camera.WorldToViewportPoint(player.position + 2.15f * Vector3.up);
+            Vector3 head = camera.WorldToViewportPoint(new Vector3(player.position.x, crownHeight, player.position.z));
             Assert.That(feet.x, Is.InRange(0.1f, 0.9f));
             Assert.That(feet.y, Is.GreaterThan(0.1f));
             Assert.That(head.y, Is.LessThan(0.9f));
@@ -192,9 +202,9 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator NorthWallContainsPlayer()
         {
             SetKeys(Key.W, Key.A, Key.LeftShift);
-            yield return new WaitForSeconds(2.2f);
+            yield return new WaitForSeconds(2.95f);
             Vector3 stopped = player.position;
-            Assert.That(stopped.z, Is.InRange(11f, 12f));
+            Assert.That(stopped.z, Is.InRange(16f, 16.99f));
             yield return new WaitForSeconds(0.35f);
             Assert.That(Horizontal(player.position - stopped).magnitude, Is.LessThan(0.1f));
         }
@@ -275,13 +285,13 @@ namespace DontFeedTheBeast.Tests
             Assert.That(player.position.z, Is.InRange(2.75f, 3.5f));
 
             yield return new WaitForSeconds(1.65f);
-            PlacePlayer(new Vector3(12.55f, 0.035f, 0f));
+            PlacePlayer(new Vector3(18.55f, 0.035f, 0f));
             SetKeys(Key.W, Key.D, Key.Space);
             yield return new WaitForSeconds(0.08f);
             Assert.That(dodge.IsDodging, Is.True);
             SetKeys();
             yield return new WaitForSeconds(0.24f);
-            Assert.That(player.position.x, Is.InRange(13.05f, 14f));
+            Assert.That(player.position.x, Is.InRange(19.05f, 19.99f));
             Assert.That(player.position.y, Is.InRange(-0.06f, 0.08f));
         }
 

@@ -1,4 +1,5 @@
 using System.Collections;
+using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.UI;
@@ -38,6 +39,12 @@ namespace DontFeedTheBeast.Tests
             Assert.That(stats, Is.Not.Null);
             Assert.That(abilities, Is.Not.Null);
             Assert.That(clock, Is.Not.Null);
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                root.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>()?.SkipIntroduction(includeFutureRuns: true);
+                if (root.TryGetComponent(out FoodSpawnDirector food))
+                    food.enabled = false;
+            }
             stats.ResetForRun();
             yield return null;
         }
@@ -57,7 +64,7 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator HudShowsLiveValuesAndFiveHeartSlots()
         {
-            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("60 kg"));
+            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("60,0 kg"));
             Assert.That(ReadLabel("HungerValue"), Is.EqualTo("%20"));
             Assert.That(ReadLabel("EnergyValue"), Is.EqualTo("%100"));
             Assert.That(ReadLabel("ScoreValue"), Is.EqualTo("0"));
@@ -68,12 +75,16 @@ namespace DontFeedTheBeast.Tests
             Assert.That(Find("Heart5Fill").GetComponent<CanvasRenderer>().GetMesh().vertexCount, Is.Positive);
             Assert.That(Find("EnergyFill").GetComponent<CanvasRenderer>().GetMesh().vertexCount, Is.Positive);
 
-            stats.ApplyResourceDelta(weightKg: -20, hunger: 34, energy: -65);
+            stats.ApplyResourceDelta(weightKg: -0.1d);
+            yield return null;
+            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("59,9 kg"));
+
+            stats.ApplyResourceDelta(weightKg: -19.9d, hunger: 34, energy: -65);
             Assert.That(stats.TryTakeDamage(2), Is.True);
             hud.SetScore(12480);
             yield return null;
 
-            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("40 kg"));
+            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("40,0 kg"));
             Assert.That(ReadLabel("HungerValue"), Is.EqualTo("%54"));
             Assert.That(ReadLabel("EnergyValue"), Is.EqualTo("%35"));
             Assert.That(ReadLabel("ScoreValue"), Is.EqualTo("12.480"));

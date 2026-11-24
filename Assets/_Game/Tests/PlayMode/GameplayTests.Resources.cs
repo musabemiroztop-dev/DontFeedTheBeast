@@ -39,7 +39,7 @@ namespace DontFeedTheBeast.Tests
             double startTime = clock.ElapsedTime;
             yield return new WaitForSeconds(0.4f);
             double elapsed = clock.ElapsedTime - startTime;
-            Assert.That((before.WeightKg - stats.Current.WeightKg) / elapsed, Is.EqualTo(0.05d).Within(0.007d));
+            Assert.That((before.WeightKg - stats.Current.WeightKg) / elapsed, Is.EqualTo(0.08d).Within(0.009d));
             Assert.That((stats.Current.Energy - before.Energy) / elapsed, Is.EqualTo(4d).Within(0.2d));
             Assert.That((stats.Current.Hunger - before.Hunger) / elapsed, Is.EqualTo(0.5d).Within(0.02d));
 
@@ -49,13 +49,13 @@ namespace DontFeedTheBeast.Tests
             startTime = clock.ElapsedTime;
             yield return new WaitForSeconds(0.42f);
             elapsed = clock.ElapsedTime - startTime;
-            Assert.That((before.WeightKg - stats.Current.WeightKg) / elapsed, Is.EqualTo(0.25d).Within(0.025d));
+            Assert.That((before.WeightKg - stats.Current.WeightKg) / elapsed, Is.EqualTo(0.50d).Within(0.04d));
             Assert.That((before.Energy - stats.Current.Energy) / elapsed, Is.EqualTo(9d).Within(0.5d));
             Assert.That((stats.Current.Hunger - before.Hunger) / elapsed, Is.EqualTo(0.8d).Within(0.04d));
 
             SetKeys();
             yield return new WaitForSeconds(0.4f);
-            PlacePlayer(new Vector3(12.6f, 0.035f, 0f));
+            PlacePlayer(new Vector3(18.6f, 0.035f, 0f));
             SetKeys(Key.W, Key.D, Key.LeftShift);
             yield return new WaitForSeconds(0.5f);
             before = stats.Current;

@@ -39,6 +39,48 @@ namespace DontFeedTheBeast.Tests
         }
 
         [Test]
+        public void ExpandedArenaBindsRandomSpawningToTheActualWallsAndFloor()
+        {
+            Scene scene = SceneManager.GetSceneByPath(ScenePath);
+            bool opened = !scene.isLoaded;
+            if (opened)
+                scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            try
+            {
+                GameObject[] roots = scene.GetRootGameObjects();
+                Transform arena = roots.Single(root => root.name == "Arena").transform;
+                Transform walls = arena.Find("Boundary Walls");
+                Physics.SyncTransforms();
+                var west = walls.Find("West Wall/Wall Body").GetComponent<BoxCollider>();
+                var east = walls.Find("East Wall/Wall Body").GetComponent<BoxCollider>();
+                var south = walls.Find("South Wall/Wall Body").GetComponent<BoxCollider>();
+                var north = walls.Find("North Wall/Wall Body").GetComponent<BoxCollider>();
+                var floor = arena.Find("Floor/Limestone Foundation").GetComponent<BoxCollider>();
+                Assert.That(east.bounds.min.x - west.bounds.max.x, Is.EqualTo(40f).Within(0.01f));
+                Assert.That(north.bounds.min.z - south.bounds.max.z, Is.EqualTo(34f).Within(0.01f));
+                Assert.That(floor.bounds.max.y, Is.EqualTo(0f).Within(0.01f));
+                Assert.That(floor.bounds.min.x, Is.LessThan(west.bounds.max.x));
+                Assert.That(floor.bounds.max.x, Is.GreaterThan(east.bounds.min.x));
+                Assert.That(floor.bounds.min.z, Is.LessThan(south.bounds.max.z));
+                Assert.That(floor.bounds.max.z, Is.GreaterThan(north.bounds.min.z));
+
+                Component director = roots.Single(root => root.name == "Festival Food Spawns").GetComponent("FoodSpawnDirector");
+                using var settings = new SerializedObject(director);
+                Assert.That(settings.FindProperty("spawnPoints"), Is.Null);
+                Assert.That(settings.FindProperty("playableFloor").objectReferenceValue, Is.SameAs(floor));
+                Assert.That(settings.FindProperty("westWall").objectReferenceValue, Is.SameAs(west));
+                Assert.That(settings.FindProperty("eastWall").objectReferenceValue, Is.SameAs(east));
+                Assert.That(settings.FindProperty("southWall").objectReferenceValue, Is.SameAs(south));
+                Assert.That(settings.FindProperty("northWall").objectReferenceValue, Is.SameAs(north));
+            }
+            finally
+            {
+                if (opened)
+                    EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
         public void GameplayBindsStadiumAndFoodToItsOriginalSystems()
         {
             Scene scene = SceneManager.GetSceneByPath(ScenePath);
@@ -63,7 +105,6 @@ namespace DontFeedTheBeast.Tests
                     .Select(i => catalog.GetArrayElementAtIndex(i).objectReferenceValue)
                     .Where(item => item != null).Distinct().Count(), Is.EqualTo(7));
                 Assert.That(config.FindProperty("activeLimit").intValue, Is.EqualTo(7));
-                Assert.That(config.FindProperty("spawnPoints").arraySize, Is.GreaterThan(7));
                 foreach (string name in new[] { "player", "clock", "hud", "expiryMarker" })
                     Assert.That(config.FindProperty(name).objectReferenceValue, Is.Not.Null, name);
             }

@@ -12,17 +12,24 @@ namespace DontFeedTheBeast.Food
         private const float WarningDuration = 4f;
         private const float PickupRadius = 1.05f;
         private const float RespawnDelay = 1.6f;
+        private const float SpawnClearanceRadius = 0.65f;
+        private const float MinimumPlayerDistance = 2f;
+        private const float MinimumFoodDistance = 2.2f;
 
         [SerializeField] private PlayerStats player;
         [SerializeField] private GameClock clock;
         [SerializeField] private GameplayHud hud;
         [SerializeField] private FoodDefinition[] catalog;
-        [SerializeField] private Vector3[] spawnPoints;
+        [SerializeField] private BoxCollider playableFloor;
+        [SerializeField] private BoxCollider westWall;
+        [SerializeField] private BoxCollider eastWall;
+        [SerializeField] private BoxCollider southWall;
+        [SerializeField] private BoxCollider northWall;
         [SerializeField] private GameObject expiryMarker;
         [SerializeField, Min(1)] private int activeLimit = 7;
 
         private readonly List<FoodInstance> active = new();
-        private int nextPoint;
+        private System.Random spawnRandom = new();
         private int nextFood;
         private int runGeneration;
         private double nextSpawnAt;
@@ -33,6 +40,9 @@ namespace DontFeedTheBeast.Food
         public IReadOnlyList<FoodInstance> ActiveFoods => active;
         public int ActiveLimit => activeLimit;
         public int RunScore { get; private set; }
+
+        // Set before a run reset to replay a layout in a test or a seeded run.
+        public void SetSpawnSeed(int seed) => spawnRandom = new System.Random(seed);
 
         private void OnEnable()
         {
@@ -135,36 +145,55 @@ namespace DontFeedTheBeast.Food
 
         private bool TrySpawn(double now)
         {
-            for (int i = 0; i < spawnPoints.Length; i++)
-            {
-                int index = nextPoint;
-                nextPoint = (nextPoint + 1) % spawnPoints.Length;
-                Vector3 point = transform.TransformPoint(spawnPoints[index]);
+            if (playableFloor == null || westWall == null || eastWall == null ||
+                southWall == null || northWall == null || catalog == null || catalog.Length == 0)
+                return false;
 
-                if (active.Exists(food => food.SpawnIndex == index) || !IsClearGround(point))
-                    continue;
+            float floorHeight = playableFloor.bounds.max.y;
+            if (!FoodSpawnSampler.TryFind(spawnRandom,
+                    westWall.bounds.max.x + SpawnClearanceRadius, eastWall.bounds.min.x - SpawnClearanceRadius,
+                    southWall.bounds.max.z + SpawnClearanceRadius, northWall.bounds.min.z - SpawnClearanceRadius,
+                    candidate => IsSpawnLocationAvailable(new Vector3(candidate.X, floorHeight, candidate.Z)),
+                    out var sample))
+                return false;
 
-                FoodDefinition definition = catalog[nextFood];
-                nextFood = (nextFood + 1) % catalog.Length;
-                GameObject view = Instantiate(definition.Model, point, Quaternion.identity, transform);
-                view.name = definition.DisplayName;
-                GameObject marker = Instantiate(expiryMarker, view.transform);
-                marker.SetActive(false);
-                active.Add(new FoodInstance(definition, view, marker, index, now, WarningDuration));
-                return true;
-            }
-
-            return false;
+            Vector3 point = new(sample.X, floorHeight, sample.Z);
+            FoodDefinition definition = catalog[nextFood];
+            nextFood = (nextFood + 1) % catalog.Length;
+            GameObject view = Instantiate(definition.Model, point, Quaternion.identity, transform);
+            view.name = definition.DisplayName;
+            GameObject marker = Instantiate(expiryMarker, view.transform);
+            marker.SetActive(false);
+            active.Add(new FoodInstance(definition, view, marker, now, WarningDuration));
+            return true;
         }
 
-        private static bool IsClearGround(Vector3 point)
+        private bool IsSpawnLocationAvailable(Vector3 point)
+        {
+            if (IsTooClose(point, player.transform.position, MinimumPlayerDistance))
+                return false;
+
+            foreach (FoodInstance food in active)
+                if (IsTooClose(point, food.Position, MinimumFoodDistance))
+                    return false;
+
+            return IsClearGround(point);
+        }
+
+        private static bool IsTooClose(Vector3 first, Vector3 second, float distance)
+        {
+            Vector2 offset = new(first.x - second.x, first.z - second.z);
+            return offset.sqrMagnitude < distance * distance;
+        }
+
+        private bool IsClearGround(Vector3 point)
         {
             const int layers = Physics.DefaultRaycastLayers;
             return Physics.Raycast(point + Vector3.up * 0.95f, Vector3.down, out RaycastHit floor,
                        1.2f, layers, QueryTriggerInteraction.Ignore) &&
-                   floor.normal.y >= 0.9f && Mathf.Abs(floor.point.y - point.y) <= 0.15f &&
-                   !Physics.CheckCapsule(point + Vector3.up * 0.6f, point + Vector3.up * 1.25f,
-                       0.52f, layers, QueryTriggerInteraction.Ignore);
+                   floor.collider == playableFloor && floor.normal.y >= 0.9f &&
+                   !Physics.CheckCapsule(point + Vector3.up * 0.72f, point + Vector3.up * 1.30f,
+                       SpawnClearanceRadius, layers, QueryTriggerInteraction.Ignore);
         }
 
         private void ResetForRun()
@@ -173,7 +202,6 @@ namespace DontFeedTheBeast.Food
             ClearFoods();
             RunScore = 0;
             hud.SetScore(RunScore);
-            nextPoint = 0;
             nextFood = 0;
             nextSpawnAt = clock.ElapsedTime;
             fillAtStart = true;
