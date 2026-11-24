@@ -137,6 +137,7 @@ internal static class ArenaLayoutPolishAuthoring
         settings.FindProperty("distance").floatValue = 16.5f;
         settings.FindProperty("targetHeight").floatValue = 1.05f;
         settings.FindProperty("followHalfExtents").vector2Value = new Vector2(17f, 14.6f);
+        settings.FindProperty("cameraHalfExtents").vector2Value = new Vector2(HalfWidth - .8f, HalfDepth - .8f);
         settings.FindProperty("introductionDuration").floatValue = 3.6f;
         settings.FindProperty("introductionHoldDuration").floatValue = .9f;
         settings.FindProperty("introductionDistance").floatValue = 72f;
@@ -309,7 +310,7 @@ internal static class ArenaLayoutPolishAuthoring
 
         public Mesh Build()
         {
-            var mesh = new Mesh { name = "Festival Floor Inlay", indexFormat = IndexFormat.UInt32 };
+            var mesh = new Mesh { name = System.IO.Path.GetFileNameWithoutExtension(FloorAsset), indexFormat = IndexFormat.UInt32 };
             mesh.SetVertices(vertices);
             mesh.subMeshCount = indices.Length;
             for (int i = 0; i < indices.Length; i++)

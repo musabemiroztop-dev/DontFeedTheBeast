@@ -2348,7 +2348,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5355656120213735000}
   - component: {fileID: 8857042516552348476}
-  - component: {fileID: 4724211490458115176}
   m_Layer: 0
   m_Name: FestivalColiseum
   m_TagString: Untagged
@@ -2400,44 +2399,6 @@ MonoBehaviour:
   - {fileID: 2556181022650845476}
   - {fileID: 8272818161747957132}
   - {fileID: 4190027493836791155}
---- !u!114 &4724211490458115176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5883359170101924562}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb3393f34924ad743894dc478e89a2ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.World.ColiseumVisibility
-  sections:
-  - architecture: {fileID: 2024688418236614486}
-    spectators: {fileID: 5005918122680890389}
-  - architecture: {fileID: 6544259258603473855}
-    spectators: {fileID: 9006410452170600776}
-  - architecture: {fileID: 485479573990056795}
-    spectators: {fileID: 5822522187748028833}
-  - architecture: {fileID: 8980941277805542128}
-    spectators: {fileID: 6241298844315567704}
-  - architecture: {fileID: 1295133552926957494}
-    spectators: {fileID: 5961843574969822407}
-  - architecture: {fileID: 5448771963051414556}
-    spectators: {fileID: 2312561596013665597}
-  - architecture: {fileID: 6369131557251481303}
-    spectators: {fileID: 8876027778698918389}
-  - architecture: {fileID: 4223200026338400100}
-    spectators: {fileID: 8017930266400923581}
-  - architecture: {fileID: 378993667622330276}
-    spectators: {fileID: 3397047670694502100}
-  - architecture: {fileID: 8334835115972012586}
-    spectators: {fileID: 2556181022650845476}
-  - architecture: {fileID: 2042813950602702741}
-    spectators: {fileID: 8272818161747957132}
-  - architecture: {fileID: 1229561101776491366}
-    spectators: {fileID: 4190027493836791155}
-  playableHalfExtents: {x: 20, y: 17}
 --- !u!1 &6126157767752808883
 GameObject:
   m_ObjectHideFlags: 0

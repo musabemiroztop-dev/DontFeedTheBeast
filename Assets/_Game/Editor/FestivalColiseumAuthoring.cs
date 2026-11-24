@@ -39,13 +39,8 @@ public static class FestivalColiseumAuthoring
             var motion = root.GetComponent<ColiseumCrowdMotion>();
             if (motion == null)
                 motion = root.AddComponent<ColiseumCrowdMotion>();
-            var visibility = root.GetComponent<ColiseumVisibility>();
-            if (visibility == null)
-                visibility = root.AddComponent<ColiseumVisibility>();
-
             Material crowdSurface = GetCrowdSurface();
             var crowdRenderers = new List<Renderer>(12);
-            var sections = new List<ColiseumVisibility.Section>(12);
             const int segmentsPerSection = 4;
             for (int sector = 0; sector < SegmentCount / SegmentsPerSector; sector++)
             {
@@ -69,10 +64,9 @@ public static class FestivalColiseumAuthoring
                     char letter = (char)('A' + group);
                     string groupId = id + "_" + letter;
                     Transform groupRoot = Child(sectorRoot, "Tier Section " + letter);
-                    MeshRenderer arch = terraces.Bake(groupRoot, "Terraces", "Terraces_" + groupId);
+                    terraces.Bake(groupRoot, "Terraces", "Terraces_" + groupId);
                     MeshRenderer audience = crowd.Bake(groupRoot, "Crowd", "Crowd_" + groupId, crowdSurface);
                     crowdRenderers.Add(audience);
-                    sections.Add(new ColiseumVisibility.Section(arch, audience));
                 }
 
                 if (sector == 0)
@@ -81,7 +75,6 @@ public static class FestivalColiseumAuthoring
             }
 
             motion.Configure(crowdRenderers.ToArray());
-            visibility.Configure(sections.ToArray(), new Vector2(20f, 17f));
             if (PrefabUtility.SaveAsPrefabAsset(root, Prefab) == null)
                 throw new InvalidOperationException("Could not save the FestivalColiseum prefab.");
             AssetDatabase.SaveAssets();

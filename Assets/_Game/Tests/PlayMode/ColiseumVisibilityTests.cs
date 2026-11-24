@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.World;
@@ -24,39 +25,67 @@ namespace DontFeedTheBeast.Tests
         }
 
         [UnityTest]
-        public IEnumerator PanoramaKeepsFullBowlAndGameplayCullsLocallyAtSouthwestCorner()
+        public IEnumerator PanoramaAndEveryArenaEdgeKeepTerracesAndCrowdVisible()
         {
             yield return SceneManager.LoadSceneAsync(GameplayPath, LoadSceneMode.Additive);
             scene = SceneManager.GetSceneByPath(GameplayPath);
-            ColiseumVisibility visibility = Find<ColiseumVisibility>();
             IsometricFollowCamera follow = Find<IsometricFollowCamera>();
             PlayerStats player = Find<PlayerStats>();
+            Camera camera = follow.GetComponent<Camera>();
+            var stands = Find<ColiseumCrowdMotion>().GetComponentsInChildren<Renderer>();
+            Renderer[] terraces = stands.Where(renderer => renderer.name == "Terraces").ToArray();
+            Renderer[] spectators = stands.Where(renderer => renderer.name == "Crowd").ToArray();
 
-            Assert.That(visibility, Is.Not.Null);
-            Assert.That(visibility.SectionCount, Is.GreaterThanOrEqualTo(12));
+            Assert.That(terraces, Has.Length.EqualTo(12));
+            Assert.That(spectators, Has.Length.EqualTo(12));
             Assert.That(follow.IsIntroductionPlaying, Is.True);
-            Assert.That(visibility.HiddenSectionCount, Is.Zero);
+            Assert.That(stands.All(renderer => renderer.enabled && !renderer.forceRenderingOff), Is.True);
 
             follow.SkipIntroduction();
             yield return null;
-            Assert.That(visibility.HiddenSectionCount, Is.Zero, "The center follow view has no foreground terrace.");
+            Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(48f).Within(.1f));
 
             CharacterController controller = player.GetComponent<CharacterController>();
-            controller.enabled = false;
-            player.transform.position = new Vector3(-19.2f, .045f, -16.2f);
-            controller.enabled = true;
-            Camera camera = follow.GetComponent<Camera>();
+            Renderer[] chef = player.transform.Find("Replaceable Player Visual/Chef Prototype")
+                .GetComponentsInChildren<Renderer>();
+            Vector2[] locations =
+            {
+                new(-19.2f, 0f), new(19.2f, 0f), new(0f, -16.2f), new(0f, 16.2f),
+                new(-19.2f, -16.2f), new(-19.2f, 16.2f), new(19.2f, -16.2f), new(19.2f, 16.2f),
+                new(1.8f, 16.2f)
+            };
             foreach (double weight in new[] { 60d, 80d, 320d, 2000d })
             {
                 Assert.That(player.ApplyResourceDelta(weightKg: weight - player.Current.WeightKg), Is.True);
-                follow.SnapToTarget();
-                yield return null;
+                foreach (Vector2 location in locations)
+                {
+                    controller.enabled = false;
+                    player.transform.position = new Vector3(location.x, .045f, location.y);
+                    controller.enabled = true;
+                    follow.SnapToTarget();
+                    yield return null;
 
-                Assert.That(visibility.HiddenSectionCount, Is.InRange(1, visibility.SectionCount - 1));
-                Vector3 screen = camera.WorldToViewportPoint(player.transform.position + Vector3.up);
-                Assert.That(screen.x, Is.InRange(0f, 1f), $"Viewport x at {weight} kg.");
-                Assert.That(screen.y, Is.InRange(0f, 1f), $"Viewport y at {weight} kg.");
-                Assert.That(screen.z, Is.Positive);
+                    string sample = $"{location} at {weight} kg";
+                    Assert.That(stands.All(renderer => renderer.enabled && !renderer.forceRenderingOff), Is.True, sample);
+                    Assert.That(camera.transform.eulerAngles.x, Is.InRange(47.9f, 74.1f), sample);
+                    Assert.That(camera.transform.eulerAngles.y, Is.EqualTo(45f).Within(.1f), sample);
+                    foreach (float x in new[] { 0f, 1f })
+                    foreach (float y in new[] { 0f, 1f })
+                    {
+                        Vector3 near = camera.ViewportToWorldPoint(new Vector3(x, y, camera.nearClipPlane));
+                        Assert.That(Mathf.Abs(near.x), Is.LessThan(20f), sample);
+                        Assert.That(Mathf.Abs(near.z), Is.LessThan(17f), sample);
+                    }
+                    Vector3 feet = player.transform.position;
+                    float headHeight = chef.Max(renderer => renderer.bounds.max.y);
+                    foreach (Vector3 point in new[] { feet, new Vector3(feet.x, headHeight, feet.z) })
+                    {
+                        Vector3 screen = camera.WorldToViewportPoint(point);
+                        Assert.That(screen.x, Is.InRange(.05f, .95f), sample);
+                        Assert.That(screen.y, Is.InRange(.05f, .95f), sample);
+                        Assert.That(screen.z, Is.GreaterThan(camera.nearClipPlane), sample);
+                    }
+                }
             }
         }
 
