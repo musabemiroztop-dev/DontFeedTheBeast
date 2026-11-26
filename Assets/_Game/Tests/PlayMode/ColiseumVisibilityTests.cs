@@ -43,7 +43,11 @@ namespace DontFeedTheBeast.Tests
 
             follow.SkipIntroduction();
             yield return null;
-            Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(48f).Within(.1f));
+            Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(50f).Within(.1f));
+            Assert.That(Vector3.Distance(camera.transform.position, player.transform.position + Vector3.up * 1.05f),
+                Is.EqualTo(17f).Within(.1f));
+            Assert.That(camera.projectionMatrix.m12, Is.EqualTo(0f).Within(.001f));
+            float followHeight = camera.transform.position.y;
 
             CharacterController controller = player.GetComponent<CharacterController>();
             Renderer[] chef = player.transform.Find("Replaceable Player Visual/Chef Prototype")
@@ -67,22 +71,23 @@ namespace DontFeedTheBeast.Tests
 
                     string sample = $"{location} at {weight} kg";
                     Assert.That(stands.All(renderer => renderer.enabled && !renderer.forceRenderingOff), Is.True, sample);
-                    Assert.That(camera.transform.eulerAngles.x, Is.InRange(47.9f, 74.1f), sample);
+                    Assert.That(camera.transform.eulerAngles.x, Is.EqualTo(50f).Within(.1f), sample);
                     Assert.That(camera.transform.eulerAngles.y, Is.EqualTo(45f).Within(.1f), sample);
+                    Assert.That(camera.transform.position.y, Is.EqualTo(followHeight).Within(.15f), sample);
                     foreach (float x in new[] { 0f, 1f })
                     foreach (float y in new[] { 0f, 1f })
                     {
                         Vector3 near = camera.ViewportToWorldPoint(new Vector3(x, y, camera.nearClipPlane));
-                        Assert.That(Mathf.Abs(near.x), Is.LessThan(20f), sample);
-                        Assert.That(Mathf.Abs(near.z), Is.LessThan(17f), sample);
+                        Assert.That(Mathf.Abs(near.x), Is.LessThan(22.7f), sample);
+                        Assert.That(Mathf.Abs(near.z), Is.LessThan(19.7f), sample);
                     }
                     Vector3 feet = player.transform.position;
                     float headHeight = chef.Max(renderer => renderer.bounds.max.y);
                     foreach (Vector3 point in new[] { feet, new Vector3(feet.x, headHeight, feet.z) })
                     {
                         Vector3 screen = camera.WorldToViewportPoint(point);
-                        Assert.That(screen.x, Is.InRange(.05f, .95f), sample);
-                        Assert.That(screen.y, Is.InRange(.05f, .95f), sample);
+                        Assert.That(screen.x, Is.InRange(.12f, .88f), sample);
+                        Assert.That(screen.y, Is.InRange(.15f, .92f), sample);
                         Assert.That(screen.z, Is.GreaterThan(camera.nearClipPlane), sample);
                     }
                 }
