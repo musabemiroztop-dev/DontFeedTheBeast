@@ -3459,9 +3459,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.World.IsometricFollowCamera
   target: {fileID: 261753818}
   gameClock: {fileID: 305313389}
-  pitch: 48
+  pitch: 50
   yaw: 45
-  distance: 16.5
+  distance: 17
   targetHeight: 1.05
   smoothTime: 0.18
   followCenter: {x: 0, y: 0}

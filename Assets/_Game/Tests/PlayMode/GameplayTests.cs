@@ -199,6 +199,51 @@ namespace DontFeedTheBeast.Tests
         }
 
         [UnityTest]
+        public IEnumerator CameraKeepsItsAngleWhileApproachingAndLeavingTheNearCorner()
+        {
+            var controller = player.GetComponent<CharacterController>();
+            controller.enabled = false;
+            player.position = new Vector3(-13f, .045f, -10f);
+            controller.enabled = true;
+            camera.GetComponent<DontFeedTheBeast.World.IsometricFollowCamera>().SnapToTarget();
+            float cameraOffsetAtStart = camera.projectionMatrix.m12;
+            Vector3 previousCameraPosition = camera.transform.position;
+
+            // Walk towards the near corner, then sprint back into the arena.
+            for (int leg = 0; leg < 2; leg++)
+            {
+                if (leg == 0)
+                    SetKeys(Key.S);
+                else
+                    SetKeys(Key.W, Key.LeftShift);
+
+                float end = Time.time + (leg == 0 ? 1.6f : 1.45f);
+                while (Time.time < end)
+                {
+                    yield return null;
+                    Vector3 chef = camera.WorldToViewportPoint(player.position + Vector3.up);
+                    float cameraStep = Vector3.Distance(previousCameraPosition, camera.transform.position);
+                    Assert.That(cameraStep, Is.LessThan(14f * Time.deltaTime + .02f));
+                    previousCameraPosition = camera.transform.position;
+                    Assert.That(Quaternion.Angle(camera.transform.rotation, Quaternion.Euler(50f, 45f, 0f)), Is.LessThan(.1f));
+                    Assert.That(Mathf.Abs(camera.transform.position.x), Is.LessThan(19.3f));
+                    Assert.That(Mathf.Abs(camera.transform.position.z), Is.LessThan(16.3f));
+                    Assert.That(chef.x, Is.InRange(.12f, .88f));
+                    Assert.That(chef.y, Is.InRange(.15f, .88f));
+                }
+
+                if (leg == 0)
+                {
+                    Assert.That(player.position.x, Is.LessThan(-17f));
+                    Assert.That(camera.projectionMatrix.m12, Is.LessThan(cameraOffsetAtStart - .1f));
+                }
+            }
+            SetKeys();
+            Assert.That(player.position.x, Is.GreaterThan(-16f));
+            Assert.That(camera.projectionMatrix.m12, Is.GreaterThan(-.6f));
+        }
+
+        [UnityTest]
         public IEnumerator NorthWallContainsPlayer()
         {
             SetKeys(Key.W, Key.A, Key.LeftShift);

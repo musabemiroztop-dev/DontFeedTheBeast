@@ -133,7 +133,7 @@ namespace DontFeedTheBeast.Tests
             Assert.That(hud.enabled, Is.True);
             Assert.That(player.GetComponent<PlayerDodge>().IsDodging, Is.False);
             Assert.That(player.Current.Energy, Is.EqualTo(resources.Energy));
-            Assert.That(Quaternion.Angle(followCamera.transform.rotation, Quaternion.Euler(48f, 45f, 0f)),
+            Assert.That(Quaternion.Angle(followCamera.transform.rotation, Quaternion.Euler(50f, 45f, 0f)),
                 Is.LessThan(0.01f));
         }
 

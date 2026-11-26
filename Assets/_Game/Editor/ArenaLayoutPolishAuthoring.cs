@@ -134,7 +134,8 @@ internal static class ArenaLayoutPolishAuthoring
         var follow = roots.Single(root => root.name == "Isometric Camera");
         using var settings = new SerializedObject(follow.GetComponent("IsometricFollowCamera"));
         settings.FindProperty("gameClock").objectReferenceValue = roots.Single(root => root.name == "GameClock").GetComponent("GameClock");
-        settings.FindProperty("distance").floatValue = 16.5f;
+        settings.FindProperty("pitch").floatValue = 50f;
+        settings.FindProperty("distance").floatValue = 17f;
         settings.FindProperty("targetHeight").floatValue = 1.05f;
         settings.FindProperty("followHalfExtents").vector2Value = new Vector2(17f, 14.6f);
         settings.FindProperty("cameraHalfExtents").vector2Value = new Vector2(HalfWidth - .8f, HalfDepth - .8f);
