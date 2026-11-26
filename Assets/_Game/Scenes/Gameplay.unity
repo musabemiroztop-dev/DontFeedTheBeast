@@ -3466,7 +3466,7 @@ MonoBehaviour:
   smoothTime: 0.18
   followCenter: {x: 0, y: 0}
   followHalfExtents: {x: 17, y: 14.6}
-  cameraHalfExtents: {x: 19.2, y: 16.2}
+  cameraHalfExtents: {x: 22.4, y: 19.4}
   introductionDuration: 3.6
   introductionHoldDuration: 0.9
   introductionDistance: 72

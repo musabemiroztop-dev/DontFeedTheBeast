@@ -87,3 +87,9 @@
 
 - Gameplay takibi merkezde 50° eğim, 45° yatay yön ve 17 m mesafe kullanıyor. Kenarlarda kamera saha sınırının içinde kalarak yükseliyor. Perspektif kadraj gerektiğinde oyuncuya doğru kayıyor. Kamera konumu ve kadrajı yumuşatılır. Geniş açı açılışı, tribün ve seyirci renderer'ları ve oynanış dengesi korunur. [Issue #16](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/16)
 - Unity 6000.3.29f1 EditMode 25/25, proje PlayMode 44/44 ve .NET Release 47/47 geçti. Dört duvar, dört köşe, dört kilo ve üç kamera seçeneği karşılaştırıldı. [Test ve görsel kanıt](ReviewEvidence/Stage3FixedCamera)
+
+### PR #17 sabit yükseklik
+
+- Son kamera açılıştan sonra 50° eğim, 45° yatay yön ve merkezde 17 m mesafe kullanır. Kamera sınırları sahanın her kenarında 2,4 m dışarıya alınmıştır. Konumun yatay bileşenleri sınırlanır ve perspektif kaydırması yumuşatılır. Game View turunda kamera yüksekliği merkez, duvar ve köşelerde yaklaşık 14,12 m ölçüldü. [Karşılaştırma kareleri](ReviewEvidence/Stage3FixedCamera)
+- Game View'da şef merkezde, dört duvar ve dört köşede görünür kaldı. Güneybatıya yürüyüş ve sprintle dönüşte tribünlerin aniden kaybolması, kamera kırpılması veya titreme gözlenmedi. PlayMode testi 60, 80, 320 ve 2.000 kg için sabit takip yüksekliğini de kontrol eder.
+- Son sürümde Unity 6000.3.29f1 EditMode 25/25, PlayMode 44/44 ve yerel .NET Release 47/47 geçti.

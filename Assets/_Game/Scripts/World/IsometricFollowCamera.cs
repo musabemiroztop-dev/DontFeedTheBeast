@@ -8,8 +8,8 @@ namespace DontFeedTheBeast.World
     public sealed class IsometricFollowCamera : MonoBehaviour
     {
         private const float MaximumIntroductionFrameStep = 0.1f;
-        private const float HorizontalFramingMargin = .30f;
-        private const float LowerFramingMargin = .36f;
+        private const float HorizontalFramingMargin = .25f;
+        private const float LowerFramingMargin = .30f;
 
         [SerializeField] private Transform target;
         [SerializeField] private GameClock gameClock;
@@ -117,7 +117,7 @@ namespace DontFeedTheBeast.World
             positionVelocity = Vector3.zero;
             framingVelocity = Vector2.zero;
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 position = KeepCameraInsideArena(GetOrbitPosition(GetFollowPivot(), rotation, distance * distanceScale), rotation);
+            Vector3 position = ConstrainCameraPosition(GetOrbitPosition(GetFollowPivot(), rotation, distance * distanceScale));
             framingOffset = GetFramingOffset(position, rotation);
             ApplyPose(position, rotation, framingOffset);
         }
@@ -134,7 +134,7 @@ namespace DontFeedTheBeast.World
                 return;
 
             Quaternion rotation = Quaternion.Euler(pitch, yaw, 0f);
-            Vector3 desiredPosition = KeepCameraInsideArena(GetOrbitPosition(GetFollowPivot(), rotation, distance * distanceScale), rotation);
+            Vector3 desiredPosition = ConstrainCameraPosition(GetOrbitPosition(GetFollowPivot(), rotation, distance * distanceScale));
             Vector3 position = Vector3.SmoothDamp(transform.position, desiredPosition, ref positionVelocity, smoothTime);
             Vector2 desiredOffset = GetFramingOffset(desiredPosition, rotation);
             framingOffset = Vector2.SmoothDamp(framingOffset, desiredOffset, ref framingVelocity, smoothTime);
@@ -172,7 +172,7 @@ namespace DontFeedTheBeast.World
             float followDistance = distance * distanceScale;
             Quaternion followRotation = Quaternion.Euler(pitch, yaw, 0f);
             Vector3 orbitEnd = GetOrbitPosition(followPivot, followRotation, followDistance);
-            Vector3 followPosition = KeepCameraInsideArena(orbitEnd, followRotation);
+            Vector3 followPosition = ConstrainCameraPosition(orbitEnd);
             Quaternion rotation = Quaternion.Euler(Mathf.Lerp(introductionPitch, pitch, blend),
                 Mathf.Lerp(yaw + introductionYawOffset, yaw, blend), 0f);
             Vector3 panoramaPivot = new(followCenter.x, introductionPivotHeight, followCenter.y);
@@ -185,19 +185,14 @@ namespace DontFeedTheBeast.World
         private static Vector3 GetOrbitPosition(Vector3 pivot, Quaternion rotation, float orbitDistance) =>
             pivot - rotation * Vector3.forward * orbitDistance;
 
-        private Vector3 KeepCameraInsideArena(Vector3 position, Quaternion rotation)
+        private Vector3 ConstrainCameraPosition(Vector3 position)
         {
             if (!UsesArenaBounds)
                 return position;
 
-            Vector3 clamped = position;
-            clamped.x = Mathf.Clamp(position.x, followCenter.x - cameraHalfExtents.x, followCenter.x + cameraHalfExtents.x);
-            clamped.z = Mathf.Clamp(position.z, followCenter.y - cameraHalfExtents.y, followCenter.y + cameraHalfExtents.y);
-
-            // Recover the lost view depth vertically so the edge clamp does not magnify the chef.
-            Vector3 forward = rotation * Vector3.forward;
-            clamped.y += Mathf.Max(0f, Vector3.Dot(clamped - position, forward)) / -forward.y;
-            return clamped;
+            position.x = Mathf.Clamp(position.x, followCenter.x - cameraHalfExtents.x, followCenter.x + cameraHalfExtents.x);
+            position.z = Mathf.Clamp(position.z, followCenter.y - cameraHalfExtents.y, followCenter.y + cameraHalfExtents.y);
+            return position;
         }
 
         private Vector2 GetFramingOffset(Vector3 position, Quaternion rotation)

@@ -226,8 +226,8 @@ namespace DontFeedTheBeast.Tests
                     Assert.That(cameraStep, Is.LessThan(14f * Time.deltaTime + .02f));
                     previousCameraPosition = camera.transform.position;
                     Assert.That(Quaternion.Angle(camera.transform.rotation, Quaternion.Euler(50f, 45f, 0f)), Is.LessThan(.1f));
-                    Assert.That(Mathf.Abs(camera.transform.position.x), Is.LessThan(19.3f));
-                    Assert.That(Mathf.Abs(camera.transform.position.z), Is.LessThan(16.3f));
+                    Assert.That(Mathf.Abs(camera.transform.position.x), Is.LessThan(22.5f));
+                    Assert.That(Mathf.Abs(camera.transform.position.z), Is.LessThan(19.5f));
                     Assert.That(chef.x, Is.InRange(.12f, .88f));
                     Assert.That(chef.y, Is.InRange(.15f, .88f));
                 }
