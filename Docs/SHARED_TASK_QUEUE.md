@@ -24,7 +24,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 05 | 2B · Oyuncu yetenekleri ve HUD | COMPLETED | [#10](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/10) | [#11](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/11) | — | Aşama 2A kaynakları tamamlandı |
 | 06 | 3 · Arena ve yedi yemek | COMPLETED | [#12](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/12) | [#13](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/13) | — | Aşama 2A kaynakları ve Aşama 2B yetenekleri tamamlandı |
 | 07 | 4 · Q-Learning ve saldırı kaydı | COMPLETED | [#18](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/18) | [#19](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/19) | — | Durum kodlama, Q politikası ve tek sonuç sözleşmesi doğrulandı. |
-| 08 | 5 · Lokmacı ve A1/A2/A3 | COMPLETED | [#20](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/20) | — | — | Gameplay entegrasyonu, üç saldırı ve öğrenme sonuçları doğrulandı. |
+| 08 | 5 · Lokmacı ve A1/A2/A3 | COMPLETED | [#20](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/20) | [#21](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/21) | — | Gameplay entegrasyonu, üç saldırı ve öğrenme sonuçları doğrulandı. |
 | 09 | 6 · AI profilleri ve öğrenme kanıtı | READY | — | — | — | Aşama 5 gerçek saldırı sonuçları hazır. |
 | 10 | 7 · Ana menü, pause ve sonuç | BLOCKED | — | — | — | Aşama 6 profil başlangıçları ve kalıcı kayıt bekleniyor |
 | 11 | 8 · Animasyon, olay sesleri ve müzik | BLOCKED | — | — | — | Aşama 7 tur akışı ve önceki aşamaların oyun olayları bekleniyor |
