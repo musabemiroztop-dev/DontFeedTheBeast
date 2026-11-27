@@ -9,6 +9,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using DontFeedTheBeast.Enemy;
 
 namespace DontFeedTheBeast.Tests
 {
@@ -53,6 +54,8 @@ namespace DontFeedTheBeast.Tests
                     clock = sceneClock;
                 if (root.TryGetComponent(out FoodSpawnDirector food))
                     food.enabled = false;
+                if (root.TryGetComponent(out LokmaciDirector enemy))
+                    enemy.enabled = false;
             }
 
             Assert.That(player, Is.Not.Null);

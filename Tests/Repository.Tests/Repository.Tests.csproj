@@ -26,5 +26,6 @@
     <Compile Include="../../Assets/_Game/Scripts/AI/AttackAttemptTracker.cs" Link="AI/AttackAttemptTracker.cs" />
     <Compile Include="../../Assets/_Game/Scripts/AI/AttackCoordinator.cs" Link="AI/AttackCoordinator.cs" />
     <Compile Include="../../Assets/_Game/Tests/EditMode/AttackLearningTests.cs" Link="AttackLearningTests.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/Enemy/LokmaciTuning.cs" Link="Enemy/LokmaciTuning.cs" />
   </ItemGroup>
 </Project>

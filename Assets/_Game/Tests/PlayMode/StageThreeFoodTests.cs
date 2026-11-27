@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using DontFeedTheBeast.Core;
+using DontFeedTheBeast.Enemy;
 using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.UI;
@@ -30,6 +31,7 @@ namespace DontFeedTheBeast.Tests
             yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Additive);
             scene = SceneManager.GetSceneByPath(ScenePath);
             var roots = scene.GetRootGameObjects();
+            roots.Select(root => root.GetComponent<LokmaciDirector>()).Single(item => item != null).enabled = false;
             director = roots.Select(root => root.GetComponent<FoodSpawnDirector>()).Single(item => item != null);
             stats = roots.Select(root => root.GetComponent<PlayerStats>()).Single(item => item != null);
             clock = roots.Select(root => root.GetComponent<GameClock>()).Single(item => item != null);

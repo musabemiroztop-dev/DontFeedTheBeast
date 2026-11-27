@@ -833,6 +833,59 @@ Transform:
   - {fileID: 2336167}
   m_Father: {fileID: 1342245667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &183820672
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 183820674}
+  - component: {fileID: 183820673}
+  m_Layer: 0
+  m_Name: Lokmaci Director
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &183820673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183820672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 116bb1d9b18b4164783dd5aa31ba5913, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.Enemy.LokmaciDirector
+  prefab: {fileID: 8931421679239568092, guid: f3bae1f37a389bd4eb92c06973f2244d, type: 3}
+  player: {fileID: 261753819}
+  clock: {fileID: 305313389}
+  westWall: {fileID: 1558372005}
+  eastWall: {fileID: 492416016}
+  southWall: {fileID: 474226492}
+  northWall: {fileID: 1007121248}
+  initialDelay: 8
+  respawnDelay: 5
+--- !u!4 &183820674
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 183820672}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.5, y: 0.05, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &184236205
 GameObject:
   m_ObjectHideFlags: 0
@@ -9137,3 +9190,4 @@ SceneRoots:
   - {fileID: 1645565447}
   - {fileID: 531796547}
   - {fileID: 1206638885}
+  - {fileID: 183820674}
