@@ -23,7 +23,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 04 | 2A · PlayerStats ve oyuncu kaynakları | COMPLETED | [#7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7) | [#9](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/9) | — | Aşama 1B tamamlandı |
 | 05 | 2B · Oyuncu yetenekleri ve HUD | COMPLETED | [#10](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/10) | [#11](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/11) | — | Aşama 2A kaynakları tamamlandı |
 | 06 | 3 · Arena ve yedi yemek | COMPLETED | [#12](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/12) | [#13](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/13) | — | Aşama 2A kaynakları ve Aşama 2B yetenekleri tamamlandı |
-| 07 | 4 · Q-Learning ve saldırı kaydı | COMPLETED | [#18](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/18) | — | — | Durum kodlama, Q politikası ve tek sonuç sözleşmesi doğrulandı. |
+| 07 | 4 · Q-Learning ve saldırı kaydı | COMPLETED | [#18](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/18) | [#19](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/19) | — | Durum kodlama, Q politikası ve tek sonuç sözleşmesi doğrulandı. |
 | 08 | 5 · Lokmacı ve A1/A2/A3 | READY | — | — | — | Aşama 4 politika ve saldırı sözleşmesi tamamlandı. |
 | 09 | 6 · AI profilleri ve öğrenme kanıtı | BLOCKED | — | — | — | Aşama 5 gerçek saldırı sonuçları bekleniyor |
 | 10 | 7 · Ana menü, pause ve sonuç | BLOCKED | — | — | — | Aşama 6 profil başlangıçları ve kalıcı kayıt bekleniyor |
