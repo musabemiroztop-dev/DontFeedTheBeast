@@ -1,0 +1,291 @@
+using System;
+using DontFeedTheBeast.AI;
+using DontFeedTheBeast.Core;
+using DontFeedTheBeast.Player;
+using UnityEngine;
+using Random = System.Random;
+
+namespace DontFeedTheBeast.Enemy
+{
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(CharacterController), typeof(DashAttack), typeof(AudioSource))]
+    public sealed class LokmaciEnemy : MonoBehaviour, IAttackTarget
+    {
+        [SerializeField, Min(1)] private int maximumHealth = 8;
+        [SerializeField] private Transform projectile, projectileWarning, bombWarning, bombBurst, healthFill;
+        [SerializeField] private AudioClip projectileSound, bombSound, dashSound;
+
+        private CharacterController motor;
+        private Camera view;
+        private PlayerStats player;
+        private GameClock clock;
+        private PlayerDodge dodge;
+        private PlayerAttackStateSource stateSource;
+        private DodgeReactionHistory reactions;
+        private QLearningPolicy policy;
+        private AttackCoordinator coordinator;
+        private IAttackAction a1, a2, a3, running;
+        private AttackAttempt attempt;
+        private Rect bounds;
+        private Vector3 healthScale;
+        private double warningStart, warningEnd, readyAt, stunnedUntil, burstUntil;
+        private double? dodgeAt;
+        private bool launched;
+        private Vector3 knockback;
+        private AudioSource sound;
+        private AudioClip currentSound;
+
+        public int Health { get; private set; }
+        public long TrainingCount => policy?.TrainingCount ?? 0;
+        public AttackAttempt? CurrentAttack => running == null ? null : attempt;
+        public AttackResolution? LastResolution { get; private set; }
+        public event Action Defeated;
+        internal Vector3 PlayerPosition => player.transform.position;
+
+        public void Initialize(PlayerStats target, GameClock gameClock, Rect arenaBounds,
+            QLearningPolicy learning, Random random, DodgeReactionHistory history)
+        {
+            if (coordinator != null)
+                throw new InvalidOperationException("Lokmaci is already initialized.");
+
+            player = target;
+            clock = gameClock;
+            bounds = arenaBounds;
+            reactions = history;
+            policy = learning;
+            coordinator = new AttackCoordinator(policy, random);
+            dodge = player.GetComponent<PlayerDodge>();
+            stateSource = new PlayerAttackStateSource(player, player.GetComponent<CharacterController>(), clock, reactions);
+            motor = GetComponent<CharacterController>();
+            view = Camera.main;
+            sound = GetComponent<AudioSource>();
+            healthScale = healthFill.localScale;
+            Health = maximumHealth;
+            a1 = new FoodProjectileAttack(this, projectile, projectileWarning);
+            a2 = new FoodBombAttack(this, bombWarning, bombBurst);
+            a3 = GetComponent<DashAttack>();
+            readyAt = clock.ElapsedTime + LokmaciTuning.RecoverySeconds;
+            player.RunReset += CancelAttack;
+            if (dodge != null)
+                dodge.DodgeStarted += OnDodge;
+        }
+
+        private void OnDisable()
+        {
+            CancelAttack();
+            if (player != null)
+                player.RunReset -= CancelAttack;
+            if (dodge != null)
+                dodge.DodgeStarted -= OnDodge;
+        }
+
+        private void LateUpdate()
+        {
+            if (view != null)
+                healthFill.parent.rotation = view.transform.rotation;
+        }
+
+        private void Update()
+        {
+            if (coordinator == null || Health <= 0)
+                return;
+            if (!player.Current.IsAlive)
+            {
+                CancelAttack();
+                return;
+            }
+
+            float delta = clock.DeltaTime;
+            if (delta <= 0f)
+                return;
+            double now = clock.ElapsedTime;
+            if (bombBurst.gameObject.activeSelf && now >= burstUntil)
+                bombBurst.gameObject.SetActive(false);
+
+            if (running != null)
+            {
+                if (now < warningEnd)
+                    return;
+                if (!launched)
+                {
+                    launched = true;
+                    running.Launch();
+                    if (currentSound != null)
+                        sound.PlayOneShot(currentSound);
+                }
+
+                if (running.Step(delta) is AttackOutcome outcome)
+                    FinishAttack(outcome);
+                return;
+            }
+
+            if (knockback.sqrMagnitude > .01f)
+            {
+                Move(knockback * delta, delta);
+                knockback = Vector3.MoveTowards(knockback, Vector3.zero, 13f * delta);
+            }
+            if (now < stunnedUntil)
+                return;
+
+            Vector3 target = Planar(PlayerPosition - transform.position);
+            float distance = target.magnitude;
+            AttackActions valid = GetValidActions(target);
+            if (now >= readyAt && valid != AttackActions.None &&
+                stateSource.TryRead(transform.position, out int state) &&
+                coordinator.TryBeginAttack(state, valid, out attempt))
+            {
+                (running, currentSound) = attempt.Action switch
+                {
+                    AttackActions.A1 => (a1, projectileSound),
+                    AttackActions.A2 => (a2, bombSound),
+                    AttackActions.A3 => (a3, dashSound),
+                    _ => throw new InvalidOperationException("Unknown attack selected by the policy.")
+                };
+                Face(target);
+                warningStart = now;
+                warningEnd = now + running.WarningSeconds;
+                dodgeAt = null;
+                launched = false;
+                bombBurst.gameObject.SetActive(false);
+                running.Warn(PlayerPosition);
+                return;
+            }
+
+            if (distance > 4.2f)
+            {
+                Vector3 direction = target / distance;
+                if (FirstObstacle(transform.position + Vector3.up * .5f, direction, 1.3f, .4f) < 1.3f)
+                {
+                    Vector3 right = Vector3.Cross(Vector3.up, direction);
+                    Vector3 left = -right;
+                    if (FirstObstacle(transform.position + Vector3.up * .5f, right, 1.3f, .4f) <
+                        FirstObstacle(transform.position + Vector3.up * .5f, left, 1.3f, .4f))
+                        right = left;
+                    direction = right;
+                }
+                Face(direction);
+                Move(direction * (3.2f * delta), delta);
+            }
+        }
+
+        private AttackActions GetValidActions(Vector3 target)
+        {
+            float distance = target.magnitude;
+            AttackActions result = distance <= LokmaciTuning.BombRange ? AttackActions.A2 : AttackActions.None;
+            if (distance < .05f)
+                return result;
+            Vector3 direction = target / distance;
+            if (distance <= LokmaciTuning.ProjectileRange &&
+                FirstObstacle(transform.position + Vector3.up * .85f, direction, distance, LokmaciTuning.ProjectileRadius) >= distance)
+                result |= AttackActions.A1;
+            if (distance <= LokmaciTuning.DashRange &&
+                FirstObstacle(transform.position + Vector3.up * .6f, direction, distance, .43f) >= distance)
+                result |= AttackActions.A3;
+            return result;
+        }
+
+        internal void Move(Vector3 offset, float delta)
+        {
+            Vector3 origin = transform.position;
+            Vector3 end = origin + offset;
+            end.x = Mathf.Clamp(end.x, bounds.xMin, bounds.xMax);
+            end.z = Mathf.Clamp(end.z, bounds.yMin, bounds.yMax);
+            end.y = origin.y - 2f * delta;
+            motor.Move(end - origin);
+        }
+
+        internal float FirstObstacle(Vector3 origin, Vector3 direction, float range, float radius)
+        {
+            float nearest = range;
+            foreach (RaycastHit hit in Physics.SphereCastAll(origin, radius, direction, range,
+                         Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                Transform other = hit.collider.transform;
+                if (other.IsChildOf(transform) || other.IsChildOf(player.transform))
+                    continue;
+                nearest = Mathf.Min(nearest, hit.distance);
+            }
+            return nearest;
+        }
+
+        internal bool IsPlayer(Collider other) => other.transform.IsChildOf(player.transform);
+
+        internal AttackOutcome ContactPlayer()
+        {
+            if (!player.Current.IsAlive)
+                return AttackOutcome.TechnicalCancel;
+            return player.TryTakeDamage(1) ? AttackOutcome.Hit : AttackOutcome.Invulnerable;
+        }
+
+        internal void ShowBombBurst() => burstUntil = clock.ElapsedTime + .24d;
+
+        private void FinishAttack(AttackOutcome outcome)
+        {
+            if (running == null)
+                return;
+            running.Clear();
+            running = null;
+
+            int? next = null;
+            AttackActions mask = AttackActions.None;
+            if (outcome != AttackOutcome.TechnicalCancel)
+            {
+                if (clock.ElapsedTime >= warningEnd)
+                    reactions.RecordWarning(warningStart, warningEnd, dodgeAt);
+                if (Health > 0 && stateSource.TryRead(transform.position, out int state))
+                {
+                    next = state;
+                    mask = GetValidActions(Planar(PlayerPosition - transform.position));
+                }
+            }
+
+            if (coordinator.TryResolve(attempt.ID, outcome, out AttackResolution resolution, next, mask))
+                LastResolution = resolution;
+            readyAt = clock.ElapsedTime + LokmaciTuning.RecoverySeconds;
+        }
+
+        private void CancelAttack()
+        {
+            FinishAttack(AttackOutcome.TechnicalCancel);
+            if (bombBurst != null)
+                bombBurst.gameObject.SetActive(false);
+            if (sound != null)
+                sound.Stop();
+        }
+
+        private void OnDodge(double time, Vector3 _)
+        {
+            if (running != null && time >= warningStart && time < warningEnd && !dodgeAt.HasValue)
+                dodgeAt = time;
+        }
+
+        public void ReceiveHit(AttackHit hit)
+        {
+            if (coordinator == null || Health <= 0 || clock.DeltaTime <= 0f || !player.Current.IsAlive)
+                return;
+
+            Health = Mathf.Max(0, Health - Mathf.Max(0, hit.Damage));
+            healthFill.localScale = new Vector3(healthScale.x * Health / maximumHealth, healthScale.y, healthScale.z);
+            knockback = Planar(hit.Knockback);
+            if (Health == 0)
+            {
+                CancelAttack();
+                Defeated?.Invoke();
+                return;
+            }
+            if (hit.StunSeconds > 0f)
+            {
+                stunnedUntil = Math.Max(stunnedUntil, clock.ElapsedTime + hit.StunSeconds);
+                FinishAttack(AttackOutcome.Interrupted);
+            }
+        }
+
+        private void Face(Vector3 direction)
+        {
+            if (direction.sqrMagnitude > .001f)
+                transform.rotation = Quaternion.LookRotation(direction);
+        }
+
+        internal static Vector3 Planar(Vector3 vector) => new Vector3(vector.x, 0f, vector.z);
+    }
+}
