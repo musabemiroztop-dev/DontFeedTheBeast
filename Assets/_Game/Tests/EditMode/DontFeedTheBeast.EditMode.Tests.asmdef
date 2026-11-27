@@ -1,5 +1,6 @@
 {
   "name": "DontFeedTheBeast.EditMode.Tests",
+  "references": ["DontFeedTheBeast.Gameplay"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"]
 }
