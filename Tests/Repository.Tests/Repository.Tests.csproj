@@ -7,7 +7,7 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.7.1" />
     <PackageReference Include="NUnit" Version="4.3.2" />
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
   </ItemGroup>
@@ -25,7 +25,11 @@
     <Compile Include="../../Assets/_Game/Scripts/AI/QLearningPolicy.cs" Link="AI/QLearningPolicy.cs" />
     <Compile Include="../../Assets/_Game/Scripts/AI/AttackAttemptTracker.cs" Link="AI/AttackAttemptTracker.cs" />
     <Compile Include="../../Assets/_Game/Scripts/AI/AttackCoordinator.cs" Link="AI/AttackCoordinator.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/AI/QProfileData.cs" Link="AI/QProfileData.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/AI/QProfileRepository.cs" Link="AI/QProfileRepository.cs" />
+    <Compile Include="../../Assets/_Game/Scripts/AI/AIProfileEvaluation.cs" Link="AI/AIProfileEvaluation.cs" />
     <Compile Include="../../Assets/_Game/Tests/EditMode/AttackLearningTests.cs" Link="AttackLearningTests.cs" />
+    <Compile Include="../../Assets/_Game/Tests/EditMode/AIProfileTests.cs" Link="AIProfileTests.cs" />
     <Compile Include="../../Assets/_Game/Scripts/Enemy/LokmaciTuning.cs" Link="Enemy/LokmaciTuning.cs" />
   </ItemGroup>
 </Project>

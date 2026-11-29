@@ -16,11 +16,64 @@ namespace DontFeedTheBeast.AI
         public const double EpsilonDecay = 0.995d;
 
         private readonly double[] values = new double[ValueCount];
+        private readonly long[] visitCounts = new long[ValueCount];
 
         public long TrainingCount { get; private set; }
         public double Epsilon => Math.Max(MinimumEpsilon, InitialEpsilon * Math.Pow(EpsilonDecay, TrainingCount));
 
         public double GetValue(int state, AttackActions action) => values[GetIndex(state, action)];
+        public long GetVisitCount(int state, AttackActions action) => visitCounts[GetIndex(state, action)];
+
+        public void CopyValuesTo(double[] destination)
+        {
+            if (destination == null)
+                throw new ArgumentNullException(nameof(destination));
+            if (destination.Length != ValueCount)
+                throw new ArgumentException($"Expected {ValueCount} values.", nameof(destination));
+            Array.Copy(values, destination, ValueCount);
+        }
+
+        public void CopyVisitCountsTo(long[] destination)
+        {
+            if (destination == null)
+                throw new ArgumentNullException(nameof(destination));
+            if (destination.Length != ValueCount)
+                throw new ArgumentException($"Expected {ValueCount} visit counts.", nameof(destination));
+            Array.Copy(visitCounts, destination, ValueCount);
+        }
+
+        public void Reset()
+        {
+            Array.Clear(values, 0, ValueCount);
+            Array.Clear(visitCounts, 0, ValueCount);
+            TrainingCount = 0;
+        }
+
+        public void LoadState(double[] sourceValues, long[] sourceVisitCounts, long trainingCount)
+        {
+            if (sourceValues == null)
+                throw new ArgumentNullException(nameof(sourceValues));
+            if (sourceVisitCounts == null)
+                throw new ArgumentNullException(nameof(sourceVisitCounts));
+            if (sourceValues.Length != ValueCount)
+                throw new ArgumentException($"Expected {ValueCount} values.", nameof(sourceValues));
+            if (sourceVisitCounts.Length != ValueCount)
+                throw new ArgumentException($"Expected {ValueCount} visit counts.", nameof(sourceVisitCounts));
+            if (trainingCount < 0)
+                throw new ArgumentOutOfRangeException(nameof(trainingCount));
+
+            for (int i = 0; i < ValueCount; i++)
+            {
+                if (double.IsNaN(sourceValues[i]) || double.IsInfinity(sourceValues[i]))
+                    throw new ArgumentOutOfRangeException(nameof(sourceValues), "Q value cannot be NaN or Infinity.");
+                if (sourceVisitCounts[i] < 0)
+                    throw new ArgumentOutOfRangeException(nameof(sourceVisitCounts), "Visit count cannot be negative.");
+            }
+
+            Array.Copy(sourceValues, values, ValueCount);
+            Array.Copy(sourceVisitCounts, visitCounts, ValueCount);
+            TrainingCount = trainingCount;
+        }
 
         public AttackActions SelectAction(int state, AttackActions validActions, double epsilon, Random random)
         {
@@ -91,6 +144,7 @@ namespace DontFeedTheBeast.AI
 
             double value = values[index];
             values[index] = value + Alpha * (reward + Gamma * continuation - value);
+            visitCounts[index]++;
             TrainingCount++;
         }
 

@@ -15,23 +15,56 @@ namespace DontFeedTheBeast.Enemy
         [SerializeField] private BoxCollider westWall, eastWall, southWall, northWall;
         [SerializeField, Min(0f)] private float initialDelay = 8f;
         [SerializeField, Min(0f)] private float respawnDelay = 5f;
+        [SerializeField] private bool persistProfile = true;
+        [SerializeField] private bool useSessionProfile = true;
 
         private readonly QLearningPolicy policy = new QLearningPolicy();
         private readonly DodgeReactionHistory reactions = new DodgeReactionHistory();
         private readonly Random random = new Random();
         private double spawnAt;
+        private AIProfileId activeProfile = AIProfileId.UntrainedPersonal;
+
         public LokmaciEnemy Active { get; private set; }
+        public AIProfileId ActiveProfile => activeProfile;
+        public QLearningPolicy Policy => policy;
+
+        public void SetProfile(AIProfileId profileId, bool loadImmediately = true)
+        {
+            if (profileId == AIProfileId.PretrainedBase)
+                profileId = AIProfileId.PretrainedPersonal;
+
+            activeProfile = profileId;
+            if (loadImmediately && persistProfile)
+                AIProfileSession.LoadIntoPolicy(activeProfile, policy);
+        }
+
+        public void SaveProfile()
+        {
+            if (!persistProfile || activeProfile == AIProfileId.PretrainedBase)
+                return;
+            AIProfileSession.SaveFromPolicy(activeProfile, policy);
+        }
 
         private void OnEnable()
         {
+            if (persistProfile)
+            {
+                if (useSessionProfile)
+                    activeProfile = AIProfileSession.SelectedProfile;
+                AIProfileSession.LoadIntoPolicy(activeProfile, policy);
+            }
+
             player.RunReset += ResetRun;
+            player.Died += SaveProfile;
             spawnAt = clock.ElapsedTime + initialDelay;
         }
 
         private void OnDisable()
         {
             player.RunReset -= ResetRun;
+            player.Died -= SaveProfile;
             RemoveActive();
+            SaveProfile();
         }
 
         private void Update()
@@ -54,6 +87,7 @@ namespace DontFeedTheBeast.Enemy
         {
             spawnAt = clock.ElapsedTime + respawnDelay;
             RemoveActive();
+            SaveProfile();
         }
 
         private void ResetRun()
@@ -61,6 +95,7 @@ namespace DontFeedTheBeast.Enemy
             RemoveActive();
             reactions.Clear();
             spawnAt = clock.ElapsedTime + initialDelay;
+            SaveProfile();
         }
 
         private void RemoveActive()
