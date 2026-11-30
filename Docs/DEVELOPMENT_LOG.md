@@ -114,3 +114,8 @@
 - PlayMode Test Runner, sahne etkinleşmeden önce geçici kayıt yolunu seçiyor ve her test başlangıcında yeni bir dizin ayırıyor. Lokmacı yöneticisi etkinleştiği test dizinini kapanana kadar kullanıyor. Gecikmiş sahne kapanışı, önceki testin profilini kendi dizinine yazıyor. Normal Play başlangıcı, domain reload kapalıyken de test yolu atamasını sıfırlıyor.
 - Eski kodda iki izolasyon regresyonu kayıt yolu denetiminde başarısız oldu. Yeni durumda iki regresyon Unity'nin yerleşik tekrarında geçti. Unity 6000.3.29f1 EditMode 50/50, PlayMode 56/56 ve .NET Release 72/72 geçti. Normal Play kontrolünde ayrılmış profil yüklendi ve güncelleme diske yazıldı. Console 0 hata ve 0 uyarı gösterdi.
 - Gerçek profil dizini işlem öncesinde ve sonrasında yoktu. Altı sahte kayıt, yedek ve geçici dosyanın SHA-256 değerleri eşleşti. Paketlenmiş `pretrained_base.json` SHA-256 değeri korundu. Yerel düzeltme [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) için devir ve bağımsız inceleme bekliyor.
+
+### AI-06 bağımsız inceleme düzeltmesi
+
+- Lokmacı yöneticisi etkinleştiği anda geçerli olan mutlak AI profil yolunu yakalıyor. Sonraki yükleme, kayıt ve profil seçiminde bu yolu kullanıyor. Yeniden etkinleşme yeni yolu yakalıyor.
+- İki yeni regresyon normal profil → test yolu ile test A → B geçişlerini kapsıyor. Önceki kodda normal profil regresyonu başarısız oldu. Düzeltmeyle Unity 6000.3.29f1 hedefli PlayMode 14/14 ve .NET Release 72/72 geçti. Normal profil vakası yalnız ayrılmış `DFTB_Audit_Only / DFTB_AI06_PathPinning` test kopyasında çalışıyor. Ayrı normal Play doğrulamasında domain reload kapalıyken geçici yol temizlendi. Sahte profil 1 güncellemeyle yüklendi ve kapanışta 2 yazıldı.

@@ -1,3 +1,4 @@
+using System.IO;
 using DontFeedTheBeast.AI;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Player;
@@ -50,8 +51,8 @@ namespace DontFeedTheBeast.Enemy
         {
             if (persistProfile)
             {
-                // Late teardown must keep using the test directory that this Director loaded from.
-                profileStorageDirectory = AIProfileSession.TestStorageDirectory;
+                // Keep reads and writes on the path selected for this activation.
+                profileStorageDirectory = Path.GetFullPath(AIProfileSession.DefaultStorageDirectory);
                 if (useSessionProfile)
                     activeProfile = AIProfileSession.SelectedProfile;
                 AIProfileSession.LoadIntoPolicy(activeProfile, policy, profileStorageDirectory);
