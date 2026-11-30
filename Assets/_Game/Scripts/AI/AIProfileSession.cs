@@ -8,7 +8,7 @@ namespace DontFeedTheBeast.AI
     public static class AIProfileSession
     {
         public const string PretrainedBaseResourcePath = "AI/pretrained_base";
-        private static string? customStorageDirectory;
+        internal static string? TestStorageDirectory { get; private set; }
         private static AIProfileId selectedProfile = AIProfileId.UntrainedPersonal;
 
         public static AIProfileId SelectedProfile
@@ -23,7 +23,7 @@ namespace DontFeedTheBeast.AI
         }
 
         public static string DefaultStorageDirectory =>
-            customStorageDirectory ?? Path.Combine(Application.persistentDataPath, "AIProfiles");
+            TestStorageDirectory ?? Path.Combine(Application.persistentDataPath, "AIProfiles");
 
         public static void SelectProfile(AIProfileId profileId) => SelectedProfile = profileId;
 
@@ -79,8 +79,11 @@ namespace DontFeedTheBeast.AI
             return repo.GetSummary(profileId);
         }
 
-        public static void SetCustomStorageDirectoryForTests(string? directoryPath) =>
-            customStorageDirectory = string.IsNullOrWhiteSpace(directoryPath) ? null : directoryPath;
+        public static void SetTestStorageDirectory(string directoryPath) =>
+            TestStorageDirectory = Path.GetFullPath(directoryPath);
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetTestStorageDirectory() => TestStorageDirectory = null;
 
         private static string? LoadPretrainedBaseJson()
         {

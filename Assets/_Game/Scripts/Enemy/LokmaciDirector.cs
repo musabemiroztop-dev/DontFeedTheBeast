@@ -22,6 +22,7 @@ namespace DontFeedTheBeast.Enemy
         private readonly DodgeReactionHistory reactions = new DodgeReactionHistory();
         private readonly Random random = new Random();
         private double spawnAt;
+        private string profileStorageDirectory;
         private AIProfileId activeProfile = AIProfileId.UntrainedPersonal;
 
         public LokmaciEnemy Active { get; private set; }
@@ -35,23 +36,25 @@ namespace DontFeedTheBeast.Enemy
 
             activeProfile = profileId;
             if (loadImmediately && persistProfile)
-                AIProfileSession.LoadIntoPolicy(activeProfile, policy);
+                AIProfileSession.LoadIntoPolicy(activeProfile, policy, profileStorageDirectory);
         }
 
         public void SaveProfile()
         {
             if (!persistProfile || activeProfile == AIProfileId.PretrainedBase)
                 return;
-            AIProfileSession.SaveFromPolicy(activeProfile, policy);
+            AIProfileSession.SaveFromPolicy(activeProfile, policy, profileStorageDirectory);
         }
 
         private void OnEnable()
         {
             if (persistProfile)
             {
+                // Late teardown must keep using the test directory that this Director loaded from.
+                profileStorageDirectory = AIProfileSession.TestStorageDirectory;
                 if (useSessionProfile)
                     activeProfile = AIProfileSession.SelectedProfile;
-                AIProfileSession.LoadIntoPolicy(activeProfile, policy);
+                AIProfileSession.LoadIntoPolicy(activeProfile, policy, profileStorageDirectory);
             }
 
             player.RunReset += ResetRun;

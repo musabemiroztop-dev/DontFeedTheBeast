@@ -1,12 +1,7 @@
-using System;
 using System.Collections;
-using System.IO;
 using System.Linq;
-using System.Reflection;
 using DontFeedTheBeast.AI;
-using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Enemy;
-using DontFeedTheBeast.Player;
 using DontFeedTheBeast.World;
 using NUnit.Framework;
 using UnityEngine;
@@ -19,17 +14,10 @@ namespace DontFeedTheBeast.Tests
     {
         private const string Gameplay = "Assets/_Game/Scenes/Gameplay.unity";
         private Scene scene;
-        private string tempProfileDir;
-        private AIProfileId originalSelectedProfile;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            originalSelectedProfile = AIProfileSession.SelectedProfile;
-            tempProfileDir = Path.Combine(Path.GetTempPath(), "dftb-playmode-profiles-" + Guid.NewGuid().ToString("N"));
-            Directory.CreateDirectory(tempProfileDir);
-            AIProfileSession.SetCustomStorageDirectoryForTests(tempProfileDir);
-
             yield return SceneManager.LoadSceneAsync(Gameplay, LoadSceneMode.Additive);
             scene = SceneManager.GetSceneByPath(Gameplay);
         }
@@ -39,11 +27,6 @@ namespace DontFeedTheBeast.Tests
         {
             if (scene.IsValid() && scene.isLoaded)
                 yield return SceneManager.UnloadSceneAsync(scene);
-
-            AIProfileSession.SetCustomStorageDirectoryForTests(null);
-            AIProfileSession.SelectProfile(originalSelectedProfile);
-            if (Directory.Exists(tempProfileDir))
-                Directory.Delete(tempProfileDir, recursive: true);
         }
 
         [UnityTest]
@@ -54,8 +37,16 @@ namespace DontFeedTheBeast.Tests
 
             var director = Find<LokmaciDirector>();
             director.enabled = false;
-            AIProfileSession.SelectProfile(AIProfileId.PretrainedPersonal);
-            director.enabled = true;
+            AIProfileId originalSelectedProfile = AIProfileSession.SelectedProfile;
+            try
+            {
+                AIProfileSession.SelectProfile(AIProfileId.PretrainedPersonal);
+                director.enabled = true;
+            }
+            finally
+            {
+                AIProfileSession.SelectProfile(originalSelectedProfile);
+            }
 
             AIProfileSummary baseSummary = AIProfileSession.GetSummary(AIProfileId.PretrainedBase);
             Assert.That(baseSummary.TrainingCount, Is.GreaterThan(0));
