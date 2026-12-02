@@ -4,8 +4,8 @@
 
 2 Aralık 2026'da `codex/stage6-audit-fixes` üzerindeki `1b9c53f44806953797e3137a5453d20c220ddef0` Unity 6000.3.29f1 ile izole kopyada canlı açıldı. İlk/ikinci Play, 10 saldırı ölçümü, ölüm checkpoint'leri ve Windows Player çalışma zamanı kaydedildi. Son commit için bu belgenin Git geçmişine bak. Kanıt commit'i yalnız belge ve görsel içerir. [Canlı sonuçlar](Live/README.md) · [12 grup](COMPUTER_USE_FOLLOWUP.md)
 
-- Unity Editor kopyası `C:/Users/musab/AppData/Local/Temp/DFTB-stage6-live-f1c66c58/project`.
-- Ham kanıtlar ve Windows Player `C:/Users/musab/AppData/Local/Temp/DFTB-stage6-live-f1c66c58/evidence`.
+- Unity Editor kopyası `%TEMP%/DFTB-stage6-live-f1c66c58/project`.
+- Ham kanıtlar ve Windows Player `%TEMP%/DFTB-stage6-live-f1c66c58/evidence`.
 - Son bütünleşme otomasyon kanıtı .NET 80/80, Unity EditMode 57/57 ve PlayMode 69/69. Son paket modelle hedefli Unity 8 geçti, deney opt-in olmadığı için 1 atlandı. Bu oturumda üretim kaynak kodu değişmedi.
 - Windows x64 Development build 0 hata ve 486 uyarıyla başarılı. Player'da eğitimsiz profil 5 → 10 güncelleme kaydetti. Geçerli Player ekran görüntüsü elde edilmedi.
 

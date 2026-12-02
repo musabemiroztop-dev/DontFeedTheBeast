@@ -4,7 +4,7 @@
 - Kaynak `1b9c53f44806953797e3137a5453d20c220ddef0`
 - Unity 6000.3.29f1, Windows, `Assets/_Game/Scenes/Gameplay.unity`
 - Temiz geçici proje kopyası ve bu oturuma özel `DFTB_Audit_Only` ürün kimliği kullanıldı. Geçici Editor gözlem aracı profil değiştirme, saat kontrolü, AttackID ölçümü ve build için mevcut API'leri çağırdı. Araç kaynak dalına veya Player build'ine eklenmedi.
-- Ham Editor ve Player kayıtları, geçici proje ve build: `C:/Users/musab/AppData/Local/Temp/DFTB-stage6-live-f1c66c58/evidence`.
+- Ham Editor ve Player kayıtları, geçici proje ve build: `%TEMP%/DFTB-stage6-live-f1c66c58/evidence`.
 
 ## İlk iki canlı tur
 
@@ -26,3 +26,9 @@ Yalnız oyun içindeki model seçimi ve fiziksel temasla oluşan [ilk on saldır
 `Gameplay.unity` tek etkin sahne olarak paketlendi. Unity Build Report `Succeeded`, 0 hata, 486 uyarı, 217.202.691 bayt bildirdi. Editor logunda 485 shader uyarısı görüldü. Örnekler Inference Engine/Sentis signed/unsigned, integer-modulus ve ConvGeneric türev uyarılarıydı. Tam uyarı envanteri ham Editor logunda.
 
 `Stage6.exe` pencere modunda 1280 × 720 açıldı ve kendi penceresi oluştu. Player logu Unity 6000.3.29f1, D3D12, PhysX, Input System ve normal kapanışı kaydetti. Player çalışırken izole eğitimsiz profil 5 → 10 oldu. Ön eğitimli dosya 113'te kaldı. Bu kayıt Windows Player'da oyun döngüsü ve öğrenmenin çalıştığını doğruluyor. Pencere yakalama ön plandaki uygulamayı görüntülediği için geçerli Player ekran görüntüsü alınamadı. [Build ve Player kanıt özeti](windows-validation.txt)
+
+## Windows build uyarılarının sınıflandırması
+
+Build Report'taki 486 toplam uyarının 485'i Editor logunda shader uyarısı olarak eşlendi. Bunların 460'ı Inference Engine 2.6.1 içindeki `ConvGeneric.compute` varyantı, 25'i aynı paketin `Hidden/Sentis/*` shader'ları. Son 1 kayıt ham logda kesin olarak sınıflandırılamadı. Eşlenen uyarılar arasında proje shader'ı veya URP shader'ı görünmedi.
+
+Aşama 6 Q-Learning kaynaklarında Inference Engine/Sentis çağrısı yok. Paket manifestinde Inference Engine doğrudan bağımlılık. Build ve çalışma zamanı geçti. Paket kaldırılmadı. Windows Player'ın doğru penceresinden grafik kabulü ayrı kontrol olarak açık.
