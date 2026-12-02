@@ -46,3 +46,14 @@ Ara bütünleşme koşusu 67/69 sonuç verdi. HUD senaryosunun başlangıç kilo
 | Test Runner GUI | NOT RUN | Console gözlendi. Test Runner sekmeleri bu oturumda tamamlanmadı. |
 
 Üretim kaynak dosyaları değişmedi. Yukarıdaki .NET ve Unity paket sonuçları önceki doğrulanmış koşulardır. [Canlı oturum](Live/README.md)
+
+## 2 Aralık 2026 · Kapanış için hedefli başsız koşular
+
+Unity 6000.3.29f1 ve aynı üretim kaynakları, izole test kopyasında düşük öncelikle çalıştı.
+
+| Koşu | Sonuç | Kanıt |
+|---|---|---|
+| Saldırı, yemek, HUD ve kolezyum PlayMode | 27/27 geçti | Lokmacı 12/12, yemek 5/5, HUD 3/3, açılış 5/5, görünürlük 2/2. `closure-gameplay.xml`, SHA-256 `2E2AD305024F153D1C54AB10EC4D0E4D56D6DCD4964BA18B3B01B924CC3235C6`. |
+| Profil PlayMode | 7 geçti, 0 başarısız, 2 atlandı | Varsayılan yol regresyonu ayrılmış ürün kimliği şartı, öğrenme deneyi açık opt-in şartı nedeniyle atlandı. İkisi önceki paketlerde çalıştı. `closure-profiles.xml`, SHA-256 `FFED64042E33A9898374E36DA299871285A25F5639000443326354ED7CBFC577`. |
+
+Ham XML ve log kökü `%TEMP%/DFTB-stage6-live-f1c66c58/evidence`. Önceki Windows build ve Player smoke sonuçları geçerli. Bu koşular canlı görüntü ve sürekli donanım girdisi kanıtı sağlamaz.

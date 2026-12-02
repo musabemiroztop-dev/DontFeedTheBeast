@@ -130,3 +130,7 @@ Pencere yakalama Windows Player yerine ön plandaki başka bir uygulamayı göst
 | Profil verisi ve izolasyon | `AIProfileTests`, `AIProfilePlayModeTests`, `AIProfileIsolationTests` |
 
 Bu tablodaki isimler kanıtın nerede bulunacağını gösterir. Koşu durumu ve PASS/FAIL/BLOCKED/NOT RUN değerleri yalnız [TEST_RESULTS.md](TEST_RESULTS.md) ve [AI_ACCEPTANCE_MATRIX.md](AI_ACCEPTANCE_MATRIX.md) üzerinden okunmalıdır.
+
+## 2 Aralık 2026 · Kapanış oturumu
+
+Görünür Unity Editor başlatması otomatik onay denetiminde reddedildi. Bu koşuda yeni GUI kanıtı alınmadı. Önceki 2/12 grup kanıtı korunuyor. Başsız hedefli koşuların kapsamı [test tablosunda](TEST_RESULTS.md). Bu koşular açık görsel ve fiziksel giriş maddelerini kapatmaz.

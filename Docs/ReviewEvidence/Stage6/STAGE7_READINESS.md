@@ -15,3 +15,7 @@ Ortak sırada Aşama 7 BLOCKED. Ana menü, pause paneli, sonuç ekranı, Aşama 
 ## Canlı doğrulamadan sonraki durum
 
 Windows geliştirme build'i ve Player'ın oyun döngüsünde izole öğrenme kaydı doğrulandı. Canlı kontrol listesinin bir bölümü ve bağımsız GitHub kabulü açık. Aşama 7 `BLOCKED`. [Canlı kontrol durumu](COMPUTER_USE_FOLLOWUP.md) · [Oturum devri](SESSION_HANDOFF.md)
+
+## Kapanış PR'ı
+
+[Taslak PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) main'i hedefliyor. [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) açık, ekip devri teyidi ve kalan canlı kanıtlar bekliyor. Aşama 7 `BLOCKED`.
