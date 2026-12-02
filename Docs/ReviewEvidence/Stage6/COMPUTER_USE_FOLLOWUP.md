@@ -1,8 +1,26 @@
 # Aşama 0–6 · Computer Use takip listesi
 
-**Durum:** Aşağıdaki etkileşimli kontroller **NOT RUN**. Kullanıcının League of Legends oturumundan bağımsız bir GUI oturumu doğrulanmadığından bu kontroller ertelendi. Başsız veya salt okunur doğrulamalar için [test sonuçları](TEST_RESULTS.md) ve [AI kabul matrisi](AI_ACCEPTANCE_MATRIX.md) geçerlidir. Otomatik bir testin sonucu, aşağıda istenen görsel ya da etkileşimli kanıtın yerine geçmez.
+## 2 Aralık 2026 · Canlı oturum sonuçları
 
-Kontrolleri kullanıcı aktif oyununu bitirdikten sonra veya önceden doğrulanmış izole bir masaüstünde yapın. Profil kontrollerinde ayrı test dizini kullanın. Gerçek kişisel kayıtları yeniden adlandırma, bozma veya silme işlemi yapmayın. Kanıt dosyasıyla birlikte commit SHA, Unity sürümü ve kontrol tarihini kaydedin.
+Tüm satırların ortak bağlamı Unity **6000.3.29f1**, `Gameplay.unity`, kaynak commit `1b9c53f44806953797e3137a5453d20c220ddef0`. [Canlı kanıtlar](Live/README.md)
+
+| Grup | Durum | Yapılan, beklenen ve gözlenen | Takip |
+|---|---|---|---|
+| 1 · Editor açılışı ve Console | PASS | İlk import, derleme, Gameplay açılışı ve Play giriş-çıkışı gerçekleşti. İlk oyun oturumu öncesi ve çıkışında 0 hata, 0 uyarı. [Editor](Live/01-editor.jpg) · [Çıkış](Live/05-play-exit.jpg) | Geçici ölçüm aracının sonraki komut dosyası paylaşım hatası kopyada düzeltildi. |
+| 2 · Gameplay ve bağlantılar | NOT RUN · kısmen | Gameplay hiyerarşisi açıldı. Tarama 10 kök, 1 kamera ve 0 eksik script bildirdi. Player, GameClock, Lokmacı ve görünür HUD doğrulandı. Build sahne listesi API'de doğru. | Inspector'daki tüm referanslar ve Build Profiles penceresi. |
+| 3 · Açılış, pause ve yeni tur | NOT RUN · kısmen | İki açılışta geniş kadraj ve sıfır simülasyon, ardından HUD görüldü. GameClock pause sırasında tur süresi 4,79 sn ve açlık 22,39'da kaldı. Resume ve Reset yeniden açılışı çalıştı. [İlk açılış](Live/02-first-play.jpg) | Donanım girişinin açılış ve resume sınırındaki denetimi, saldırı zamanlayıcısı ve istenen video. |
+| 4 · Hareket, duvarlar ve kamera | NOT RUN · kısmen | Game View'a WASD, Shift, Space ve çapraz kısa girişler gönderildi. Aralıklı konum ölçümü hareketi doğrulamadı. Merkez takip kadrajı görüldü. | Sürekli girişle dört duvar, tezgâhlar, dört köşe, iki kilo ve hız ölçümü. |
+| 5 · Kilo, HUD ve eşikler | NOT RUN · kısmen | Başlangıç telemetrisi 60 kg, açlık 20, enerji 100, sağlık 5. HUD kaynakları, skor, süre ve Shockwave kilidi görünür. [HUD](Live/03-gameplay-input.jpg) | Yedi kilo örneği, eşikler, cooldown ve iki en-boy oranı. |
+| 6 · Yemekler | NOT RUN · kısmen | İlk turun Game View'ında farklı yiyecekler göründü, açılışta gizliydi. [Gameplay](Live/03-gameplay-input.jpg) | Yedi türün tek tek görsel doğrulaması, iki konum seti, rota, tüketim, uyarı, ömür ve dağılım. |
+| 7 · Oyuncu yetenekleri | NOT RUN · kısmen | Sol tık, Q, E ve Space girdileri denendi. Enerjide kısa değişim ölçüldü. Hedefe özgü hasar, itme, stun ve tek harcama canlı olarak ayrıştırılmadı. | Menzile girip üç yeteneği, yetersiz enerjiyi, basılı tutmayı ve Q kesmesini göster. |
+| 8 · A1, A2, A3 | NOT RUN · kısmen | Canlı fiziksel isabetler A1/A2/A3 için Q modeli ve AttackID ile ölçüldü. Lokmacı ekranda ve kalp kaybı görünür. [Lokmacı](Live/04-lokmaci.jpg) · [Saldırı kaydı](Live/live-attacks.csv) | Her saldırının telegraph ve aktif safha kareleri, kaçma/kesme, A3 katı engeli, uzun kare ve A2 pause kanıtı. |
+| 9 · Canlı öğrenme | PASS · ölçülen senaryo | Her iki profil için fiziksel saldırı, tekil AttackID, Q, ziyaret ve eğitim artışı; sayaçlar 0 → 5 ve 108 → 113. Ölümden sonra dosyalara yazıldı. [Ölçümler](Live/live-attacks.csv) | Farklı insan rotaları ve savunma davranışları bu örnekte ölçülmedi. |
+| 10 · Profil, ölüm ve yeniden açılış | NOT RUN · kısmen | Eğitimsizden eğitimliye API geçişi, iki ölüm checkpoint'i, ayrı JSON ve eğitimsiz profilin 5 güncellemeyle yeniden açılması görüldü. Paket base SHA-256 aynı. [Dosya kanıtı](Live/profile-checkpoints.txt) | Ters API geçişi, eğitimli profili yeniden yükleme ve kontrollü bozuk ana/yedek senaryosu. |
+| 11 · Test Runner ve Console | NOT RUN · kısmen | Console ilk Play giriş ve çıkışında görüldü. Önceki XML/TRX dosyaları mevcut. | Test Runner penceresinde grup ve koşu sayıları. Önceki sonuçları yeni GUI koşusu sayma. |
+| 12 · Kolezyum ve görünüm | NOT RUN · kısmen | Açılışta çok katlı tribün ve seyirciler, normal görünümde saha ve oyuncu görüldü. Gösterilen karelerde pembe materyal görünmedi. [Geniş kadraj](Live/02-first-play.jpg) | Güneybatı görüşü, kamera yüksekliği, iki farklı seyirci fazı ve farklı oranlar. |
+
+Pencere yakalama Windows Player yerine ön plandaki başka bir uygulamayı gösterince GUI etkileşimi durduruldu. Bu kareler kanıt setine alınmadı. Kaydedilmiş Editor karelerinde yalnız proje penceresi yer alıyor.
+
 
 ## 1. Editor açılışı, derleme ve Console — MAJOR
 

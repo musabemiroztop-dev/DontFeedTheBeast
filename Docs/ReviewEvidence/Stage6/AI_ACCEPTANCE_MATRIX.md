@@ -12,3 +12,7 @@
 | Aşama 0–6 | Teknik bütünleşme, P0 kanıtı, GitHub incelemesi ve oynanış kabulü. | [Denetim](FULL_AUDIT_REPORT.md), [testler](TEST_RESULTS.md), [sonraki GUI kontrolleri](COMPUTER_USE_FOLLOWUP.md). | Resmî kabul bekliyor. |
 
 Issue #22'nin sahipliği değişmedi. Aşama 7 geliştirmesi başlatılmadı.
+
+## Canlı ek kanıt
+
+AI-01 için iki gerçek Editor turunda on fiziksel isabet, benzersiz AttackID, önce/sonra Q, ziyaret ve eğitim sayacı kaydedildi. AI-04 için her profilin ölümcül son güncellemesi ayrı kişisel dosyasında bulundu. AI-05 için eğitimsizden eğitimliye geçiş görüldü. Ters geçiş ve aktif saldırı iptali önceki otomatik kanıtta bulunuyor. AI-06 için bu oturumun kayıtları benzersiz ürün dizinine yönlendi. EN-01/03 için üç canlı hasar sonucu var, telegraph, aktif safha ve karşı oyun görüntüleri bekliyor. AI-02 ve AI-03 için önceki otomatik regresyon kanıtı geçerli. [Canlı kanıtlar](Live/README.md)

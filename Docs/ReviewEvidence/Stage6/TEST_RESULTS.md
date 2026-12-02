@@ -1,6 +1,6 @@
 # Aşama 0–6 · Test sonuçları
 
-2 Aralık 2026 · Unity 6000.3.29f1 · Windows · Sıralı, düşük öncelikli başsız koşular.
+2 Aralık 2026 · Unity 6000.3.29f1 · Windows · Önceki denetimin sıralı, düşük öncelikli başsız koşuları. Canlı ve Windows sonuçları aşağıda.
 
 | İş | Durum | Sonuç / konum |
 |---|---|---|
@@ -34,3 +34,15 @@ Gerçek Gameplay deneyi için `DFTB_STAGE6_LEARNING_EVIDENCE` değeri taze bir m
 Ham yerel kanıt kökü `%TEMP%/DFTB-ai06-20261130/evidence/stage6-20261202`. İlgili `.xml`, `.trx` ve `.log` dosyaları önceki kanıtlardan ayrı tutuldu. Bu makinede başsız doğrulama açılışı tamamladı. Başka makinedeki %46 takılmasının kök nedeni bu oturumdan belirlenemedi.
 
 Ara bütünleşme koşusu 67/69 sonuç verdi. HUD senaryosunun başlangıç kilosu Belly Slam histerezisini temizlemiyordu ve deney benzersiz eylem sayısı için Unity NUnit'in desteklemediği bir koleksiyon ifadesi kullanıyordu. Başlangıç koşulu ve sayım düzeltildi. Son PlayMode paketi iki testi de içeriyor. .NET için önceki artımlı derleme 72 test keşfetti. Son doğrulama artımlı derlemeyi kapatıp ek regresyonlarla birlikte 80 testi keşfetti.
+
+## 2 Aralık 2026 · Canlı Unity ve Windows
+
+| Kontrol | Durum | Kanıt |
+|---|---|---|
+| İzole, temiz Editor importu ve Gameplay | PASS | Unity 6000.3.29f1 açıldı ve Gameplay yüklendi. İlk Play giriş-çıkışında Console 0 hata ve 0 uyarı. |
+| Windows x64 Development derleme | PASS | `Succeeded`, 0 hata, 486 uyarı, 217.202.691 bayt. Uyarılar ayrıca kaydedildi. |
+| Windows Player çalışma zamanı | PASS | Başlangıç, oyun döngüsü, izole AI kaydı 5 → 10 ve kapanış doğrulandı. |
+| Windows Player görseli | NOT RUN | Geçerli Player yakalaması elde edilmedi. |
+| Test Runner GUI | NOT RUN | Console gözlendi. Test Runner sekmeleri bu oturumda tamamlanmadı. |
+
+Üretim kaynak dosyaları değişmedi. Yukarıdaki .NET ve Unity paket sonuçları önceki doğrulanmış koşulardır. [Canlı oturum](Live/README.md)

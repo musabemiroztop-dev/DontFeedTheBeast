@@ -56,3 +56,7 @@ Bu bölüm PR #23'ün birleşmiş ilk uygulamasını belgeler. Aşağıdaki mode
 - **Unity PlayMode:** Çalıştırılamadı.
 - **Unity 6000.3.29f1:** Editor açılışı %46'da takıldığı için Test Runner'a ulaşılamadı.
 - Bu AI eğitim değerlendirmesi **sentetik bir simülasyondur**; gerçek oyuncu telemetrisi kullanılmamıştır.
+
+## 2 Aralık 2026 · Canlı Editor ve Windows Player ek ölçümü
+
+İzole Unity 6000.3.29f1 Editor turlarında model A1, A2 ve A3'ün her birini seçti ve fiziksel temasla sonuçlandırdı. Eğitimsiz kişisel profil 0 → 5, ön eğitimli kişisel profil 108 → 113 oldu. On benzersiz AttackID için ödül +10, ziyaret artışı 1 ve eğitim sayacı artışı 1 olarak ölçüldü. İki profilin ölüm checkpoint'i ayrı yazıldı. Eğitimsiz profil Editor tekrarında 5'ten yüklendi ve ayrı Windows Player çalıştırmasından sonra 10'a ulaştı. Eğitimli dosya Windows koşusunda 113'te kaldı. On canlı örnek durağan hedefe isabet içeriyor. Farklı savunma rotaları ve model başarımı için önceki 180 saldırılık deney ayrı kanıt olarak tutuluyor. [Canlı saldırı CSV'si](ReviewEvidence/Stage6/Live/live-attacks.csv)

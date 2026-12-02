@@ -11,3 +11,7 @@ Aşama 7 için geliştirme yetkisi bu çalışmanın dışında. Bu dosya yalnı
 | Kullanıcı onayı | Proje sahibi canlı kontrolleri ve bağımsız incelemeyi tamamladıktan sonra Aşama 7 için ayrıca açık talimat vermeli. |
 
 Ortak sırada Aşama 7 BLOCKED. Ana menü, pause paneli, sonuç ekranı, Aşama 7 dalı veya Issue oluşturulmadı.
+
+## Canlı doğrulamadan sonraki durum
+
+Windows geliştirme build'i ve Player'ın oyun döngüsünde izole öğrenme kaydı doğrulandı. Canlı kontrol listesinin bir bölümü ve bağımsız GitHub kabulü açık. Aşama 7 `BLOCKED`. [Canlı kontrol durumu](COMPUTER_USE_FOLLOWUP.md) · [Oturum devri](SESSION_HANDOFF.md)

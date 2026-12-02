@@ -41,3 +41,7 @@ Sabit olmayan kare süresinde, eski yetenek ayarı testindeki knockback eşiği 
 Ders GDD v1.0 Bölüm 5–10 ile tam oyun GDD v1.2 Bölüm 6–13 ayrı okundu. Yedi yemek ve ek skor, kilo/yetenek eşikleri, üç model eylemi ve kişisel profil ayrımı ders P0 sözleşmesine göre incelendi. Tam oyunun dev yemekleri, çoklu düşman ve sonraki genişleme özellikleri aşama kapsamının dışında. A2 bombada katı örtü kuralı ders metninde kesin değil, farklı bir kural eklenmedi. İzole oyuncu yolu ve test bootstrap güvenli. Aynı domainde paralel PlayMode, bir profil için birden çok Director, bağımsız süreçte farklı profil örneklerinin birleşmesi ve gerçek güç kesintisinde disk/dosya sistemi davranışı ayrı sınırlar. Dosya kilidi yayınlamayı korur. Ayrı süreçlerdeki eğitimlerin birleştirilmesi garanti edilmez.
 
 PR #23 uzak main'de birleşmiş. Issue #22 açık ve kayıtlı sahibi etkin. Uzak main için başarılı .NET CI güncel yerel düzeltmelerin doğrulaması yerine geçmez. [Testler](TEST_RESULTS.md) · [GUI takibi](COMPUTER_USE_FOLLOWUP.md) · [Aşama 7 hazırlığı](STAGE7_READINESS.md)
+
+## Son canlı doğrulama
+
+Temiz izole kopya Unity 6000.3.29f1 ile açıldı. Gameplay, ilk Play ve çıkış tamamlandı. Üç saldırının canlı isabet ve Q kayıtları, iki profilin ölüm checkpoint'i ve eğitimsiz profilin yeniden yüklenmesi gözlendi. Windows geliştirme build'i çalıştı ve izole profilde öğrenme kaydetti. Telegraphtan karşı oyuna görsel kanıt, hareket/kamera kapsamı, eğitimli yeniden yükleme ve GUI Test Runner bekliyor. [Canlı kanıt](Live/README.md) · [Kontrol listesi](COMPUTER_USE_FOLLOWUP.md)
