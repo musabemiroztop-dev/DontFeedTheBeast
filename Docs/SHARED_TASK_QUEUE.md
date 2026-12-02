@@ -27,7 +27,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 08 | 5 · Lokmacı ve A1/A2/A3 | COMPLETED | [#20](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/20) | [#21](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/21) | — | Gameplay entegrasyonu, üç saldırı ve öğrenme sonuçları doğrulandı. |
 | 09 | 6 · AI profilleri ve öğrenme kanıtı | COMPLETED | [#22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) | [#23](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/23), [#24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) | — | [Canlı ve otomatik kabul kanıtı](ReviewEvidence/Stage6/Live/Final/README.md) kaydedildi. |
 | 10 | 7 · Ana menü, pause ve sonuç | COMPLETED | [#25](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/25) | [#26](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/26) | — | [Test ve canlı kabul kanıtı](ReviewEvidence/Stage7/README.md) |
-| 11 | 8 · Animasyon, olay sesleri ve müzik | READY | — | — | — | Aşama 7 tur akışı ve önceki aşamaların oyun olayları hazır. Başlangıç için proje sahibinin ayrı talimatı beklenir. |
+| 11 | 8 · Animasyon, olay sesleri ve müzik | READY | [#27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) | — | — | Aşama 7 tur akışı ve önceki aşamaların oyun olayları hazır. Başlangıç için proje sahibinin ayrı talimatı beklenir. |
 | 12 | 9 · Teslim kontrolü ve yayın | BLOCKED | — | — | — | Aşama 0–8 P0 kabulü ve entegrasyonu bekleniyor |
 
 ## Kapsam, kabul ve testler
@@ -89,9 +89,12 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 ### 11 · Aşama 8 · Animasyon, olay sesleri ve müzik
 
 - **Kapsam ve kabul.** Oyuncu ve Lokmacı animasyonları ilgili oyun olaylarına ve isabet anlarına bağlıdır. Üç saldırının sesleri ayırt edilir. Yemek, hasar ve oyuncu yetenekleri olay sesi üretir. Döngüsel müzik, müzik/SFX ayarı ve varlık lisans kayıtları vardır.
+- **Kullanıcı kararları.** Şef ve Lokmacı için Blender’da kaliteli, stilize 3B karakterler ve animasyonlar hedeflenir. Kolezyum, yemekler, HUD, saldırı VFX’leri, olay sesleri ve müzik aynı festival kimliğini yansıtmalı. Kilo dengesi için [geliştirme günlüğündeki oyuncu geri bildirimi](DEVELOPMENT_LOG.md#3-aralık-2026--aşama-7--ana-menü-duraklatma-ve-sonuç) esas alınır.
+- **Üretim ve doğrulama.** Codex, Blender üretimini ve Unity entegrasyonunu mümkün olduğunca otomatikleştirir. GPT Plus/Codex kullanım limitini korumak için mevcut test kanıtları değerlendirilir ve değişikliğin etkilediği kontroller çalıştırılır.
 - **Test.** Unity PlayMode'da klip ve olay bağları. Görsel/işitsel oynanış kontrolünde üç saldırı işareti, oyuncu dönüşümleri, ses ayrımı, müzik döngüsü ve pause davranışı doğrulanır.
 
 ### 12 · Aşama 9 · Teslim kontrolü ve yayın
 
 - **Kapsam ve kabul.** P0 kabul listesi ve Windows smoke testi. Herkese açık repo ve indirilebilir build, 2–5 dk açık video, en az iki gerçek ekran görüntülü README ve LinkedIn ekip gönderisi yayımlanır. İki geliştirici Ekampüs'e ayrı ayrı yalnız GitHub ve LinkedIn URL'lerini girer.
 - **Test.** Temiz Windows makinesinde tam tur, iki AI girişi ve yeniden başlatma. Açık repo/build/video/LinkedIn bağlantıları oturum kapalıyken doğrulanır. Her iki bireysel gönderimin kanıtı ekipçe teyit edilir.
+- **Windows yayın kabulü.** Yayın uygulamasının görünen adını doğrula. Önceki Windows Development derlemelerinde kaydedilen uyarıları yayın derlemesinde kontrol et ve sonucu kaydet. [Aşama 6 derleme kaydı](DEVELOPMENT_LOG.md#2-aralık-2026--aşama-06--canlı-doğrulama-ve-windows-player) · [Aşama 7 derleme kaydı](ReviewEvidence/Stage7/README.md#testler)

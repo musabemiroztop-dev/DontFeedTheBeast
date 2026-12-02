@@ -150,5 +150,5 @@
 
 - MainMenu iki kişisel AI profilini gerçek güncelleme sayaçlarıyla gösterir. Gameplay seçilen profili açar. Yeniden başlatma ve menüye dönüş, geçerli AI öğrenmesini kaydettikten sonra sahne değiştirir.
 - Escape GameClock ile turu duraklatır. Tur sonu HP sıfıra indiğinde açılır. Sonuçlar gerçek skoru, süreyi, en yüksek kiloyu, yemek sayısını, AI güncellemelerini ve kalıcı yerel rekoru gösterir.
-- **Aşama 8 için oyuncu geri bildirimi:** Hareket ederken kilo kaybı yeterince hissedilmiyor. Ağır karakterin hantal hareketi ve kilo arttıkça azalan hızı korunmalı. Kilo verme, yeniden çevikleşmeye izin veren hissedilir bir strateji olmalı. Aşama 7 mevcut hız ve kilo formüllerini korur.
+- **Aşama 8 için oyuncu geri bildirimi:** Hareket ederken kilo kaybı yeterince hissedilmiyor. Kilo arttıkça hareket hızı azalmaya devam etmeli. Ağır karakter hantal ve komik görünürken arena içinde hareket edebilmeli. Kilo verme, yeniden çevikleşmeye izin veren hissedilir bir strateji olmalı. Aşama 7 mevcut hız ve kilo formüllerini korur.
 - [Aşama 7 çalışma kaydı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/25) · [Test ve görsel kanıtlar](ReviewEvidence/Stage7/README.md)
