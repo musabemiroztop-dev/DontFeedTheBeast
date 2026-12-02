@@ -871,6 +871,8 @@ MonoBehaviour:
   northWall: {fileID: 1007121248}
   initialDelay: 8
   respawnDelay: 5
+  persistProfile: 1
+  useSessionProfile: 1
 --- !u!4 &183820674
 Transform:
   m_ObjectHideFlags: 0
@@ -6763,6 +6765,54 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1389782103}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1419541681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1419541683}
+  - component: {fileID: 1419541682}
+  m_Layer: 0
+  m_Name: Gameplay Flow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1419541682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419541681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 976118aa260a23f48b286a4c2f48898c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DontFeedTheBeast.Gameplay::DontFeedTheBeast.UI.GameplayFlow
+  clock: {fileID: 305313389}
+  player: {fileID: 261753819}
+  food: {fileID: 1206638884}
+  enemy: {fileID: 183820673}
+--- !u!4 &1419541683
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1419541681}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1445185292
 GameObject:
   m_ObjectHideFlags: 0
@@ -9191,3 +9241,4 @@ SceneRoots:
   - {fileID: 531796547}
   - {fileID: 1206638885}
   - {fileID: 183820674}
+  - {fileID: 1419541683}

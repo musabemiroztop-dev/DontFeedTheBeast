@@ -114,7 +114,7 @@ namespace DontFeedTheBeast.Enemy
                     launched = true;
                     running.Launch();
                     if (currentSound != null)
-                        sound.PlayOneShot(currentSound);
+                        sound.PlayOneShot(currentSound, AudioPreferences.Effects);
                 }
 
                 if (running.Step(delta) is AttackOutcome outcome)

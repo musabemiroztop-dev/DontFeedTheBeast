@@ -245,9 +245,11 @@ namespace DontFeedTheBeast.Tests
             Assert.That(Abilities.TryUse(PlayerAttack.ShoulderBash), Is.False);
             Assert.That(stats.Current.Energy, Is.EqualTo(before));
             double survived = clock.RunElapsedTime;
+            yield return null;
             double simulationTime = clock.ElapsedTime;
-            yield return new WaitForSeconds(0.12f);
-            Assert.That(clock.ElapsedTime, Is.GreaterThan(simulationTime));
+            yield return new WaitForSecondsRealtime(0.12f);
+            Assert.That(clock.IsPaused, Is.True);
+            Assert.That(clock.ElapsedTime, Is.EqualTo(simulationTime));
             Assert.That(clock.RunElapsedTime, Is.EqualTo(survived));
         }
 

@@ -26,6 +26,7 @@ namespace DontFeedTheBeast.Core
         private static bool IsSimulationHeld => pauseOwner != null || activeIntroductions > 0;
 
         internal event Action Paused;
+        internal event Action Resumed;
         internal event Action RunStarted;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -87,6 +88,7 @@ namespace DontFeedTheBeast.Core
 
             pauseOwner = null;
             RestoreSimulationIfReady();
+            Resumed?.Invoke();
         }
 
         internal bool BeginIntroduction()

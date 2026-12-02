@@ -11,11 +11,14 @@ namespace DontFeedTheBeast.Tests
         private const string ScenePath = "Assets/_Game/Scenes/Gameplay.unity";
 
         [Test]
-        public void GameplayIsTheFirstEnabledBuildScene()
+        public void MainMenuStartsTheBuildAndGameplayIsTheSecondEnabledScene()
         {
             Assert.That(AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath), Is.Not.Null);
-            Assert.That(System.Array.Find(EditorBuildSettings.scenes, scene => scene.enabled)?.path,
-                Is.EqualTo(ScenePath));
+            var enabled = System.Array.FindAll(EditorBuildSettings.scenes, scene => scene.enabled);
+            Assert.That(enabled.Length, Is.GreaterThanOrEqualTo(2));
+            Assert.That(enabled[0].path, Is.EqualTo("Assets/_Game/Scenes/MainMenu.unity"));
+            Assert.That(AssetDatabase.LoadAssetAtPath<SceneAsset>(enabled[0].path), Is.Not.Null);
+            Assert.That(enabled[1].path, Is.EqualTo(ScenePath));
         }
 
         [Test]

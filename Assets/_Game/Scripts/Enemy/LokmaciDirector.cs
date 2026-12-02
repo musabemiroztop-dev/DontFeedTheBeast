@@ -58,7 +58,7 @@ namespace DontFeedTheBeast.Enemy
 
         public void SaveProfile() => TrySaveProfile();
 
-        private bool TrySaveProfile()
+        public bool TrySaveProfile()
         {
             if (!persistProfile || profileStorageDirectory == null)
                 return true;

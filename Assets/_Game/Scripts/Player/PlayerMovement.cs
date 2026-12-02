@@ -24,6 +24,7 @@ namespace DontFeedTheBeast.Player
         private InputAction sprint;
         private InputAction dodgeAction;
         private bool dodgeRequested;
+        private bool moveRequiresRelease;
         private bool sprintRequiresRelease;
         private Vector3 planarVelocity;
         private float verticalSpeed;
@@ -51,7 +52,10 @@ namespace DontFeedTheBeast.Player
                 dodgeAction.performed += RequestDodge;
             }
             if (gameClock != null)
+            {
                 gameClock.Paused += ClearDodgeRequest;
+                gameClock.Resumed += RequireInputRelease;
+            }
             if (stats != null)
                 stats.RunReset += ResetMovement;
         }
@@ -74,7 +78,10 @@ namespace DontFeedTheBeast.Player
         private void OnDestroy()
         {
             if (gameClock != null)
+            {
                 gameClock.Paused -= ClearDodgeRequest;
+                gameClock.Resumed -= RequireInputRelease;
+            }
             if (stats != null)
                 stats.RunReset -= ResetMovement;
             move?.Dispose();
@@ -88,9 +95,18 @@ namespace DontFeedTheBeast.Player
 
         private void ClearDodgeRequest() => dodgeRequested = false;
 
+        private void RequireInputRelease()
+        {
+            ClearDodgeRequest();
+            planarVelocity = Vector3.zero;
+            moveRequiresRelease = move.ReadValue<Vector2>().sqrMagnitude > 0.0001f;
+            sprintRequiresRelease = sprint.IsPressed();
+        }
+
         private void ResetMovement()
         {
             ClearDodgeRequest();
+            moveRequiresRelease = false;
             sprintRequiresRelease = false;
             planarVelocity = Vector3.zero;
             verticalSpeed = 0f;
@@ -177,6 +193,10 @@ namespace DontFeedTheBeast.Player
         private Vector3 ReadMoveDirection()
         {
             Vector2 input = Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
+            if (input.sqrMagnitude <= 0.0001f)
+                moveRequiresRelease = false;
+            if (moveRequiresRelease)
+                return Vector3.zero;
             Transform view = movementCamera != null ? movementCamera : Camera.main?.transform;
             Vector3 right = view != null
                 ? Vector3.ProjectOnPlane(view.right, Vector3.up).normalized

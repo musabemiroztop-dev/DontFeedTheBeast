@@ -379,7 +379,7 @@ namespace DontFeedTheBeast.Tests
         }
 
         [UnityTest]
-        public IEnumerator SpacePressedWhilePausedIsNotReplayedOnResume()
+        public IEnumerator MovementAndDodgePressedWhilePausedRequireFreshInput()
         {
             int starts = 0;
             dodge.DodgeStarted += (_, _) => starts++;
@@ -394,10 +394,14 @@ namespace DontFeedTheBeast.Tests
             clock.Resume();
             yield return new WaitForSeconds(0.2f);
             Assert.That(starts, Is.Zero);
+            Assert.That(Horizontal(player.position - start).magnitude, Is.LessThan(0.02f));
+
+            SetKeys();
+            yield return null;
+            SetKeys(Key.W);
+            yield return new WaitForSeconds(0.2f);
             Assert.That(Horizontal(player.position - start).magnitude, Is.GreaterThan(0.4f));
 
-            SetKeys(Key.W);
-            yield return null;
             SetKeys(Key.W, Key.Space);
             yield return null;
             Assert.That(starts, Is.EqualTo(1));

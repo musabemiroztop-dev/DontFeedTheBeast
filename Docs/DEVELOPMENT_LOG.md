@@ -145,3 +145,10 @@
 - Aşama 6 kanıtları 12/12 kontrol grubu, .NET 80/80, GUI EditMode 57/57, önceki tam PlayMode 69/69 ve GUI PlayMode 67 geçti, 0 başarısız, 2 koşullu atlama içerir. Windows Player görseli ve izole profil doğrulaması kaydedildi. [Kabul kanıtı](ReviewEvidence/Stage6/Live/Final/README.md)
 - Depo sahibi musabemiroztop-dev, Hüseyin ile doğrudan görüşmesini ve işi devralma kararını bildirdi. Hüseyin GitHub üzerinden devir teyidi veya inceleme kaydı bırakamadı. Depo sahibi yalnız PR #24 ve Issue #22 için yazılı devir kaydına tek seferlik kapanış istisnası verdi. Bu karar depo sahibine aittir. Hüseyin adına GitHub onayı ya da bağımsız inceleme kaydı oluşturulmadı. Ekip protokolü değişmedi. [Issue #22 karar kaydı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22#issuecomment-7356037176)
 - PR #24 birleştirilince Aşama 6 COMPLETED, Aşama 7 READY olur. Aşama 7 geliştirmesi ayrı kullanıcı talimatı bekliyor. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24)
+
+## 3 Aralık 2026 · Aşama 7 · Ana menü, duraklatma ve sonuç
+
+- MainMenu iki kişisel AI profilini gerçek güncelleme sayaçlarıyla gösterir. Gameplay seçilen profili açar. Yeniden başlatma ve menüye dönüş, geçerli AI öğrenmesini kaydettikten sonra sahne değiştirir.
+- Escape GameClock ile turu duraklatır. Tur sonu HP sıfıra indiğinde açılır. Sonuçlar gerçek skoru, süreyi, en yüksek kiloyu, yemek sayısını, AI güncellemelerini ve kalıcı yerel rekoru gösterir.
+- **Aşama 8 için oyuncu geri bildirimi:** Hareket ederken kilo kaybı yeterince hissedilmiyor. Ağır karakterin hantal hareketi ve kilo arttıkça azalan hızı korunmalı. Kilo verme, yeniden çevikleşmeye izin veren hissedilir bir strateji olmalı. Aşama 7 mevcut hız ve kilo formüllerini korur.
+- [Aşama 7 çalışma kaydı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/25) · [Test ve görsel kanıtlar](ReviewEvidence/Stage7/README.md)
