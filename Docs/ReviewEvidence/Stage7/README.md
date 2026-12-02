@@ -1,6 +1,8 @@
 # Aşama 7 · Teknik inceleme
 
-[Issue #25](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/25) · Unity 6000.3.29f1 · Başlangıç main `cad1957d063ef367482fcb37942c5f3ccff2626e`
+[Issue #25](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/25) · [PR #26 ve CI](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/26/checks) · Unity 6000.3.29f1
+
+Başlangıç main `cad1957d063ef367482fcb37942c5f3ccff2626e`. Test edilen uygulama kodu `9b0e7deb770259a325c04e69c1e42c4ac05adcaa`.
 
 ## Sahne akışı ve kayıt
 
@@ -26,7 +28,10 @@
 - [Unity ana menü, 16:9](01-main-16x9.png) · [Ses ayarları, 16:9](02-audio-16x9.png) · [Kontroller, 16:10](05-controls-16x10.png)
 - [Düzeltilmiş Pause, 16:10](06-pause-16x10.png) · [Gerçek skorlu sonuç, 16:10](07-scored-results-16x10.png) · [Unity Console](editor-console-16x10.jpg)
 - [Windows doğal ölüm](windows-natural-results.jpg) · [Ön eğitimli Windows sonucu](windows-pretrained-results.jpg) · [Windows profil sayaçları](windows-menu-two-profile-counters.jpg)
+- [Windows yeniden açıldıktan sonra ses ayarları](windows-reopened-audio.jpg)
 
 Game View’da fareyle profil seçimi ve sahne geçişleri, Input System’e verilen Escape ve W, Devam Et, Yeniden Başlat, Tekrar Oyna ve Ana Menüye Dön doğrulandı. Geçici kabul aracı oyuncuyu gerçek yemeğin temas konumuna taşıdı. Toplama sonrasında 10 skor ve bir yemek kaydedildi. Duraklatma aralığında süre 7,40 saniyede, eğitim sayısı 28’de kaldı. Sonuçta 61,8 kg tepe değer ve dört tur içi AI güncellemesi gösterildi. Doğal ölüm ayrı turlarda gözlendi. Canlı test, normal oyun kullanıcı verisinden ayrı uygulama kimliği kullandı.
 
 Windows Player’ın kendi penceresinde başlangıç, iki profil, doğal ölüm, Tekrar Oyna, ana menüye dönüş ve Çıkış doğrulandı. Masaüstü aracından gönderilen Escape, Windows Player’da paneli açmadı. Bu nedenle Windows Player’daki fiziksel klavye ile Pause/Resume açık kabul maddesidir. Unity PlayMode ve gerçek Game View kontrolleri Input System üzerinden Escape davranışını doğruladı.
+
+Windows Player yeniden açıldığında genel ses %53, müzik %40 ve efekt %70 olarak yüklendi. İki AI profilinde 32 ve 118 güncelleme korundu. Unity Editor yeniden açıldığında izole yerel rekor 10 olarak okundu.
