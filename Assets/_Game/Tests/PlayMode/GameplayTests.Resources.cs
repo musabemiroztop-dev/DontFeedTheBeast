@@ -181,8 +181,10 @@ namespace DontFeedTheBeast.Tests
                 Assert.That(stats.CombatProtectionRemaining, Is.EqualTo(protection));
                 Assert.That(player.position, Is.EqualTo(position));
 
-                SetKeys(Key.D);
+                SetKeys();
+                yield return null;
                 clock.Resume();
+                SetKeys(Key.D);
                 yield return new WaitUntil(() => clock.ElapsedTime - starvationStart >= 11.65d);
                 Assert.That(stats.Current.Health, Is.EqualTo(4));
                 Assert.That(stats.CombatProtectionRemaining, Is.LessThan(protection));
@@ -224,7 +226,7 @@ namespace DontFeedTheBeast.Tests
 
             SetKeys(Key.W, Key.Space, Key.LeftShift);
             Vector3 position = player.position;
-            yield return new WaitForSeconds(0.32f);
+            yield return new WaitForSecondsRealtime(0.32f);
             Assert.That(player.position, Is.EqualTo(position));
             Assert.That(changes, Is.EqualTo(1));
             Assert.That(deaths, Is.EqualTo(1));

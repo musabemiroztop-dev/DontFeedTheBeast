@@ -40,6 +40,7 @@ namespace DontFeedTheBeast.Food
         public IReadOnlyList<FoodInstance> ActiveFoods => active;
         public int ActiveLimit => activeLimit;
         public int RunScore { get; private set; }
+        public event System.Action FoodCollected;
 
         // Set before a run reset to replay a layout in a test or a seeded run.
         public void SetSpawnSeed(int seed) => spawnRandom = new System.Random(seed);
@@ -117,7 +118,10 @@ namespace DontFeedTheBeast.Food
                     return false;
 
                 if (generation == runGeneration)
+                {
                     AddPoints(item.Points);
+                    FoodCollected?.Invoke();
+                }
 
                 return true;
             }

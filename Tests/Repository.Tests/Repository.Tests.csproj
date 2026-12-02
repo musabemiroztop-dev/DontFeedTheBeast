@@ -12,6 +12,7 @@
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../../Assets/_Game/Scripts/Core/RunStatistics.cs" Link="RunStatistics.cs" />
     <AssemblyMetadata Include="RepositoryRoot" Value="$(MSBuildProjectDirectory)/../.." />
     <Compile Include="../../Assets/_Game/Scripts/Player/PlayerSpeed.cs" Link="PlayerSpeed.cs" />
     <Compile Include="../../Assets/_Game/Scripts/Player/DodgeTiming.cs" Link="DodgeTiming.cs" />

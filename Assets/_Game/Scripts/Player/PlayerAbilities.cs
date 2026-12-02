@@ -56,9 +56,11 @@ namespace DontFeedTheBeast.Player
         [SerializeField] private AttackSettings bellySlam;
         [SerializeField] private AttackSettings shockwave;
 
+        internal const int BellySlamUnlockKg = 40;
+        internal const int ShockwaveUnlockKg = 80;
         private readonly AttackTiming shoulderBashTiming = new(0d, 0d);
-        private readonly AttackTiming bellySlamTiming = new(40d, 37d);
-        private readonly AttackTiming shockwaveTiming = new(80d, 77d);
+        private readonly AttackTiming bellySlamTiming = new(BellySlamUnlockKg, 37d);
+        private readonly AttackTiming shockwaveTiming = new(ShockwaveUnlockKg, 77d);
         private readonly InputAction[] actions = new InputAction[3];
         private PlayerStats stats;
         private PlayerDodge dodge;
