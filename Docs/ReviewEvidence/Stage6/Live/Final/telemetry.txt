@@ -249,3 +249,8 @@
 21:58:53.743 profile UntrainedPersonal count=1
 21:58:55.491 profile PretrainedPersonal count=109
 21:58:55.763 profile UntrainedPersonal count=0
+22:04:09.535 watch food adana pos=(-13.63, 0.00, -9.23) life=24,00 time=6,3865
+22:04:29.178 food warning adana time=26,0308
+22:04:29.179 food warning paused time=26,0308
+22:04:30.437 case resumed time=26,0308
+22:04:34.381 food ended adana expired=True collected=False time=29,9727
