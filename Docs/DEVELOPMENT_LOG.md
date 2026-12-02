@@ -139,3 +139,9 @@
 - Windows Player'ın kendi penceresinde açılış, arena, materyaller ve HUD doğrulandı. Editor'de Build Profiles, Inspector, 16:9 ve 16:10, yedi kilo ve yemek modeli, dört sınır ve dört köşe belgelendi.
 - A1/A2/A3 isabet, kaçış, Q kesilmesi, tek AttackID sonucu ve profil geçişindeki teknik iptal canlı kaydedildi. Ayrı dosyalarda yükleme, terminal checkpoint ve kontrollü yedek kurtarması doğrulandı. [Canlı kanıt](ReviewEvidence/Stage6/Live/Final/README.md)
 - Ekip devrinin ikinci teyidi bekleniyor. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) · [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22)
+
+## 2 Aralık 2026 · Aşama 6 · Kapanış kararı
+
+- Aşama 6 kanıtları 12/12 kontrol grubu, .NET 80/80, GUI EditMode 57/57, önceki tam PlayMode 69/69 ve GUI PlayMode 67 geçti, 0 başarısız, 2 koşullu atlama içerir. Windows Player görseli ve izole profil doğrulaması kaydedildi. [Kabul kanıtı](ReviewEvidence/Stage6/Live/Final/README.md)
+- Depo sahibi musabemiroztop-dev, Hüseyin ile doğrudan görüşmesini ve işi devralma kararını bildirdi. Hüseyin GitHub üzerinden devir teyidi veya inceleme kaydı bırakamadı. Depo sahibi yalnız PR #24 ve Issue #22 için yazılı devir kaydına tek seferlik kapanış istisnası verdi. Bu karar depo sahibine aittir. Hüseyin adına GitHub onayı ya da bağımsız inceleme kaydı oluşturulmadı. Ekip protokolü değişmedi. [Issue #22 karar kaydı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22#issuecomment-7356037176)
+- PR #24 birleştirilince Aşama 6 COMPLETED, Aşama 7 READY olur. Aşama 7 geliştirmesi ayrı kullanıcı talimatı bekliyor. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24)

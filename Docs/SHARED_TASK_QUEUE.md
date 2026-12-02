@@ -25,8 +25,8 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 06 | 3 · Arena ve yedi yemek | COMPLETED | [#12](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/12) | [#13](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/13) | — | Aşama 2A kaynakları ve Aşama 2B yetenekleri tamamlandı |
 | 07 | 4 · Q-Learning ve saldırı kaydı | COMPLETED | [#18](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/18) | [#19](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/19) | — | Durum kodlama, Q politikası ve tek sonuç sözleşmesi doğrulandı. |
 | 08 | 5 · Lokmacı ve A1/A2/A3 | COMPLETED | [#20](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/20) | [#21](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/21) | — | Gameplay entegrasyonu, üç saldırı ve öğrenme sonuçları doğrulandı. |
-| 09 | 6 · AI profilleri ve öğrenme kanıtı | IN_PROGRESS | [#22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) | [#23](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/23), [#24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) | huseyinkocakk | İlk uygulama birleşti. Takip PR'ında canlı kanıtlar var. Issue üzerinde ekip devri teyidi ve merge bekliyor. |
-| 10 | 7 · Ana menü, pause ve sonuç | BLOCKED | — | — | — | Aşama 6 profil başlangıçları ve kalıcı kayıt bekleniyor |
+| 09 | 6 · AI profilleri ve öğrenme kanıtı | COMPLETED | [#22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) | [#23](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/23), [#24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) | — | [Canlı ve otomatik kabul kanıtı](ReviewEvidence/Stage6/Live/Final/README.md) kaydedildi. |
+| 10 | 7 · Ana menü, pause ve sonuç | READY | — | — | — | Aşama 6 tamamlandı. Geliştirme için proje sahibinin ayrı başlangıç talimatı bekleniyor. |
 | 11 | 8 · Animasyon, olay sesleri ve müzik | BLOCKED | — | — | — | Aşama 7 tur akışı ve önceki aşamaların oyun olayları bekleniyor |
 | 12 | 9 · Teslim kontrolü ve yayın | BLOCKED | — | — | — | Aşama 0–8 P0 kabulü ve entegrasyonu bekleniyor |
 

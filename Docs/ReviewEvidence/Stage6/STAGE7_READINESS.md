@@ -1,5 +1,11 @@
 # Aşama 7 hazırlık durumu
 
+## Kapanış durumu
+
+PR #24 birleştirildiğinde Aşama 6 COMPLETED ve Aşama 7 READY olur. Aşama 7 için ayrı başlangıç talimatı gerekir. [12/12 kabul kanıtı](Live/Final/README.md) · [Tek seferlik depo sahibi kararı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22#issuecomment-7356037176)
+
+Aşağıdaki bölümler kapanıştan önceki durumun geçmiş kaydıdır.
+
 Aşama 7 için geliştirme yetkisi bu çalışmanın dışında. Bu dosya yalnız bağımlılıkların durumunu gösterir.
 
 | Alan | Durum |
