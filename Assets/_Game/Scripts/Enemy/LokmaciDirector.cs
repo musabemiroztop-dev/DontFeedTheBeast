@@ -1,6 +1,8 @@
+using System;
 using System.IO;
 using DontFeedTheBeast.AI;
 using DontFeedTheBeast.Core;
+using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Player;
 using UnityEngine;
 using Random = System.Random;
@@ -10,6 +12,7 @@ namespace DontFeedTheBeast.Enemy
     [DisallowMultipleComponent]
     public sealed class LokmaciDirector : MonoBehaviour
     {
+        private const int DefeatPoints = 20;
         [SerializeField] private GameObject prefab;
         [SerializeField] private PlayerStats player;
         [SerializeField] private GameClock clock;
@@ -30,21 +33,45 @@ namespace DontFeedTheBeast.Enemy
         public AIProfileId ActiveProfile => activeProfile;
         public QLearningPolicy Policy => policy;
 
-        public void SetProfile(AIProfileId profileId, bool loadImmediately = true)
+        public bool SetProfile(AIProfileId profileId)
         {
             if (profileId == AIProfileId.PretrainedBase)
                 profileId = AIProfileId.PretrainedPersonal;
+            if (profileId != AIProfileId.UntrainedPersonal && profileId != AIProfileId.PretrainedPersonal)
+                throw new ArgumentOutOfRangeException(nameof(profileId));
+            if (activeProfile == profileId)
+                return true;
+            if (!TrySaveProfile())
+                return false;
 
+            var loaded = new QLearningPolicy();
+            if (persistProfile && profileStorageDirectory != null)
+                AIProfileSession.LoadIntoPolicy(profileId, loaded, profileStorageDirectory);
+            Active?.CancelAttack();
+            reactions.Clear();
+            QProfileSnapshot.FromPolicy(profileId, loaded).ApplyTo(policy);
             activeProfile = profileId;
-            if (loadImmediately && persistProfile)
-                AIProfileSession.LoadIntoPolicy(activeProfile, policy, profileStorageDirectory);
+            if (useSessionProfile)
+                AIProfileSession.SelectProfile(profileId);
+            return true;
         }
 
-        public void SaveProfile()
+        public void SaveProfile() => TrySaveProfile();
+
+        private bool TrySaveProfile()
         {
-            if (!persistProfile || activeProfile == AIProfileId.PretrainedBase)
-                return;
-            AIProfileSession.SaveFromPolicy(activeProfile, policy, profileStorageDirectory);
+            if (!persistProfile || profileStorageDirectory == null)
+                return true;
+            try
+            {
+                AIProfileSession.SaveFromPolicy(activeProfile, policy, profileStorageDirectory);
+                return true;
+            }
+            catch (Exception exception) when (exception is IOException || exception is UnauthorizedAccessException)
+            {
+                Debug.LogWarning($"[LokmaciDirector] AI profile save failed: {exception.Message}", this);
+                return false;
+            }
         }
 
         private void OnEnable()
@@ -59,14 +86,14 @@ namespace DontFeedTheBeast.Enemy
             }
 
             player.RunReset += ResetRun;
-            player.Died += SaveProfile;
+            player.Died += OnPlayerDied;
             spawnAt = clock.ElapsedTime + initialDelay;
         }
 
         private void OnDisable()
         {
             player.RunReset -= ResetRun;
-            player.Died -= SaveProfile;
+            player.Died -= OnPlayerDied;
             RemoveActive();
             SaveProfile();
         }
@@ -85,10 +112,37 @@ namespace DontFeedTheBeast.Enemy
             Active = Instantiate(prefab, start, Quaternion.identity, transform).GetComponent<LokmaciEnemy>();
             Active.Initialize(player, clock, bounds, policy, random, reactions);
             Active.Defeated += OnDefeated;
+            Active.AttackResolved += OnAttackResolved;
+        }
+
+        private void OnPlayerDied()
+        {
+            // A lethal contact resolves the attack and its terminal update before checkpointing.
+            if (Active != null && Active.IsApplyingDamage)
+                return;
+
+            Active?.CancelAttack();
+            SaveProfile();
+        }
+
+        private void OnAttackResolved(AttackResolution resolution)
+        {
+            if (resolution.Outcome == AttackOutcome.Hit && !player.Current.IsAlive)
+                SaveProfile();
         }
 
         private void OnDefeated()
         {
+            if (Active == null)
+                return;
+            foreach (var root in gameObject.scene.GetRootGameObjects())
+            {
+                var foodDirector = root.GetComponentInChildren<FoodSpawnDirector>();
+                if (foodDirector == null)
+                    continue;
+                foodDirector.TryAwardPoints(DefeatPoints);
+                break;
+            }
             spawnAt = clock.ElapsedTime + respawnDelay;
             RemoveActive();
             SaveProfile();
@@ -109,6 +163,7 @@ namespace DontFeedTheBeast.Enemy
             LokmaciEnemy previous = Active;
             Active = null;
             previous.Defeated -= OnDefeated;
+            previous.AttackResolved -= OnAttackResolved;
             previous.gameObject.SetActive(false);
             Destroy(previous.gameObject);
         }

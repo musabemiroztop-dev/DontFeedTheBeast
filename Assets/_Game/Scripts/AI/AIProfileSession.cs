@@ -85,6 +85,22 @@ namespace DontFeedTheBeast.AI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetTestStorageDirectory() => TestStorageDirectory = null;
 
+#if UNITY_EDITOR
+        [UnityEditor.InitializeOnLoadMethod]
+        private static void RegisterPlayModeCleanup()
+        {
+            UnityEditor.EditorApplication.playModeStateChanged -= ClearTestStorageAfterPlay;
+            UnityEditor.EditorApplication.playModeStateChanged += ClearTestStorageAfterPlay;
+        }
+
+        private static void ClearTestStorageAfterPlay(UnityEditor.PlayModeStateChange state)
+        {
+            // Retain the override until Unity has finished unloading PlayMode objects.
+            if (state == UnityEditor.PlayModeStateChange.EnteredEditMode)
+                ResetTestStorageDirectory();
+        }
+#endif
+
         private static string? LoadPretrainedBaseJson()
         {
             TextAsset? asset = Resources.Load<TextAsset>(PretrainedBaseResourcePath);

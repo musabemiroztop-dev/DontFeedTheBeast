@@ -24,7 +24,8 @@ namespace DontFeedTheBeast.Enemy
         private DodgeReactionHistory reactions;
         private QLearningPolicy policy;
         private AttackCoordinator coordinator;
-        private IAttackAction a1, a2, a3, running;
+        private IAttackAction a1, a2, running;
+        private DashAttack a3;
         private AttackAttempt attempt;
         private Rect bounds;
         private Vector3 healthScale;
@@ -40,6 +41,8 @@ namespace DontFeedTheBeast.Enemy
         public AttackAttempt? CurrentAttack => running == null ? null : attempt;
         public AttackResolution? LastResolution { get; private set; }
         public event Action Defeated;
+        internal event Action<AttackResolution> AttackResolved;
+        internal bool IsApplyingDamage { get; private set; }
         internal Vector3 PlayerPosition => player.transform.position;
 
         public void Initialize(PlayerStats target, GameClock gameClock, Rect arenaBounds,
@@ -129,10 +132,9 @@ namespace DontFeedTheBeast.Enemy
 
             Vector3 target = Planar(PlayerPosition - transform.position);
             float distance = target.magnitude;
-            AttackActions valid = GetValidActions(target);
-            if (now >= readyAt && valid != AttackActions.None &&
+            if (now >= readyAt &&
                 stateSource.TryRead(transform.position, out int state) &&
-                coordinator.TryBeginAttack(state, valid, out attempt))
+                coordinator.TryBeginAttack(state, GetValidActions(target), out attempt))
             {
                 (running, currentSound) = attempt.Action switch
                 {
@@ -178,8 +180,7 @@ namespace DontFeedTheBeast.Enemy
             if (distance <= LokmaciTuning.ProjectileRange &&
                 FirstObstacle(transform.position + Vector3.up * .85f, direction, distance, LokmaciTuning.ProjectileRadius) >= distance)
                 result |= AttackActions.A1;
-            if (distance <= LokmaciTuning.DashRange &&
-                FirstObstacle(transform.position + Vector3.up * .6f, direction, distance, .43f) >= distance)
+            if (a3.CanWarn(PlayerPosition))
                 result |= AttackActions.A3;
             return result;
         }
@@ -214,7 +215,15 @@ namespace DontFeedTheBeast.Enemy
         {
             if (!player.Current.IsAlive)
                 return AttackOutcome.TechnicalCancel;
-            return player.TryTakeDamage(1) ? AttackOutcome.Hit : AttackOutcome.Invulnerable;
+            IsApplyingDamage = true;
+            try
+            {
+                return player.TryTakeDamage(1) ? AttackOutcome.Hit : AttackOutcome.Invulnerable;
+            }
+            finally
+            {
+                IsApplyingDamage = false;
+            }
         }
 
         internal void ShowBombBurst() => burstUntil = clock.ElapsedTime + .24d;
@@ -239,12 +248,15 @@ namespace DontFeedTheBeast.Enemy
                 }
             }
 
-            if (coordinator.TryResolve(attempt.ID, outcome, out AttackResolution resolution, next, mask))
-                LastResolution = resolution;
             readyAt = clock.ElapsedTime + LokmaciTuning.RecoverySeconds;
+            if (coordinator.TryResolve(attempt.ID, outcome, out AttackResolution resolution, next, mask))
+            {
+                LastResolution = resolution;
+                AttackResolved?.Invoke(resolution);
+            }
         }
 
-        private void CancelAttack()
+        internal void CancelAttack()
         {
             FinishAttack(AttackOutcome.TechnicalCancel);
             if (bombBurst != null)

@@ -5,6 +5,7 @@ using System.Reflection;
 using DontFeedTheBeast.AI;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Enemy;
+using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.World;
 using NUnit.Framework;
@@ -87,6 +88,69 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator PolicySelectsA3AndItsActiveHitboxDamagesOnce() =>
             VerifyHit(AttackActions.A3, "A3 Charge Warning");
+
+        [UnityTest]
+        public IEnumerator DashWarningCoversTheSweptHitboxAndStopsAtCoverAddedDuringWindup()
+        {
+            int health = player.Current.Health;
+            LokmaciEnemy enemy = Spawn(AttackActions.A3);
+            yield return Until(() => enemy.CurrentAttack.HasValue, "waiting for dash warning");
+            Assert.That(enemy.CurrentAttack.Value.Action, Is.EqualTo(AttackActions.A3));
+
+            Transform warning = enemy.transform.Find("A3 Charge Warning");
+            var hitbox = enemy.transform.Find("A3 Active Hitbox").GetComponent<BoxCollider>();
+            Vector3 boxCenter = hitbox.transform.TransformPoint(hitbox.center);
+            float leadingOffset = boxCenter.x - enemy.transform.position.x + hitbox.size.z * .5f;
+            MeshRenderer[] stripes = warning.GetComponentsInChildren<MeshRenderer>();
+            Assert.That(stripes.Min(stripe => stripe.bounds.min.x),
+                Is.EqualTo(boxCenter.x - hitbox.size.z * .5f).Within(.015f));
+            Assert.That(stripes.Max(stripe => stripe.bounds.max.x),
+                Is.EqualTo(boxCenter.x + hitbox.size.z * .5f + LokmaciTuning.DashRange).Within(.015f));
+
+            var cover = new GameObject("Dash cover");
+            SceneManager.MoveGameObjectToScene(cover, scene);
+            cover.transform.position = new Vector3(9.25f, .65f, -9f);
+            cover.AddComponent<BoxCollider>().size = new Vector3(.08f, 1.3f, 2.2f);
+            Physics.SyncTransforms();
+
+            yield return Until(() => enemy.LastResolution.HasValue, "waiting for the dash to stop at cover");
+            Assert.That(enemy.LastResolution.Value.Outcome, Is.EqualTo(AttackOutcome.Missed));
+            Assert.That(player.Current.Health, Is.EqualTo(health));
+            Assert.That(enemy.transform.position.x + leadingOffset,
+                Is.LessThanOrEqualTo(cover.GetComponent<BoxCollider>().bounds.min.x + .015f));
+        }
+
+        [UnityTest]
+        public IEnumerator PolicyMasksDashWhenCoverClipsTheEdgeOfItsHitbox()
+        {
+            var cover = new GameObject("Dash lateral cover");
+            SceneManager.MoveGameObjectToScene(cover, scene);
+            cover.transform.position = new Vector3(8.6f, .65f, -8.39f);
+            cover.AddComponent<BoxCollider>().size = new Vector3(.10f, 1.3f, .10f);
+            Physics.SyncTransforms();
+
+            LokmaciEnemy enemy = Spawn(AttackActions.A3);
+            yield return Until(() => enemy.CurrentAttack.HasValue, "waiting for a valid non-dash attack");
+            Assert.That(enemy.CurrentAttack.Value.Action, Is.Not.EqualTo(AttackActions.A3));
+        }
+
+        [UnityTest]
+        public IEnumerator DashSweepsBetweenFrameEndpointsAndHitsOutsideTheBodyPath()
+        {
+            int health = player.Current.Health;
+            LokmaciEnemy enemy = Spawn(AttackActions.A3);
+            yield return Until(() => enemy.CurrentAttack.HasValue, "waiting for dash warning");
+            Assert.That(enemy.CurrentAttack.Value.Action, Is.EqualTo(AttackActions.A3));
+            PlacePlayer(new Vector3(8.5f, .06f, -7.93f));
+
+            // Drive one deliberately long attack step without depending on runner frame rate.
+            var dash = enemy.GetComponent<DashAttack>();
+            Type action = typeof(DashAttack).GetInterface("IAttackAction");
+            action.GetMethod("Launch").Invoke(dash, null);
+            var outcome = (AttackOutcome?)action.GetMethod("Step").Invoke(dash, new object[] { .333f });
+            Assert.That(outcome, Is.EqualTo(AttackOutcome.Hit));
+            Assert.That(player.Current.Health, Is.EqualTo(health - 1));
+        }
 
         private IEnumerator VerifyHit(AttackActions action, string warningName)
         {
@@ -237,8 +301,13 @@ namespace DontFeedTheBeast.Tests
             Assert.That(original.GetComponentsInChildren<MeshRenderer>().Any(r => r.enabled), Is.True);
             yield return Until(() => original.CurrentAttack.HasValue, "waiting for enemy attack before defeat");
             long count = original.TrainingCount;
+            var food = Find<FoodSpawnDirector>();
+            int score = food.RunScore;
             original.ReceiveHit(new AttackHit(50, Vector3.zero, 0));
             Assert.That(director.Active, Is.Null);
+            Assert.That(food.RunScore, Is.EqualTo(score + 20));
+            original.ReceiveHit(new AttackHit(50, Vector3.zero, 0));
+            Assert.That(food.RunScore, Is.EqualTo(score + 20));
             Assert.That(original.LastResolution.Value.Outcome, Is.EqualTo(AttackOutcome.TechnicalCancel));
             Assert.That(original.TrainingCount, Is.EqualTo(count));
 

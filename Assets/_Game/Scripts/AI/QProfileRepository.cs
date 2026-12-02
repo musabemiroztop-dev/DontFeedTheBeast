@@ -51,6 +51,7 @@ namespace DontFeedTheBeast.AI
 
     public sealed class QProfileRepository
     {
+        private static readonly object WriteGate = new object();
         private readonly string storageDirectory;
         private readonly Func<string?> pretrainedBaseJsonProvider;
 
@@ -92,7 +93,7 @@ namespace DontFeedTheBeast.AI
 
             if (File.Exists(mainPath))
             {
-                if (TryReadSnapshot(mainPath, out QProfileSnapshot? mainSnapshot, out mainError))
+                if (TryReadSnapshot(mainPath, profileId, out QProfileSnapshot? mainSnapshot, out mainError))
                 {
                     mainSnapshot!.ApplyTo(targetPolicy);
                     return new AIProfileLoadResult(profileId, true, false, false,
@@ -102,7 +103,7 @@ namespace DontFeedTheBeast.AI
 
             if (File.Exists(backupPath))
             {
-                if (TryReadSnapshot(backupPath, out QProfileSnapshot? backupSnapshot, out string backupError))
+                if (TryReadSnapshot(backupPath, profileId, out QProfileSnapshot? backupSnapshot, out string backupError))
                 {
                     backupSnapshot!.ApplyTo(targetPolicy);
                     string warning = $"Primary profile '{QProfileSnapshot.GetProfileFileKey(profileId)}' was invalid ({mainError ?? "missing"}); recovered from backup.";
@@ -149,32 +150,46 @@ namespace DontFeedTheBeast.AI
             if (profileId == AIProfileId.PretrainedBase)
                 throw new InvalidOperationException("pretrained_base is read-only and cannot be overwritten.");
 
-            Directory.CreateDirectory(storageDirectory);
             string targetPath = GetProfilePath(profileId);
             string backupPath = GetBackupPath(profileId);
-            string tempPath = targetPath + ".tmp";
-
             QProfileSnapshot snapshot = QProfileSnapshot.FromPolicy(profileId, policy);
-            string json = QProfileJsonSerializer.Serialize(snapshot);
-
-            File.WriteAllText(tempPath, json, new UTF8Encoding(false));
-
-            if (!TryReadSnapshot(tempPath, out _, out string verifyError))
+            byte[] content = Encoding.UTF8.GetBytes(QProfileJsonSerializer.Serialize(snapshot));
+            lock (WriteGate)
             {
-                TryDeleteFile(tempPath);
-                throw new InvalidDataException($"Saved profile verification failed: {verifyError}");
-            }
-
-            if (File.Exists(targetPath))
-            {
-                if (TryReadSnapshot(targetPath, out _, out _))
+                Directory.CreateDirectory(storageDirectory);
+                using FileStream writer = OpenWriterLock(targetPath);
+                string tempPath = $"{targetPath}.{Guid.NewGuid():N}.tmp";
+                try
                 {
-                    File.Copy(targetPath, backupPath, overwrite: true);
-                }
-                File.Delete(targetPath);
-            }
+                    using (var temp = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    {
+                        temp.Write(content, 0, content.Length);
+                        temp.Flush(flushToDisk: true);
+                    }
 
-            File.Move(tempPath, targetPath);
+                    if (!TryDeserializeSnapshot(ReadProfileText(tempPath), profileId, out _, out string verifyError))
+                        throw new InvalidDataException($"Saved profile verification failed: {verifyError}");
+
+                    if (File.Exists(targetPath))
+                    {
+                        // Read errors abort the save. A readable foreign or corrupt primary can be
+                        // replaced, but must not displace the last good backup.
+                        bool rotateBackup = TryDeserializeSnapshot(ReadProfileText(targetPath), profileId,
+                            out _, out _);
+                        File.Replace(tempPath, targetPath, rotateBackup ? backupPath : null);
+                    }
+                    else
+                    {
+                        File.Move(tempPath, targetPath);
+                    }
+
+                    CleanAbandonedStagingFiles(targetPath);
+                }
+                finally
+                {
+                    DeleteStagingFileBestEffort(tempPath);
+                }
+            }
         }
 
         public void ResetProfile(AIProfileId profileId, QLearningPolicy? targetPolicy = null)
@@ -184,9 +199,16 @@ namespace DontFeedTheBeast.AI
 
             string targetPath = GetProfilePath(profileId);
             string backupPath = GetBackupPath(profileId);
-            TryDeleteFile(targetPath);
-            TryDeleteFile(backupPath);
-            TryDeleteFile(targetPath + ".tmp");
+            lock (WriteGate)
+            {
+                if (Directory.Exists(storageDirectory))
+                {
+                    using FileStream writer = OpenWriterLock(targetPath);
+                    File.Delete(backupPath);
+                    File.Delete(targetPath);
+                    CleanAbandonedStagingFiles(targetPath);
+                }
+            }
 
             if (targetPolicy != null)
             {
@@ -234,16 +256,16 @@ namespace DontFeedTheBeast.AI
         private bool TryLoadPretrainedBaseSnapshot(out QProfileSnapshot? snapshot, out string error)
         {
             string? raw = pretrainedBaseJsonProvider();
-            return QProfileJsonSerializer.TryDeserialize(raw, out snapshot, out error);
+            return TryDeserializeSnapshot(raw, AIProfileId.PretrainedBase, out snapshot, out error);
         }
 
-        private static bool TryReadSnapshot(string path, out QProfileSnapshot? snapshot, out string error)
+        private static bool TryReadSnapshot(string path, AIProfileId expectedProfile,
+            out QProfileSnapshot? snapshot, out string error)
         {
             snapshot = null;
             try
             {
-                string content = File.ReadAllText(path, Encoding.UTF8);
-                return QProfileJsonSerializer.TryDeserialize(content, out snapshot, out error);
+                return TryDeserializeSnapshot(ReadProfileText(path), expectedProfile, out snapshot, out error);
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
@@ -252,10 +274,67 @@ namespace DontFeedTheBeast.AI
             }
         }
 
-        private static void TryDeleteFile(string path)
+        private static bool TryDeserializeSnapshot(string? json, AIProfileId expectedProfile,
+            out QProfileSnapshot? snapshot, out string error)
         {
-            if (File.Exists(path))
+            if (!QProfileJsonSerializer.TryDeserialize(json, out snapshot, out error))
+                return false;
+
+            string expectedId = QProfileSnapshot.GetProfileFileKey(expectedProfile);
+            if (string.Equals(snapshot!.ProfileId, expectedId, StringComparison.Ordinal))
+                return true;
+
+            error = $"Unexpected profileId '{snapshot.ProfileId}' (expected '{expectedId}').";
+            snapshot = null;
+            return false;
+        }
+
+        private static string ReadProfileText(string path)
+        {
+            // A reader can finish reading the snapshot it opened while a writer publishes the next one.
+            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            return reader.ReadToEnd();
+        }
+
+        private static FileStream OpenWriterLock(string targetPath) =>
+            // Keep the lock file in place so a second process always opens the same file.
+            new FileStream(targetPath + ".lock", FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
+
+        private static void CleanAbandonedStagingFiles(string targetPath)
+        {
+            try
+            {
+                string prefix = Path.GetFileName(targetPath) + ".";
+                foreach (string path in Directory.EnumerateFiles(Path.GetDirectoryName(targetPath)!,
+                             prefix + "*.tmp"))
+                {
+                    string name = Path.GetFileName(path);
+                    if (name.Length == prefix.Length + 32 + 4 &&
+                        name.StartsWith(prefix, StringComparison.Ordinal) &&
+                        name.EndsWith(".tmp", StringComparison.Ordinal) &&
+                        Guid.TryParseExact(name.Substring(prefix.Length, 32), "N", out _))
+                        DeleteStagingFileBestEffort(path);
+                }
+
+                DeleteStagingFileBestEffort(targetPath + ".tmp");
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // Cleanup is safe to retry on the next write and cannot undo a published snapshot.
+            }
+        }
+
+        private static void DeleteStagingFileBestEffort(string path)
+        {
+            try
+            {
                 File.Delete(path);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // A failed cleanup must not hide the outcome of the save itself.
+            }
         }
     }
 }

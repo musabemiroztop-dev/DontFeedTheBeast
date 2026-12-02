@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Threading.Tasks;
 using DontFeedTheBeast.AI;
 using NUnit.Framework;
 
@@ -111,6 +112,130 @@ namespace DontFeedTheBeast.Tests
             Assert.That(result.WarningMessage, Is.Not.Null.And.Not.Empty);
             Assert.That(recovered.TrainingCount, Is.EqualTo(1));
             Assert.That(recovered.GetValue(5, AttackActions.A2), Is.EqualTo(1.5));
+        }
+
+        [Test]
+        public void WrongIdentityPrimaryUsesMatchingBackupAndNeverReplacesIt()
+        {
+            const AIProfileId owned = AIProfileId.UntrainedPersonal;
+            var repo = new QProfileRepository(tempDir, pretrainedBaseJson);
+            File.WriteAllText(repo.GetProfilePath(owned), ProfileJson(AIProfileId.PretrainedPersonal, 9));
+            string backup = ProfileJson(owned, 2);
+            File.WriteAllText(repo.GetBackupPath(owned), backup);
+
+            var recovered = new QLearningPolicy();
+            AIProfileLoadResult result = repo.Load(owned, recovered);
+            Assert.That(result.LoadedFromBackup, Is.True);
+            Assert.That(result.WarningMessage, Does.Contain("profileId"));
+            Assert.That(recovered.TrainingCount, Is.EqualTo(2));
+
+            recovered.Update(0, AttackActions.A1, 10d, null);
+            repo.Save(owned, recovered);
+
+            Assert.That(repo.Load(owned, recovered).LoadedFromBackup, Is.False);
+            Assert.That(recovered.TrainingCount, Is.EqualTo(3));
+            Assert.That(File.ReadAllText(repo.GetBackupPath(owned)), Is.EqualTo(backup));
+        }
+
+        [Test]
+        public void WrongIdentityBackupCannotSupplyAnUntrainedProfile()
+        {
+            const AIProfileId owned = AIProfileId.UntrainedPersonal;
+            var repo = new QProfileRepository(tempDir, pretrainedBaseJson);
+            File.WriteAllText(repo.GetBackupPath(owned), ProfileJson(AIProfileId.PretrainedPersonal, 9));
+
+            var recovered = new QLearningPolicy();
+            AIProfileLoadResult result = repo.Load(owned, recovered);
+            Assert.That(result.UsedFallback, Is.True);
+            Assert.That(result.LoadedFromBackup, Is.False);
+            Assert.That(result.WarningMessage, Does.Contain("profileId"));
+            Assert.That(recovered.TrainingCount, Is.Zero);
+        }
+
+        [TestCase(AIProfileId.PretrainedBase)]
+        [TestCase(AIProfileId.PretrainedPersonal)]
+        public void WrongIdentityPackagedAssetCannotSeedAPolicy(AIProfileId requested)
+        {
+            var repo = new QProfileRepository(tempDir, ProfileJson(AIProfileId.UntrainedPersonal, 3));
+            var policy = new QLearningPolicy();
+            AIProfileLoadResult result = repo.Load(requested, policy);
+            Assert.That(result.UsedFallback, Is.True);
+            Assert.That(result.WarningMessage, Does.Contain("profileId"));
+            Assert.That(policy.TrainingCount, Is.Zero);
+        }
+
+        [Test]
+        public void FailedReplacementPreservesTheLastPrimaryAndCleansItsStagedFile()
+        {
+            const AIProfileId profile = AIProfileId.UntrainedPersonal;
+            var repo = new QProfileRepository(tempDir, pretrainedBaseJson);
+            var policy = new QLearningPolicy();
+            policy.Update(0, AttackActions.A1, 10d, null);
+            repo.Save(profile, policy);
+            string primary = File.ReadAllText(repo.GetProfilePath(profile));
+            Directory.CreateDirectory(repo.GetBackupPath(profile));
+
+            policy.Update(1, AttackActions.A2, 10d, null);
+            Assert.That(() => repo.Save(profile, policy),
+                Throws.InstanceOf<IOException>().Or.InstanceOf<UnauthorizedAccessException>());
+            Assert.That(File.ReadAllText(repo.GetProfilePath(profile)), Is.EqualTo(primary));
+            Assert.That(Directory.GetFiles(tempDir, "*.tmp"), Is.Empty);
+            Assert.That(repo.Load(profile, new QLearningPolicy()).TrainingCount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void IndependentRepositoryWritersLeaveCompletePrimaryAndBackupSnapshots()
+        {
+            const AIProfileId profile = AIProfileId.UntrainedPersonal;
+            Parallel.For(1, 13, count =>
+            {
+                var repo = new QProfileRepository(tempDir);
+                var policy = new QLearningPolicy();
+                for (int i = 0; i < count; i++)
+                    policy.Update(0, AttackActions.A1, 10d, null);
+                repo.Save(profile, policy);
+            });
+
+            var reader = new QProfileRepository(tempDir);
+            string primaryJson = File.ReadAllText(reader.GetProfilePath(profile));
+            string backupJson = File.ReadAllText(reader.GetBackupPath(profile));
+            Assert.That(QProfileJsonSerializer.TryDeserialize(primaryJson, out var primary, out var primaryError),
+                Is.True, primaryError);
+            Assert.That(QProfileJsonSerializer.TryDeserialize(backupJson, out var backup, out var backupError),
+                Is.True, backupError);
+            QProfileSnapshot published = primary!;
+            QProfileSnapshot previous = backup!;
+            Assert.That(published.ProfileId, Is.EqualTo("untrained_personal"));
+            Assert.That(previous.ProfileId, Is.EqualTo(published.ProfileId));
+            Assert.That(published.TrainingCount, Is.InRange(1L, 12L));
+            Assert.That(previous.TrainingCount, Is.InRange(1L, 12L).And.Not.EqualTo(published.TrainingCount));
+            Assert.That(published.VisitCounts[0], Is.EqualTo(published.TrainingCount));
+            Assert.That(previous.VisitCounts[0], Is.EqualTo(previous.TrainingCount));
+            Assert.That(Directory.GetFiles(tempDir, "*.tmp"), Is.Empty);
+        }
+
+        [Test]
+        public void AbandonedStagingFileIsNeverReadAndIsCleanedAfterAValidSave()
+        {
+            const AIProfileId profile = AIProfileId.UntrainedPersonal;
+            var repo = new QProfileRepository(tempDir, pretrainedBaseJson);
+            string orphan = $"{repo.GetProfilePath(profile)}.{Guid.NewGuid():N}.tmp";
+            File.WriteAllText(orphan, ProfileJson(profile, 9));
+
+            var policy = new QLearningPolicy();
+            Assert.That(repo.Load(profile, policy).TrainingCount, Is.Zero);
+            policy.Update(0, AttackActions.A1, 10d, null);
+            repo.Save(profile, policy);
+            Assert.That(File.Exists(orphan), Is.False);
+            Assert.That(repo.Load(profile, policy).TrainingCount, Is.EqualTo(1));
+        }
+
+        private static string ProfileJson(AIProfileId profile, int updateCount)
+        {
+            var policy = new QLearningPolicy();
+            for (int i = 0; i < updateCount; i++)
+                policy.Update(0, AttackActions.A1, 10d, null);
+            return QProfileJsonSerializer.Serialize(QProfileSnapshot.FromPolicy(profile, policy));
         }
 
         [Test]
