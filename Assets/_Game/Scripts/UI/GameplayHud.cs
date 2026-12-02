@@ -86,9 +86,9 @@ namespace DontFeedTheBeast.UI
                 return;
 
             PlayerResourceSnapshot current = stats.Current;
-            weightValue.text = current.WeightKg.ToString("N1", Turkish) + " kg";
+            weightValue.text = FormatWeight(current.WeightKg);
             hungerValue.text = Percentage(current.Hunger);
-            energyValue.text = Percentage(current.Energy);
+            energyValue.text = Percentage(Math.Floor(current.Energy));
             scoreValue.text = score.ToString("N0", Turkish);
             timeValue.text = FormatTime(clock != null ? clock.RunElapsedTime : 0d);
             SetFill(hungerFill, current.Hunger / PlayerStats.MaximumHunger);
@@ -360,6 +360,15 @@ namespace DontFeedTheBeast.UI
         }
 
         private static string Percentage(double value) => "%" + value.ToString("0", Turkish);
+
+        private static string FormatWeight(double weightKg)
+        {
+            // A displayed value must not imply that an exact ability threshold has been reached.
+            double displayedWeight = Math.Round(weightKg, 1);
+            if (displayedWeight > weightKg)
+                displayedWeight -= 0.1d;
+            return displayedWeight.ToString("N1", Turkish) + " kg";
+        }
 
         private static string FormatTime(double seconds)
         {

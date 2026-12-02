@@ -102,6 +102,21 @@ namespace DontFeedTheBeast.Tests
         }
 
         [UnityTest]
+        public IEnumerator ResetClearsMomentumFromThePreviousRun()
+        {
+            Vector3 start = player.position;
+            SetKeys(Key.D, Key.LeftShift);
+            yield return new WaitForSeconds(0.25f);
+            Vector3 position = player.position;
+            Assert.That(Horizontal(position - start).magnitude, Is.GreaterThan(0.5f));
+            SetKeys();
+            stats.ResetForRun();
+
+            yield return new WaitForSeconds(0.15f);
+            Assert.That(Horizontal(player.position - position).magnitude, Is.LessThan(0.03f));
+        }
+
+        [UnityTest]
         public IEnumerator DodgeChargesOnceAndOnlyWhenAccepted()
         {
             int starts = 0;

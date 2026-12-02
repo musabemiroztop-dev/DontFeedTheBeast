@@ -198,6 +198,31 @@ namespace DontFeedTheBeast.Tests
         }
 
         [UnityTest]
+        public IEnumerator ResumeCannotChargeAnAttackBeforeSimulationAdvances()
+        {
+            stats.ResetForRun();
+            AbilityTestTarget target = Target;
+            PutTargetInDirection(target, player.forward, 1.5f);
+            clock.Pause();
+            yield return null;
+            yield return null;
+
+            int health = target.Health;
+            double energy = stats.Current.Energy;
+            clock.Resume();
+            Assert.That(clock.DeltaTime, Is.Zero);
+            Assert.That(Abilities.GetStatus(PlayerAttack.ShoulderBash).CanUse, Is.False);
+            Assert.That(Abilities.TryUse(PlayerAttack.ShoulderBash), Is.False);
+            Assert.That(Abilities.GetStatus(PlayerAttack.ShoulderBash).CooldownRemaining, Is.Zero);
+            Assert.That(stats.Current.Energy, Is.EqualTo(energy));
+            Assert.That(target.Health, Is.EqualTo(health));
+
+            yield return null;
+            Assert.That(Abilities.TryUse(PlayerAttack.ShoulderBash), Is.True);
+            Assert.That(target.Health, Is.EqualTo(health - 1));
+        }
+
+        [UnityTest]
         public IEnumerator ResetClearsAttackAndDodgeCooldownsAndDeathRejectsAttacks()
         {
             stats.ResetForRun();
@@ -312,11 +337,20 @@ namespace DontFeedTheBeast.Tests
             Assert.That(target.Health, Is.EqualTo(health - 4));
             Assert.That(target.IsStunned, Is.True);
             Assert.That(effectRange, Is.EqualTo(1.2f));
-            yield return new WaitForSeconds(0.17f);
-            Assert.That(Vector3.Dot(target.transform.position - before, player.forward), Is.GreaterThan(0.08f));
-            Assert.That(target.IsStunned, Is.True);
-            yield return new WaitForSeconds(0.28f);
-            Assert.That(target.IsStunned, Is.False);
+            float previousCaptureDeltaTime = Time.captureDeltaTime;
+            Time.captureDeltaTime = 1f / 60f;
+            try
+            {
+                yield return new WaitForSeconds(0.17f);
+                Assert.That(Vector3.Dot(target.transform.position - before, player.forward), Is.GreaterThan(0.08f));
+                Assert.That(target.IsStunned, Is.True);
+                yield return new WaitForSeconds(0.28f);
+                Assert.That(target.IsStunned, Is.False);
+            }
+            finally
+            {
+                Time.captureDeltaTime = previousCaptureDeltaTime;
+            }
         }
 #endif
 

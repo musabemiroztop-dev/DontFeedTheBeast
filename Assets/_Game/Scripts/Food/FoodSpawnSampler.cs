@@ -1,10 +1,43 @@
 using System;
+using System.Collections.Generic;
 
 namespace DontFeedTheBeast.Food
 {
+    public enum FoodRarity
+    {
+        Common,
+        Uncommon,
+        Rare
+    }
+
     internal static class FoodSpawnSampler
     {
         internal const int MaximumAttempts = 32;
+
+        internal static T PickByRarity<T>(Random random, IReadOnlyList<T> catalog, Func<T, FoodRarity> getRarity)
+        {
+            int totalWeight = 0;
+            for (int i = 0; i < catalog.Count; i++)
+                totalWeight += Weight(getRarity(catalog[i]));
+
+            int roll = random.Next(totalWeight);
+            for (int i = 0; i < catalog.Count - 1; i++)
+            {
+                T food = catalog[i];
+                roll -= Weight(getRarity(food));
+                if (roll < 0)
+                    return food;
+            }
+
+            return catalog[catalog.Count - 1];
+        }
+
+        private static int Weight(FoodRarity rarity) => rarity switch
+        {
+            FoodRarity.Rare => 1,
+            FoodRarity.Uncommon => 3,
+            _ => 6
+        };
 
         internal static bool TryFind(Random random, float minX, float maxX, float minZ, float maxZ,
             Func<(float X, float Z), bool> isClear, out (float X, float Z) position)

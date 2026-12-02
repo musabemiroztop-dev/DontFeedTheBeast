@@ -12,6 +12,7 @@ namespace DontFeedTheBeast.Food
         [SerializeField, Min(0f)] private float hungerRelief;
         [SerializeField] private float energyDelta;
         [SerializeField, Min(1f)] private float lifetime;
+        [SerializeField] private FoodRarity rarity;
         [SerializeField] private GameObject model;
 
         public string Id => id;
@@ -21,6 +22,7 @@ namespace DontFeedTheBeast.Food
         public float HungerRelief => hungerRelief;
         public float EnergyDelta => energyDelta;
         public float Lifetime => lifetime;
+        public FoodRarity Rarity => rarity;
         public GameObject Model => model;
     }
 }
