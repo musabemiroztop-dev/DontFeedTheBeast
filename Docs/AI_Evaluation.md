@@ -1,14 +1,31 @@
 # Aşama 6 · AI Profilleri ve Öğrenme Kanıtı Raporu
 
-Bu rapor, `StateEncoder` (54 durum), `QLearningPolicy` (162 Q-hücresi) ve `AttackCoordinator` / `AttackAttemptTracker` kullanılarak eğitim senaryosundan bağımsız bir değerlendirme senaryosunda üretilmiştir.
+## 2 Aralık 2026 · Unity Gameplay saldırıları
 
-## 1. `pretrained_base` Özeti
+Unity 6000.3.29f1 başsız PlayMode koşusunda gerçek `Gameplay` sahnesi, `LokmaciEnemy` prefabı, `StateEncoder`, `QLearningPolicy` ve `AttackAttemptTracker` kullanıldı. Rotalar sanal Input System klavyesiyle yürütüldü. Tehlike işaretleri, çarpışma, hasar ve ödül, oyunun kendi saldırı bileşenlerinden geldi. Eğitim tohumu 10513, eğitim dışında tutulan değerlendirme tohumu 10949. İki değerlendirme grubu aynı rota programını ve seçim tohumunu kullandı, ikisi de çevrim içi öğrenmeye devam etti.
+
+| Grup | İlk → son güncelleme | A1 / A2 / A3 | İsabet / kaçırma | Saldırı başına ortalama ödül |
+|---|---:|---:|---:|---:|
+| Eğitim | 0 → 108 | 17 / 45 / 46 | 46 / 62 | 2,537 |
+| Ayrı rota, sıfırdan | 0 → 36 | 9 / 11 / 16 | 16 / 20 | 2,778 |
+| Ayrı rota, eğitimli | 108 → 144 | 1 / 20 / 15 | 18 / 18 | 3,500 |
+
+- 180 tekil AttackID, 180 ziyaret artışı ve 180 Q değeri değişimi kaydedildi. Dört canlı durum örneklendi. Eğitimde 72, her ayrı değerlendirme grubunda 24 kez 0,2 m üzeri hareket ölçüldü.
+- Eğitimli model daha sık A2 seçti. Bu koşuda ayrı rotalarda ortalama ödül 0,722 ve isabet 2 arttı. Dört ziyaret edilen durum ve 36 saldırılık değerlendirme grubu, farklı oyunculara genelleme veya istatistiksel anlamlılık iddiası için yeterli değil.
+- Başlangıç paketi, değerlendirmeden önce kaydedilen 108 güncellemeli anlık görüntüden üretildi. `schemaVersion=1`, `modelVersion=54x3-v1`, 162 Q değeri ve ziyaret toplamı 108. Önceden oluşturulmuş kişisel kayıtlar kendi öğrenmelerini sürdürür. Paket SHA-256 `A5FFA7FB3C6DBA14BBE7C4FD6283C7030373CEF80C23D3288EBDA83B7846311D`.
+- Bu otomatik koşu gerçek oyun fiziğini ve saldırı sonuçlarını ölçer. İnsan oynanışı ve bağımsız görsel kabul sonraki kontrol için ayrıldı. [Saldırı başına ölçümler](ReviewEvidence/Stage6/REAL_GAMEPLAY_ATTACKS.csv) · [Test kaydı](ReviewEvidence/Stage6/TEST_RESULTS.md)
+
+## PR #23 · Tarihsel sentetik karşılaştırma
+
+Bu bölüm PR #23'ün birleşmiş ilk uygulamasını belgeler. Aşağıdaki model ve metrikler önceki sentetik simülasyona aittir. Ayrı Headless Gameplay sonuçları yukarıdadır. [PR #23](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/23)
+
+### 1. Önceki sentetik `pretrained_base` özeti
 
 - **Şema / Model:** `schemaVersion=1`, `modelVersion=54x3-v1`
 - **Eğitim Güncellemesi (`trainingCount`):** 1500
 - **Başlangıç Epsilon (`pretrained_base`):** 0.0800
 
-## 2. Bağımsız Değerlendirme Karşılaştırması (Eğitimsiz vs Önceden Eğitilmiş)
+### 2. Önceki sentetik değerlendirme
 
 | Metrik | Sıfırdan (`untrained_personal`) | Önceden Eğitilmiş (`pretrained_personal`) |
 |---|---:|---:|
@@ -25,13 +42,13 @@ Bu rapor, `StateEncoder` (54 durum), `QLearningPolicy` (162 Q-hücresi) ve `Atta
 | Kesilme (`Interrupted`, -4) | 5 | 0 |
 | Ortalama Ödül / Saldırı | 3.900 | 4.457 |
 
-## 3. Gözlem ve Doğrulama
+### 3. Önceki gözlem
 
 - Her iki profil de aynı `QLearningPolicy` sınıfını ve aynı değerlendirme tohumunu (`seed=918273`) kullanır; öğrenme yalnızca eylem seçme dağılımını günceller, gizli hız/hasar artışı uygulamaz.
 - Önceden eğitilmiş profil bağımsız değerlendirmede de çevrim içi güncellenmeye devam etmiştir (`trainingCount` artışı).
 - `pretrained_base` salt okunur kalır; kişisel uyarlamalar `untrained_personal.json` ve `pretrained_personal.json` dosyalarına ayrılır.
 
-## 4. Teslim Doğrulama Notu
+### 4. PR #23 anındaki doğrulama
 
 - **.NET Release build:** 0 hata, 0 uyarı.
 - **.NET testleri:** 72/72 başarılı.
@@ -39,3 +56,7 @@ Bu rapor, `StateEncoder` (54 durum), `QLearningPolicy` (162 Q-hücresi) ve `Atta
 - **Unity PlayMode:** Çalıştırılamadı.
 - **Unity 6000.3.29f1:** Editor açılışı %46'da takıldığı için Test Runner'a ulaşılamadı.
 - Bu AI eğitim değerlendirmesi **sentetik bir simülasyondur**; gerçek oyuncu telemetrisi kullanılmamıştır.
+
+## 2 Aralık 2026 · Canlı Editor ve Windows Player ek ölçümü
+
+İzole Unity 6000.3.29f1 Editor turlarında model A1, A2 ve A3'ün her birini seçti ve fiziksel temasla sonuçlandırdı. Eğitimsiz kişisel profil 0 → 5, ön eğitimli kişisel profil 108 → 113 oldu. On benzersiz AttackID için ödül +10, ziyaret artışı 1 ve eğitim sayacı artışı 1 olarak ölçüldü. İki profilin ölüm checkpoint'i ayrı yazıldı. Eğitimsiz profil Editor tekrarında 5'ten yüklendi ve ayrı Windows Player çalıştırmasından sonra 10'a ulaştı. Eğitimli dosya Windows koşusunda 113'te kaldı. On canlı örnek durağan hedefe isabet içeriyor. Farklı savunma rotaları ve model başarımı için önceki 180 saldırılık deney ayrı kanıt olarak tutuluyor. [Canlı saldırı CSV'si](ReviewEvidence/Stage6/Live/live-attacks.csv)

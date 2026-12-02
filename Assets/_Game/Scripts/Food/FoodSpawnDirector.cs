@@ -30,7 +30,7 @@ namespace DontFeedTheBeast.Food
 
         private readonly List<FoodInstance> active = new();
         private System.Random spawnRandom = new();
-        private int nextFood;
+        private int nextOpeningFood;
         private int runGeneration;
         private double nextSpawnAt;
         private bool fillAtStart;
@@ -117,10 +117,7 @@ namespace DontFeedTheBeast.Food
                     return false;
 
                 if (generation == runGeneration)
-                {
-                    RunScore = (int)System.Math.Min(int.MaxValue, (long)RunScore + item.Points);
-                    hud.SetScore(RunScore);
-                }
+                    AddPoints(item.Points);
 
                 return true;
             }
@@ -128,6 +125,21 @@ namespace DontFeedTheBeast.Food
             {
                 collecting = false;
             }
+        }
+
+        public bool TryAwardPoints(int points)
+        {
+            if (points <= 0 || !isActiveAndEnabled || clock.DeltaTime <= 0f || !player.Current.IsAlive)
+                return false;
+
+            AddPoints(points);
+            return true;
+        }
+
+        private void AddPoints(int points)
+        {
+            RunScore = (int)System.Math.Min(int.MaxValue, (long)RunScore + points);
+            hud.SetScore(RunScore);
         }
 
         private bool CanReachPickup(Vector3 position)
@@ -158,8 +170,10 @@ namespace DontFeedTheBeast.Food
                 return false;
 
             Vector3 point = new(sample.X, floorHeight, sample.Z);
-            FoodDefinition definition = catalog[nextFood];
-            nextFood = (nextFood + 1) % catalog.Length;
+            // Give each configured food one opening slot, then apply its rarity on replacements.
+            FoodDefinition definition = nextOpeningFood < catalog.Length
+                ? catalog[nextOpeningFood++]
+                : FoodSpawnSampler.PickByRarity(spawnRandom, catalog, static food => food.Rarity);
             GameObject view = Instantiate(definition.Model, point, Quaternion.identity, transform);
             view.name = definition.DisplayName;
             GameObject marker = Instantiate(expiryMarker, view.transform);
@@ -202,7 +216,7 @@ namespace DontFeedTheBeast.Food
             ClearFoods();
             RunScore = 0;
             hud.SetScore(RunScore);
-            nextFood = 0;
+            nextOpeningFood = 0;
             nextSpawnAt = clock.ElapsedTime;
             fillAtStart = true;
         }

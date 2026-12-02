@@ -6,6 +6,35 @@ namespace DontFeedTheBeast.Repository.Tests;
 public sealed class FoodSpawnSamplerTests
 {
     [Test]
+    public void SeededReplacementsFavorCommonAndKeepEveryRarityAvailable()
+    {
+        FoodRarity[] catalog =
+        {
+            FoodRarity.Common, FoodRarity.Common,
+            FoodRarity.Uncommon, FoodRarity.Uncommon, FoodRarity.Uncommon,
+            FoodRarity.Rare, FoodRarity.Rare
+        };
+        FoodRarity[] SampleRarities(int seed)
+        {
+            var random = new Random(seed);
+            return Enumerable.Range(0, 2000)
+                .Select(_ => FoodSpawnSampler.PickByRarity(random, catalog, item => item))
+                .ToArray();
+        }
+
+        FoodRarity[] samples = SampleRarities(5226);
+        Assert.That(SampleRarities(5226), Is.EqualTo(samples));
+        Assert.That(SampleRarities(5227), Is.Not.EqualTo(samples));
+
+        int common = samples.Count(item => item == FoodRarity.Common);
+        int uncommon = samples.Count(item => item == FoodRarity.Uncommon);
+        int rare = samples.Count(item => item == FoodRarity.Rare);
+        Assert.That(common, Is.GreaterThan(uncommon));
+        Assert.That(uncommon, Is.GreaterThan(rare));
+        Assert.That(rare, Is.GreaterThan(100));
+    }
+
+    [Test]
     public void EqualSeedsRepeatAndDifferentSeedsVary()
     {
         var first = Sample(851);

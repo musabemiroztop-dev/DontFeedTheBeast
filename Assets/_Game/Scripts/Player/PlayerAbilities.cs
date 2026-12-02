@@ -67,7 +67,8 @@ namespace DontFeedTheBeast.Player
 
         private double SimulationTime => gameClock != null ? gameClock.ElapsedTime : Time.timeAsDouble;
         private bool CanAct => isActiveAndEnabled && stats != null && Time.timeScale > 0f &&
-                               (gameClock == null || !gameClock.IsPaused) && (dodge == null || !dodge.IsDodging);
+                               (gameClock != null ? gameClock.DeltaTime : Time.deltaTime) > 0f &&
+                               (dodge == null || !dodge.IsDodging);
 
         private void Awake()
         {

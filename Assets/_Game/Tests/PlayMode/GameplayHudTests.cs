@@ -121,6 +121,27 @@ namespace DontFeedTheBeast.Tests
             clock.Resume();
         }
 
+        [UnityTest]
+        public IEnumerator HudDoesNotRoundWeightAndEnergyUpToUnmetAbilityRequirements()
+        {
+            stats.ApplyResourceDelta(weightKg: -24d);
+            stats.ApplyResourceDelta(weightKg: 39.99d - stats.Current.WeightKg);
+            yield return null;
+            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("39,9 kg"));
+            Assert.That(ReadLabel("BellySlamStatus"), Does.StartWith("Kilitli"));
+
+            stats.ApplyResourceDelta(weightKg: 79.99d - stats.Current.WeightKg);
+            yield return null;
+            Assert.That(ReadLabel("WeightValue"), Is.EqualTo("79,9 kg"));
+            Assert.That(ReadLabel("ShockwaveStatus"), Does.StartWith("Kilitli"));
+
+            // At most 0.35 energy recovers during the 0.05-second frame cap.
+            stats.ApplyResourceDelta(energy: 5.55d - stats.Current.Energy);
+            yield return null;
+            Assert.That(ReadLabel("EnergyValue"), Is.EqualTo("%5"));
+            Assert.That(ReadLabel("ShoulderBashStatus"), Does.StartWith("Enerji"));
+        }
+
         private Transform Find(string name)
         {
             foreach (Transform child in hud.GetComponentsInChildren<Transform>(includeInactive: true))

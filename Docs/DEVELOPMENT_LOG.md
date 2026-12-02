@@ -108,3 +108,40 @@
 - A1 altın nişan çizgisinden sonra süpürme çarpışmalı yiyecek mermisi fırlatır. A2 mercan çemberle 1,6 saniye uyarır ve 1,65 m yarıçapta patlar. A3 turkuaz şeritten sonra ayrı kutu hitbox'ını hücum boyunca etkinleştirir. Üç saldırının temasında PlayerStats bir kalp hasarını ve hasar korumasını yönetir. Her saldırının ayrı kısa sesi vardır.
 - Koordinatör Q modeline oyuncu durumunu, menzili ve fiziksel engel maskesini verir. Yürütücü modelin seçtiği saldırıyı çalıştırır. Saldırı sonrası 1,5 saniyelik toparlanma süresi vardır. GameClock duraklayınca uyarı, mermi, hücum ve yeniden doğma süreleri donar. Ölüm, turun sıfırlanması ve sahneden çıkış bekleyen saldırıyı teknik iptalle kapatır. Geçerli uyarıların ilk kaçınma zamanı sonraki durum örneğine aktarılır. [Issue #20](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/20)
 - Unity 6000.3.29f1 EditMode 39/39, PlayMode 53/53 ve yerel .NET Release 61/61 geçti. Dokuz Lokmacı PlayMode testi model seçimini, gerçek hasarı, aktif hücum hitbox'ını, ağır oyuncunun bombadan yürüyerek çıkmasını, Q ile kesmeyi, hasar korumasını, duraklamayı, ölümü ve yeniden doğmayı kapsar. Eski köşe kamerası testinin kare başına ölçümü bir koşuda takıldı ve tam paket tekrarında geçti. [Game View kareleri](ReviewEvidence/Stage5Lokmaci)
+
+## 30 Kasım 2026 · AI-06 · Unity testlerinde AI profil izolasyonu
+
+- PlayMode Test Runner, sahne etkinleşmeden önce geçici kayıt yolunu seçiyor ve her test başlangıcında yeni bir dizin ayırıyor. Lokmacı yöneticisi etkinleştiği test dizinini kapanana kadar kullanıyor. Gecikmiş sahne kapanışı, önceki testin profilini kendi dizinine yazıyor. Normal Play başlangıcı, domain reload kapalıyken de test yolu atamasını sıfırlıyor.
+- Eski kodda iki izolasyon regresyonu kayıt yolu denetiminde başarısız oldu. Yeni durumda iki regresyon Unity'nin yerleşik tekrarında geçti. Unity 6000.3.29f1 EditMode 50/50, PlayMode 56/56 ve .NET Release 72/72 geçti. Normal Play kontrolünde ayrılmış profil yüklendi ve güncelleme diske yazıldı. Console 0 hata ve 0 uyarı gösterdi.
+- Gerçek profil dizini işlem öncesinde ve sonrasında yoktu. Altı sahte kayıt, yedek ve geçici dosyanın SHA-256 değerleri eşleşti. Paketlenmiş `pretrained_base.json` SHA-256 değeri korundu. Yerel düzeltme [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) için devir ve bağımsız inceleme bekliyor.
+
+### AI-06 bağımsız inceleme düzeltmesi
+
+- Lokmacı yöneticisi etkinleştiği anda geçerli olan mutlak AI profil yolunu yakalıyor. Sonraki yükleme, kayıt ve profil seçiminde bu yolu kullanıyor. Yeniden etkinleşme yeni yolu yakalıyor.
+- İki yeni regresyon normal profil → test yolu ile test A → B geçişlerini kapsıyor. Önceki kodda normal profil regresyonu başarısız oldu. Düzeltmeyle Unity 6000.3.29f1 hedefli PlayMode 14/14 ve .NET Release 72/72 geçti. Normal profil vakası yalnız ayrılmış `DFTB_Audit_Only / DFTB_AI06_PathPinning` test kopyasında çalışıyor. Ayrı normal Play doğrulamasında domain reload kapalıyken geçici yol temizlendi. Sahte profil 1 güncellemeyle yüklendi ve kapanışta 2 yazıldı.
+
+
+## 2 Aralık 2026 · Aşama 0–6 · Teknik denetim ve regresyon düzeltmeleri
+
+- Oyuncu turu sıfırlanınca bekleyen hareket ve kaçınma girdileri temizleniyor. Duraklamadan çıkılan sıfır simülasyon süreli kare kaynak harcamıyor. HUD eşik altı değerleri üst banda yuvarlamıyor. Yedi yemek türü için 6/3/1 doğma ağırlıkları ve Lokmacı yenilince tur puanına eklenen 20 puan regresyon testleriyle kayıt altına alındı.
+- Profil dosyası kimliği doğrulanıyor. Atomik profil yazımı ve geçerli yedekten okuma test edildi. Ölümde terminal Q güncellemesi diske yazılıyor. Profil değişiminde önce eski profil güvenli biçimde kaydediliyor. A3 hücum uyarısı, taranan hitbox ve engel davranışı birlikte doğrulandı.
+- İzole gerçek Gameplay deneyinde 108 eğitim ve 72 ayrı değerlendirme saldırısı kaydedildi. Aday paket modeli 108 ziyareti içeriyor. Aynı değerlendirme rotalarında çevrimiçi sıfır başlangıcın ortalama ödülü 2,778, eğitimli başlangıcın 3,500 oldu. Sonuçlar bu rotalar için geçerli. [AI ölçümü](AI_Evaluation.md)
+- Unity 6000.3.29f1 EditMode 57/57, PlayMode 69/69 ve .NET Release 80/80 geçti. Yeni paket modelle hedefli PlayMode koşusunda sekiz test geçti ve isteğe bağlı eğitim deneyi atlandı. Domain reload kapalı normal Play doğrulamasında sahte profil kaydedildi ve Console 0 hata, 0 uyarı gösterdi. [Test kanıtı](ReviewEvidence/Stage6/TEST_RESULTS.md)
+- Resmî kabul, kullanıcıyla Game View doğrulaması ve [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) üzerindeki ekip devri bekliyor. Aşama 7 BLOCKED. [Hazırlık durumu](ReviewEvidence/Stage6/STAGE7_READINESS.md)
+
+## 2 Aralık 2026 · Aşama 0–6 · Canlı doğrulama ve Windows Player
+
+- Unity 6000.3.29f1, commit `1b9c53f` ve izole Gameplay kopyasıyla ilk açılışı ve Play giriş-çıkışını tamamladı. Console ilk tur sonunda 0 hata, 0 uyarı gösterdi. İki ayrı kişisel profilde on canlı saldırının tekil AttackID, Q ve ziyaret artışları kaydedildi.
+- Windows x64 Development build 0 hata ve 486 uyarıyla tamamlandı. Çalıştırılabilir dosya, izole eğitimsiz profili 5 → 10 güncelledi. Görsel Player yakalaması ile kalan canlı kontrol ve bağımsız GitHub kabulü bekliyor. [Canlı kanıtlar](ReviewEvidence/Stage6/Live/README.md)
+
+## 2 Aralık 2026 · Aşama 0–6 · Nihai canlı kanıt
+
+- Windows Player'ın kendi penceresinde açılış, arena, materyaller ve HUD doğrulandı. Editor'de Build Profiles, Inspector, 16:9 ve 16:10, yedi kilo ve yemek modeli, dört sınır ve dört köşe belgelendi.
+- A1/A2/A3 isabet, kaçış, Q kesilmesi, tek AttackID sonucu ve profil geçişindeki teknik iptal canlı kaydedildi. Ayrı dosyalarda yükleme, terminal checkpoint ve kontrollü yedek kurtarması doğrulandı. [Canlı kanıt](ReviewEvidence/Stage6/Live/Final/README.md)
+- Ekip devrinin ikinci teyidi bekleniyor. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) · [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22)
+
+## 2 Aralık 2026 · Aşama 6 · Kapanış kararı
+
+- Aşama 6 kanıtları 12/12 kontrol grubu, .NET 80/80, GUI EditMode 57/57, önceki tam PlayMode 69/69 ve GUI PlayMode 67 geçti, 0 başarısız, 2 koşullu atlama içerir. Windows Player görseli ve izole profil doğrulaması kaydedildi. [Kabul kanıtı](ReviewEvidence/Stage6/Live/Final/README.md)
+- Depo sahibi musabemiroztop-dev, Hüseyin ile doğrudan görüşmesini ve işi devralma kararını bildirdi. Hüseyin GitHub üzerinden devir teyidi veya inceleme kaydı bırakamadı. Depo sahibi yalnız PR #24 ve Issue #22 için yazılı devir kaydına tek seferlik kapanış istisnası verdi. Bu karar depo sahibine aittir. Hüseyin adına GitHub onayı ya da bağımsız inceleme kaydı oluşturulmadı. Ekip protokolü değişmedi. [Issue #22 karar kaydı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22#issuecomment-7356037176)
+- PR #24 birleştirilince Aşama 6 COMPLETED, Aşama 7 READY olur. Aşama 7 geliştirmesi ayrı kullanıcı talimatı bekliyor. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24)

@@ -53,7 +53,7 @@ namespace DontFeedTheBeast.Player
             if (gameClock != null)
                 gameClock.Paused += ClearDodgeRequest;
             if (stats != null)
-                stats.RunReset += ClearDodgeRequest;
+                stats.RunReset += ResetMovement;
         }
 
         private void OnEnable()
@@ -68,10 +68,7 @@ namespace DontFeedTheBeast.Player
             move?.Disable();
             sprint?.Disable();
             dodgeAction?.Disable();
-            dodgeRequested = false;
-            sprintRequiresRelease = false;
-            planarVelocity = Vector3.zero;
-            verticalSpeed = 0f;
+            ResetMovement();
         }
 
         private void OnDestroy()
@@ -79,7 +76,7 @@ namespace DontFeedTheBeast.Player
             if (gameClock != null)
                 gameClock.Paused -= ClearDodgeRequest;
             if (stats != null)
-                stats.RunReset -= ClearDodgeRequest;
+                stats.RunReset -= ResetMovement;
             move?.Dispose();
             sprint?.Dispose();
             if (dodgeAction != null)
@@ -90,6 +87,14 @@ namespace DontFeedTheBeast.Player
         }
 
         private void ClearDodgeRequest() => dodgeRequested = false;
+
+        private void ResetMovement()
+        {
+            ClearDodgeRequest();
+            sprintRequiresRelease = false;
+            planarVelocity = Vector3.zero;
+            verticalSpeed = 0f;
+        }
 
         private void RequestDodge(InputAction.CallbackContext context)
         {

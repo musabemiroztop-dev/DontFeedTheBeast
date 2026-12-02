@@ -60,6 +60,12 @@ namespace DontFeedTheBeast.Tests
         {
             Assert.That(director.ActiveFoods.Count, Is.EqualTo(7));
             Assert.That(director.ActiveFoods.Select(food => food.Definition.Id).Distinct().Count(), Is.EqualTo(7));
+            Assert.That(director.ActiveFoods.Where(food => food.Definition.Rarity == FoodRarity.Common)
+                    .Select(food => food.Definition.Id), Is.EquivalentTo(new[] { "bread", "salad" }));
+            Assert.That(director.ActiveFoods.Where(food => food.Definition.Rarity == FoodRarity.Uncommon)
+                    .Select(food => food.Definition.Id), Is.EquivalentTo(new[] { "lentil-soup", "hamburger", "pizza" }));
+            Assert.That(director.ActiveFoods.Where(food => food.Definition.Rarity == FoodRarity.Rare)
+                    .Select(food => food.Definition.Id), Is.EquivalentTo(new[] { "adana", "iskender" }));
             for (int i = 0; i < director.ActiveFoods.Count; i++)
             {
                 Vector3 p = director.ActiveFoods[i].Position;
@@ -136,6 +142,27 @@ namespace DontFeedTheBeast.Tests
             Assert.That(director.RunScore, Is.Zero);
             yield return null;
             Assert.That(director.ActiveFoods.Count, Is.EqualTo(7));
+            Assert.That(hud.GetComponentsInChildren<Text>().Single(item => item.name == "ScoreValue").text,
+                Is.EqualTo("0"));
+        }
+
+        [UnityTest]
+        public IEnumerator BonusUsesTheRunScoreAndCannotBeAwardedWhilePaused()
+        {
+            Assert.That(director.TryAwardPoints(20), Is.True);
+            yield return null;
+            Assert.That(director.RunScore, Is.EqualTo(20));
+            Assert.That(hud.GetComponentsInChildren<Text>().Single(item => item.name == "ScoreValue").text,
+                Is.EqualTo("20"));
+
+            clock.Pause();
+            Assert.That(director.TryAwardPoints(20), Is.False);
+            Assert.That(director.RunScore, Is.EqualTo(20));
+            clock.Resume();
+
+            stats.ResetForRun();
+            Assert.That(director.RunScore, Is.Zero);
+            yield return null;
             Assert.That(hud.GetComponentsInChildren<Text>().Single(item => item.name == "ScoreValue").text,
                 Is.EqualTo("0"));
         }

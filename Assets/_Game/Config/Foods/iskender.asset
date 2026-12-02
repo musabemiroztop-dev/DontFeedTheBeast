@@ -19,4 +19,5 @@ MonoBehaviour:
   hungerRelief: 38
   energyDelta: 3
   lifetime: 24
+  rarity: 2
   model: {fileID: 5736270846122761432, guid: b4b8c8ce0fc018c49b03b2e7ce8a3cdb, type: 3}
