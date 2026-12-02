@@ -1,0 +1,13 @@
+# Aşama 7 hazırlık durumu
+
+Aşama 7 için geliştirme yetkisi bu çalışmanın dışında. Bu dosya yalnız bağımlılıkların durumunu gösterir.
+
+| Alan | Durum |
+|---|---|
+| Aşama 0–6 teknik doğrulama | [Test sonuçları](TEST_RESULTS.md) ve [kabul matrisi](AI_ACCEPTANCE_MATRIX.md) |
+| Gerçek AI eğitim ve ayrı değerlendirme kanıtı | Başsız gerçek saldırı ölçümü var. Yeni modelin insan rotalarında görsel ve bağımsız kabulü bekliyor. |
+| Canlı görsel doğrulama | [Computer Use takip listesi](COMPUTER_USE_FOLLOWUP.md). Ayrı GUI ortamı doğrulanmadı ve kullanıcının masaüstüne müdahale edilmedi. |
+| GitHub | [PR #23](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/23) baseline olarak birleşti. [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) açık ve kayıtlı görev sahibi değişmedi. Yeni yerel düzeltmeler için dış inceleme/CI/merge bekliyor. |
+| Kullanıcı onayı | Proje sahibi canlı kontrolleri ve bağımsız incelemeyi tamamladıktan sonra Aşama 7 için ayrıca açık talimat vermeli. |
+
+Ortak sırada Aşama 7 BLOCKED. Ana menü, pause paneli, sonuç ekranı, Aşama 7 dalı veya Issue oluşturulmadı.

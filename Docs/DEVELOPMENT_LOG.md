@@ -119,3 +119,12 @@
 
 - Lokmacı yöneticisi etkinleştiği anda geçerli olan mutlak AI profil yolunu yakalıyor. Sonraki yükleme, kayıt ve profil seçiminde bu yolu kullanıyor. Yeniden etkinleşme yeni yolu yakalıyor.
 - İki yeni regresyon normal profil → test yolu ile test A → B geçişlerini kapsıyor. Önceki kodda normal profil regresyonu başarısız oldu. Düzeltmeyle Unity 6000.3.29f1 hedefli PlayMode 14/14 ve .NET Release 72/72 geçti. Normal profil vakası yalnız ayrılmış `DFTB_Audit_Only / DFTB_AI06_PathPinning` test kopyasında çalışıyor. Ayrı normal Play doğrulamasında domain reload kapalıyken geçici yol temizlendi. Sahte profil 1 güncellemeyle yüklendi ve kapanışta 2 yazıldı.
+
+
+## 2 Aralık 2026 · Aşama 0–6 · Teknik denetim ve regresyon düzeltmeleri
+
+- Oyuncu turu sıfırlanınca bekleyen hareket ve kaçınma girdileri temizleniyor. Duraklamadan çıkılan sıfır simülasyon süreli kare kaynak harcamıyor. HUD eşik altı değerleri üst banda yuvarlamıyor. Yedi yemek türü için 6/3/1 doğma ağırlıkları ve Lokmacı yenilince tur puanına eklenen 20 puan regresyon testleriyle kayıt altına alındı.
+- Profil dosyası kimliği doğrulanıyor. Atomik profil yazımı ve geçerli yedekten okuma test edildi. Ölümde terminal Q güncellemesi diske yazılıyor. Profil değişiminde önce eski profil güvenli biçimde kaydediliyor. A3 hücum uyarısı, taranan hitbox ve engel davranışı birlikte doğrulandı.
+- İzole gerçek Gameplay deneyinde 108 eğitim ve 72 ayrı değerlendirme saldırısı kaydedildi. Aday paket modeli 108 ziyareti içeriyor. Aynı değerlendirme rotalarında çevrimiçi sıfır başlangıcın ortalama ödülü 2,778, eğitimli başlangıcın 3,500 oldu. Sonuçlar bu rotalar için geçerli. [AI ölçümü](AI_Evaluation.md)
+- Unity 6000.3.29f1 EditMode 57/57, PlayMode 69/69 ve .NET Release 80/80 geçti. Yeni paket modelle hedefli PlayMode koşusunda sekiz test geçti ve isteğe bağlı eğitim deneyi atlandı. Domain reload kapalı normal Play doğrulamasında sahte profil kaydedildi ve Console 0 hata, 0 uyarı gösterdi. [Test kanıtı](ReviewEvidence/Stage6/TEST_RESULTS.md)
+- Resmî kabul, kullanıcıyla Game View doğrulaması ve [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) üzerindeki ekip devri bekliyor. Aşama 7 BLOCKED. [Hazırlık durumu](ReviewEvidence/Stage6/STAGE7_READINESS.md)
