@@ -23,3 +23,7 @@ Gerçek profiller, ana proje ve üç stash korunmalı. Gereksiz tam tekrar çal�
 Proje sahibinin bildirdiği devir [Issue #22 yorumuna](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22#issuecomment-7352092451) kaydedildi. Hüseyin'in Issue üzerindeki teyidi henüz yok. Atama değişmedi. [Taslak PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) main hedefli ve kabul kanıtlarını içeriyor.
 
 Otomatik onay denetimi görünür Editor başlatmasını önceki masaüstü ve LoL kısıtlarına dayanarak reddetti. Düşük öncelikli başsız koşularla doğrulanabilen senaryolar [test tablosunda](TEST_RESULTS.md). Sonraki canlı adım, masaüstü devri doğrulandıktan sonra geçici Editor kopyasında eksik Game View ve Test Runner kontrolleri. Sahiplik teyidi, CI ve zorunlu canlı kanıtlar tamamlanınca PR kabulü yeniden değerlendirilir.
+
+## Son oturum
+
+Masaüstü açıkça devredildi ve izole Unity kopyasıyla Windows Player açıldı. Alt madde bazındaki son sonuçlar [nihai canlı kanıtta](Live/Final/README.md). Üretim kaynakları aynı. PR #24 ve Issue #22 mevcut. Ekip devri için Hüseyin'in Issue üzerinde teyidi bekleniyor. Aynı üretim koduna ait geçerli kanıtları tekrarlamadan, devir teyidinden sonra PR'ın güncel HEAD CI sonucunu yeniden kontrol et. Aşama 7 için ayrı kullanıcı talimatı gerekiyor.

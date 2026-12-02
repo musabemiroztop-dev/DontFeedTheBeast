@@ -1,0 +1,251 @@
+21:46:59.711 scene=Assets/_Game/Scenes/Gameplay.unity roots=10 missingScripts=0 player=True director=True clock=True cameras=1
+21:46:59.717 build-scene True Assets/_Game/Scenes/Gameplay.unity
+21:46:59.718 build-scene False Assets/Scenes/SampleScene.unity
+21:47:11.847 profile UntrainedPersonal count=10
+21:47:24.872 started c9413e37-3fe3-40f5-8c75-46cd7174fc94 UntrainedPersonal action=A1 state=26 Q=6,5089381939218738 visits=5 training=10
+21:47:25.913 resolved c9413e37-3fe3-40f5-8c75-46cd7174fc94 UntrainedPersonal action=A1 state=26 outcome=Hit reward=10 Q=7,9113041210130453 visits=6 training=11
+21:47:27.417 started a6f9e0f0-de53-4419-a474-4b92ec651f40 UntrainedPersonal action=A1 state=26 Q=7,9113041210130453 visits=6 training=11
+21:47:28.451 resolved a6f9e0f0-de53-4419-a474-4b92ec651f40 UntrainedPersonal action=A1 state=26 outcome=Hit reward=10 Q=9,29263455919785 visits=7 training=12
+21:47:29.984 started 2463994f-29e2-4bb4-9b3e-ca11365e40bb UntrainedPersonal action=A1 state=26 Q=9,29263455919785 visits=7 training=12
+21:47:31.018 resolved 2463994f-29e2-4bb4-9b3e-ca11365e40bb UntrainedPersonal action=A1 state=26 outcome=Hit reward=10 Q=10,653245040809882 visits=8 training=13
+21:47:32.550 started 611646e1-720a-4061-89f6-9bda820aa814 UntrainedPersonal action=A1 state=26 Q=10,653245040809882 visits=8 training=13
+21:47:33.584 resolved 611646e1-720a-4061-89f6-9bda820aa814 UntrainedPersonal action=A1 state=26 outcome=Hit reward=10 Q=11,993446365197734 visits=9 training=14
+21:47:35.119 started 95cb811a-da64-406b-8b32-efb40245bee4 UntrainedPersonal action=A3 state=26 Q=1,5 visits=1 training=14
+21:47:36.187 resolved 95cb811a-da64-406b-8b32-efb40245bee4 UntrainedPersonal action=A3 state=26 outcome=Hit reward=10 Q=2,775 visits=2 training=15
+21:47:40.393 input Space+W player=(0.00, 0.04, 0.00)
+21:47:41.173 input released player=(0.00, 0.04, 0.00)
+21:47:44.480 input W player=(0.00, 0.04, 0.00)
+21:47:45.140 input released player=(2.50, 0.05, 2.50)
+21:47:45.448 input W+D player=(2.88, 0.05, 2.88)
+21:47:46.107 input released player=(5.51, 0.05, 1.92)
+21:47:46.384 input LeftShift+W player=(6.03, 0.05, 1.92)
+21:47:47.041 input released player=(9.06, 0.05, 4.95)
+21:47:47.318 input Space+A player=(9.66, 0.05, 5.55)
+21:47:47.974 input released player=(6.23, 0.05, 8.98)
+21:47:48.216 input S player=(5.86, 0.05, 9.35)
+21:47:48.874 input released player=(3.35, 0.05, 6.85)
+21:47:49.148 input D player=(2.98, 0.05, 6.47)
+21:47:49.808 input released player=(3.17, 0.05, 6.28)
+21:48:00.895 switch trained True
+21:48:00.896 profile PretrainedPersonal count=113
+21:48:01.029 switch untrained True
+21:48:01.029 profile UntrainedPersonal count=15
+21:48:04.074 started 366e4792-0f4e-4102-a806-1f85a0d55645 UntrainedPersonal action=A2 state=26 Q=3,7426622425640623 visits=2 training=15
+21:48:05.700 resolved 366e4792-0f4e-4102-a806-1f85a0d55645 UntrainedPersonal action=A2 state=26 outcome=Hit reward=10 Q=5,1865223089256016 visits=3 training=16
+21:48:07.199 started 91f68f75-e766-44e0-bb60-40df35cb0676 UntrainedPersonal action=A2 state=26 Q=5,1865223089256016 visits=3 training=16
+21:48:08.833 resolved 91f68f75-e766-44e0-bb60-40df35cb0676 UntrainedPersonal action=A2 state=26 outcome=Hit reward=10 Q=6,6087244742917175 visits=4 training=17
+21:48:10.334 started 74a88144-5d3a-4a26-ad55-68b6398e8699 UntrainedPersonal action=A2 state=26 Q=6,6087244742917175 visits=4 training=17
+21:48:11.967 resolved 74a88144-5d3a-4a26-ad55-68b6398e8699 UntrainedPersonal action=A2 state=26 outcome=Hit reward=10 Q=8,0095936071773419 visits=5 training=18
+21:49:12.200 reference Player PlayerMovement.inputActions value=InputSystem_Actions (UnityEngine.InputSystem.InputActionAsset) missing=False
+21:49:12.201 reference Player PlayerMovement.movementCamera value=Isometric Camera (UnityEngine.Transform) missing=False
+21:49:12.201 reference Player PlayerMovement.gameClock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:12.203 reference Player PlayerStats.balance value=PlayerStatsBalance (DontFeedTheBeast.Player.PlayerStatsBalance) missing=False
+21:49:12.203 reference Player PlayerStats.gameClock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:12.205 reference Player PlayerAbilities.inputActions value=InputSystem_Actions (UnityEngine.InputSystem.InputActionAsset) missing=False
+21:49:12.206 reference Player PlayerAbilities.gameClock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:12.206 reference Player PlayerAbilityEffects.gameClock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:12.207 reference Player PlayerAbilityEffects.lineMaterial value=Ability-Pulse (UnityEngine.Material) missing=False
+21:49:12.937 reference Gameplay HUD GameplayHud.stats value=Player (DontFeedTheBeast.Player.PlayerStats) missing=False
+21:49:12.937 reference Gameplay HUD GameplayHud.abilities value=Player (DontFeedTheBeast.Player.PlayerAbilities) missing=False
+21:49:12.938 reference Gameplay HUD GameplayHud.dodge value=Player (DontFeedTheBeast.Player.PlayerDodge) missing=False
+21:49:12.938 reference Gameplay HUD GameplayHud.clock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:13.084 reference Lokmaci Director LokmaciDirector.prefab value=Lokmaci (UnityEngine.GameObject) missing=False
+21:49:13.084 reference Lokmaci Director LokmaciDirector.player value=Player (DontFeedTheBeast.Player.PlayerStats) missing=False
+21:49:13.085 reference Lokmaci Director LokmaciDirector.clock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:13.085 reference Lokmaci Director LokmaciDirector.westWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.086 reference Lokmaci Director LokmaciDirector.eastWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.086 reference Lokmaci Director LokmaciDirector.southWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.087 reference Lokmaci Director LokmaciDirector.northWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.153 reference Festival Food Spawns FoodSpawnDirector.player value=Player (DontFeedTheBeast.Player.PlayerStats) missing=False
+21:49:13.153 reference Festival Food Spawns FoodSpawnDirector.clock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:13.153 reference Festival Food Spawns FoodSpawnDirector.hud value=Gameplay HUD (DontFeedTheBeast.UI.GameplayHud) missing=False
+21:49:13.154 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[0] value=bread (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.154 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[1] value=salad (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.154 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[2] value=lentil-soup (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.154 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[3] value=hamburger (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.154 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[4] value=pizza (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.156 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[5] value=adana (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.156 reference Festival Food Spawns FoodSpawnDirector.catalog.Array.data[6] value=iskender (DontFeedTheBeast.Food.FoodDefinition) missing=False
+21:49:13.156 reference Festival Food Spawns FoodSpawnDirector.playableFloor value=Limestone Foundation (UnityEngine.BoxCollider) missing=False
+21:49:13.157 reference Festival Food Spawns FoodSpawnDirector.westWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.157 reference Festival Food Spawns FoodSpawnDirector.eastWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.157 reference Festival Food Spawns FoodSpawnDirector.southWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.157 reference Festival Food Spawns FoodSpawnDirector.northWall value=Wall Body (UnityEngine.BoxCollider) missing=False
+21:49:13.158 reference Festival Food Spawns FoodSpawnDirector.expiryMarker value=ExpiryMarker (UnityEngine.GameObject) missing=False
+21:49:13.281 reference Isometric Camera IsometricFollowCamera.target value=Player (UnityEngine.Transform) missing=False
+21:49:13.281 reference Isometric Camera IsometricFollowCamera.gameClock value=GameClock (DontFeedTheBeast.Core.GameClock) missing=False
+21:49:41.811 profile UntrainedPersonal count=18
+21:49:52.550 weight setup=16 accepted=True current=16,000 y=0,035 ground=True radius=0,550 height=2,150 Q=False E=False
+21:49:52.952 weight setup=26 accepted=True current=26,000 y=0,035 ground=True radius=0,550 height=2,150 Q=False E=False
+21:49:53.343 weight setup=36 accepted=True current=36,000 y=0,035 ground=True radius=0,550 height=2,150 Q=False E=False
+21:49:53.757 weight setup=39.99 accepted=True current=39,990 y=0,035 ground=True radius=0,550 height=2,150 Q=False E=False
+21:49:54.165 weight setup=40 accepted=True current=40,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=False
+21:49:54.547 weight setup=37 accepted=True current=37,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=False
+21:49:54.935 weight setup=36 accepted=True current=36,000 y=0,035 ground=True radius=0,550 height=2,150 Q=False E=False
+21:49:55.333 weight setup=60 accepted=True current=60,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=False
+21:49:55.694 weight setup=77 accepted=True current=77,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=False
+21:49:55.987 weight setup=79.99 accepted=True current=79,990 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=False
+21:49:56.373 weight setup=80 accepted=True current=80,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=True
+21:49:56.756 weight setup=77 accepted=True current=77,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=True
+21:49:57.138 weight setup=76.99 accepted=True current=76,990 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=False
+21:49:57.443 weight setup=320 accepted=True current=320,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=True
+21:49:57.813 weight setup=2000 accepted=True current=2000,000 y=0,035 ground=True radius=0,550 height=2,150 Q=True E=True
+21:49:58.385 controlled A1 response=dodge
+21:49:58.491 placed (0.00, 0.06, 0.00)
+21:50:11.557 started 55af354c-b89b-4db8-91ba-6d1a0f94c0ba UntrainedPersonal action=A2 state=26 Q=0 visits=0 training=800
+21:50:13.117 controlled A2 response=pause
+21:50:13.261 placed (0.00, 0.06, 0.00)
+21:50:26.292 case paused dfc0e4bf-0bc6-49d8-88dd-c17f1950c5c7 time=28,0408
+21:50:26.292 started dfc0e4bf-0bc6-49d8-88dd-c17f1950c5c7 UntrainedPersonal action=A2 state=26 Q=60 visits=0 training=800
+21:50:27.597 case resumed time=28,0408
+21:50:27.889 controlled A2 response=walk
+21:50:27.966 placed (0.00, 0.06, 0.00)
+21:50:41.007 started ea3cc5d1-06e9-46f6-ab31-8038dbd00eb3 UntrainedPersonal action=A2 state=26 Q=60 visits=0 training=800
+21:50:42.274 input released player=(3.19, 0.06, 3.19)
+21:50:42.592 controlled A3 response=hit
+21:50:42.709 placed (0.00, 0.06, 0.00)
+21:50:55.775 started b6622418-a318-48bc-b0b8-9e285a767dca UntrainedPersonal action=A3 state=26 Q=60 visits=0 training=800
+21:50:56.650 active A3 Active Hitbox id=b6622418-a318-48bc-b0b8-9e285a767dca
+21:50:56.923 resolved b6622418-a318-48bc-b0b8-9e285a767dca UntrainedPersonal action=A3 state=26 outcome=Hit reward=10 Q=60,6 visits=1 training=801
+21:50:57.370 controlled A3 response=interrupt
+21:50:57.416 placed (0.00, 0.06, 0.00)
+21:51:10.583 started 201a8f07-1a0e-4d81-87be-67b3c97d665c UntrainedPersonal action=A3 state=26 Q=60 visits=0 training=800
+21:51:10.883 resolved 201a8f07-1a0e-4d81-87be-67b3c97d665c UntrainedPersonal action=A3 state=26 outcome=Interrupted reward=-4 Q=58,5 visits=1 training=801
+21:51:10.989 input released player=(5.60, 0.05, 1.22)
+21:52:15.441 profile UntrainedPersonal count=18
+21:52:28.062 recovery backup=True training=1
+21:52:28.162 food bread model=bread pos=(-16.66, 0.00, -1.78) lifetime=32,00 rarity=Common
+21:52:28.163 food salad model=salad pos=(-0.34, 0.00, -10.55) lifetime=32,00 rarity=Common
+21:52:28.163 food lentil-soup model=lentil-soup pos=(7.95, 0.00, 14.21) lifetime=30,00 rarity=Uncommon
+21:52:28.163 food hamburger model=hamburger pos=(13.37, 0.00, -8.14) lifetime=28,00 rarity=Uncommon
+21:52:28.163 food pizza model=pizza pos=(-2.00, 0.00, 13.92) lifetime=30,00 rarity=Uncommon
+21:52:28.164 food adana model=adana pos=(-12.82, 0.00, 5.79) lifetime=24,00 rarity=Rare
+21:52:28.164 food iskender model=iskender pos=(-17.57, 0.00, -8.32) lifetime=24,00 rarity=Rare
+21:52:28.473 food walk target=salad expectedScore=20 beforeScore=0 pos=(0.00, 0.04, 0.00) remaining=10,55 weight=60,00 hunger=24,62 energy=100,00
+21:52:28.492 started 4e1492b5-c9d0-49c5-827b-bab6f643fafa UntrainedPersonal action=A2 state=20 Q=0 visits=0 training=18
+21:52:29.836 food walk collected=True duplicate=False score=20 pos=(-0.30, 0.05, -9.51) weight=60,27 hunger=3,42 energy=100,00
+21:52:30.154 active A2 Burst id=4e1492b5-c9d0-49c5-827b-bab6f643fafa
+21:52:30.154 resolved 4e1492b5-c9d0-49c5-827b-bab6f643fafa UntrainedPersonal action=A2 state=20 outcome=Missed reward=-3 Q=-0,44999999999999996 visits=1 training=19
+21:52:31.663 started 4d2bacd0-c75e-4b2c-af7a-0a850c4fb1bf UntrainedPersonal action=A1 state=26 Q=11,993446365197734 visits=9 training=19
+21:52:32.339 active A1 Food Projectile id=4d2bacd0-c75e-4b2c-af7a-0a850c4fb1bf
+21:52:37.728 food bread model=bread pos=(13.60, 0.00, -14.00) lifetime=32,00 rarity=Common
+21:52:37.728 food salad model=salad pos=(-6.22, 0.00, -2.82) lifetime=32,00 rarity=Common
+21:52:37.728 food lentil-soup model=lentil-soup pos=(-5.61, 0.00, -11.21) lifetime=30,00 rarity=Uncommon
+21:52:37.729 food hamburger model=hamburger pos=(14.30, 0.00, 9.62) lifetime=28,00 rarity=Uncommon
+21:52:37.730 food pizza model=pizza pos=(-0.49, 0.00, 4.28) lifetime=30,00 rarity=Uncommon
+21:52:37.730 food adana model=adana pos=(-11.41, 0.00, -3.69) lifetime=24,00 rarity=Rare
+21:52:37.731 food iskender model=iskender pos=(3.65, 0.00, -0.52) lifetime=24,00 rarity=Rare
+21:52:37.997 food walk target=lentil-soup expectedScore=40 beforeScore=0 pos=(-0.31, 0.05, -9.68) remaining=5,52 weight=60,00 hunger=20,77 energy=100,00
+21:52:38.533 food walk collected=True duplicate=False score=40 pos=(-4.69, 0.05, -10.94) weight=61,14 hunger=0,02 energy=100,00
+21:52:45.057 ability ShoulderBash used=True duplicate=False HP=8->7 energy=100,00->94,00->94,00 cost=6,00 cooldown=1,20
+21:52:45.532 ability BellySlam used=True duplicate=False HP=7->4 energy=97,33->73,33->73,33 cost=24,00 cooldown=5,00
+21:52:46.027 ability Shockwave used=True duplicate=False HP=4->2 energy=76,58->40,58->40,58 cost=36,00 cooldown=9,00
+21:52:46.334 started 03b32819-ac11-42d2-9620-27c524b6109a UntrainedPersonal action=A1 state=11 Q=0 visits=0 training=19
+21:52:46.585 controlled A1 response=dodge
+21:52:46.639 placed (0.00, 0.06, 0.00)
+21:52:59.737 started f3d29ce2-a5de-4848-b808-08d9fb370f33 UntrainedPersonal action=A1 state=26 Q=60 visits=0 training=800
+21:53:00.119 input released player=(2.21, 0.06, -2.21)
+21:53:01.083 resolved f3d29ce2-a5de-4848-b808-08d9fb370f33 UntrainedPersonal action=A1 state=26 outcome=Missed reward=-3 Q=58,65 visits=1 training=801
+21:53:01.614 controlled A2 response=walk
+21:53:01.700 placed (0.00, 0.06, 0.00)
+21:53:14.766 started 5e205091-54c0-47c7-a3ce-9341469c2043 UntrainedPersonal action=A2 state=26 Q=60 visits=0 training=800
+21:53:16.017 input released player=(3.19, 0.06, 3.19)
+21:53:16.383 resolved 5e205091-54c0-47c7-a3ce-9341469c2043 UntrainedPersonal action=A2 state=26 outcome=Missed reward=-3 Q=58,65 visits=1 training=801
+21:53:16.739 controlled A3 response=dodge
+21:53:16.852 placed (0.00, 0.06, 0.00)
+21:53:29.884 started 35d32b50-bdc9-4c8c-bffb-a4e8396fd721 UntrainedPersonal action=A3 state=26 Q=60 visits=0 training=800
+21:53:30.266 input released player=(2.18, 0.06, -2.18)
+21:53:30.767 active A3 Active Hitbox id=35d32b50-bdc9-4c8c-bffb-a4e8396fd721
+21:53:31.150 resolved 35d32b50-bdc9-4c8c-bffb-a4e8396fd721 UntrainedPersonal action=A3 state=26 outcome=Missed reward=-3 Q=58,65 visits=1 training=801
+21:54:00.505 placed (17.00, 0.06, -10.00)
+21:54:00.640 input W+D player=(17.00, 0.06, -10.00)
+21:54:01.697 input released player=(19.40, 0.06, -10.00)
+21:54:02.151 placed (-17.00, 0.06, 10.00)
+21:54:02.256 input S+A player=(-17.00, 0.05, 10.00)
+21:54:03.317 input released player=(-19.40, 0.06, 10.00)
+21:54:03.772 placed (10.00, 0.06, 14.00)
+21:54:03.876 input W+A player=(10.00, 0.05, 14.00)
+21:54:04.935 input released player=(10.00, 0.06, 16.40)
+21:54:05.395 placed (-10.00, 0.06, -14.00)
+21:54:05.499 input S+D player=(-10.00, 0.05, -14.00)
+21:54:06.557 input released player=(-10.00, 0.06, -16.40)
+21:54:07.011 placed (18.00, 0.06, 15.00)
+21:54:07.999 placed (-18.00, 0.06, 15.00)
+21:54:08.954 placed (18.00, 0.06, -15.00)
+21:54:09.911 placed (-18.00, 0.06, -15.00)
+21:54:14.798 placed (-12.00, 0.06, 0.00)
+21:54:15.029 input W player=(-12.00, 0.05, 0.00)
+21:54:15.790 input released player=(-8.64, 0.06, 3.36)
+21:54:16.192 placed (-12.00, 0.06, 0.00)
+21:54:16.465 input W+D player=(-12.00, 0.05, 0.00)
+21:54:17.223 input released player=(-7.25, 0.06, 0.00)
+21:54:17.592 placed (-12.00, 0.06, 0.00)
+21:54:17.831 input LeftShift+W player=(-12.00, 0.05, 0.00)
+21:54:18.591 input released player=(-7.95, 0.06, 4.05)
+21:54:18.959 placed (-12.00, 0.06, 0.00)
+21:54:19.091 input W player=(-12.00, 0.05, 0.00)
+21:54:19.857 input released player=(-10.48, 0.05, 1.52)
+21:55:30.228 profile UntrainedPersonal count=19
+21:55:43.277 started c4e71158-d171-41bd-8884-a73aa4433873 UntrainedPersonal action=A2 state=26 Q=8,0095936071773419 visits=5 training=19
+21:55:44.891 active A2 Burst id=c4e71158-d171-41bd-8884-a73aa4433873
+21:55:44.892 resolved c4e71158-d171-41bd-8884-a73aa4433873 UntrainedPersonal action=A2 state=26 outcome=Hit reward=10 Q=9,9272698254024334 visits=6 training=20
+21:55:49.235 food bread model=bread pos=(3.50, 0.00, -9.07) lifetime=32,00 rarity=Common
+21:55:49.237 food salad model=salad pos=(-6.64, 0.00, 9.69) lifetime=32,00 rarity=Common
+21:55:49.237 food lentil-soup model=lentil-soup pos=(6.09, 0.00, 10.37) lifetime=30,00 rarity=Uncommon
+21:55:49.238 food hamburger model=hamburger pos=(-2.62, 0.00, -4.14) lifetime=28,00 rarity=Uncommon
+21:55:49.238 food pizza model=pizza pos=(-15.08, 0.00, 1.39) lifetime=30,00 rarity=Uncommon
+21:55:49.239 food adana model=adana pos=(-12.35, 0.00, -2.35) lifetime=24,00 rarity=Rare
+21:55:49.239 food iskender model=iskender pos=(4.07, 0.00, -0.06) lifetime=24,00 rarity=Rare
+21:55:49.360 watch food adana pos=(-12.35, 0.00, -2.35) life=24,00 time=12,0193
+21:55:49.658 placed (1.50, 0.06, -9.07)
+21:55:50.905 placed (-4.64, 0.06, 9.69)
+21:55:52.091 placed (4.09, 0.06, 10.37)
+21:55:53.310 placed (-0.62, 0.06, -4.14)
+21:55:54.491 placed (-13.08, 0.06, 1.39)
+21:55:55.675 placed (-10.35, 0.06, -2.35)
+21:55:56.922 placed (2.07, 0.06, -0.06)
+21:55:58.031 placed (0.00, 0.06, 0.00)
+21:55:58.148 input W player=(0.00, 0.05, 0.00)
+21:56:00.063 input released player=(3.19, 0.06, 3.19)
+21:56:08.844 food warning adana time=31,5093
+21:56:08.844 food warning paused time=31,5093
+21:56:10.126 case resumed time=31,5093
+21:56:14.128 food ended adana expired=True collected=False time=35,5094
+21:56:20.663 food bread model=bread pos=(3.50, 0.00, -9.07) lifetime=32,00 rarity=Common
+21:56:20.663 food salad model=salad pos=(-6.64, 0.00, 9.69) lifetime=32,00 rarity=Common
+21:56:20.663 food salad model=salad pos=(0.91, 0.00, -1.69) lifetime=32,00 rarity=Common
+21:56:20.663 food bread model=bread pos=(-11.45, 0.00, 9.11) lifetime=32,00 rarity=Common
+21:56:20.665 food adana model=adana pos=(-19.01, 0.00, -1.19) lifetime=24,00 rarity=Rare
+21:56:20.665 food pizza model=pizza pos=(-2.46, 0.00, -16.07) lifetime=30,00 rarity=Uncommon
+21:56:30.242 started d3ea9fcd-29c8-45e9-9698-4df203ee0f0b UntrainedPersonal action=A2 state=26 Q=9,9272698254024334 visits=6 training=20
+21:56:30.260 switch active id=d3ea9fcd-29c8-45e9-9698-4df203ee0f0b UntrainedPersonal->PretrainedPersonal accepted=True result=TechnicalCancel resultId=d3ea9fcd-29c8-45e9-9698-4df203ee0f0b pending=False previousCount=20 nextCount=113
+21:56:30.261 resolved d3ea9fcd-29c8-45e9-9698-4df203ee0f0b UntrainedPersonal action=A2 state=26 outcome=TechnicalCancel reward= Q=3,8573547411491647 visits=13 training=113
+21:56:30.275 profile PretrainedPersonal count=113
+21:56:31.776 started f1766a80-fff1-46e1-9387-5cc71cf06c92 PretrainedPersonal action=A1 state=26 Q=-0,23643749999999991 visits=4 training=113
+21:56:32.094 ability BellySlam used=False duplicate=False HP=8->8 energy=0,47->0,47->0,47 cost=24,00 cooldown=0,00
+21:56:48.550 placed (7.40, 0.06, -6.40)
+21:56:48.682 input W+D player=(7.40, 0.05, -6.40)
+21:56:50.041 input released player=(9.35, 0.06, -4.45)
+21:56:50.595 placed (-13.20, 0.06, -8.30)
+21:56:50.694 input W+D player=(-13.20, 0.05, -8.30)
+21:56:52.059 input released player=(-12.19, 0.06, -9.53)
+21:56:52.576 placed (-18.00, 0.06, -15.00)
+21:57:53.015 profile UntrainedPersonal count=20
+21:58:06.051 started 63117913-b0a5-420e-aff6-9d6bce529291 UntrainedPersonal action=A1 state=26 Q=11,993446365197734 visits=9 training=20
+21:58:06.730 active A1 Food Projectile id=63117913-b0a5-420e-aff6-9d6bce529291
+21:58:07.112 resolved 63117913-b0a5-420e-aff6-9d6bce529291 UntrainedPersonal action=A1 state=26 outcome=Hit reward=10 Q=13,313544669719768 visits=10 training=21
+21:58:08.625 started 0c301129-3b5e-4435-8e14-f7df8d764d55 UntrainedPersonal action=A3 state=26 Q=2,775 visits=2 training=21
+21:58:09.449 ability reaction ShoulderBash knockback=2,500 stunRemaining=0,000
+21:58:09.451 ability ShoulderBash used=True duplicate=False HP=8->7 energy=100,00->94,00->94,00 cost=6,00 cooldown=1,20
+21:58:09.557 active A3 Active Hitbox id=0c301129-3b5e-4435-8e14-f7df8d764d55
+21:58:09.666 ability displacement ShoulderBash meters=1,083
+21:58:09.906 resolved 0c301129-3b5e-4435-8e14-f7df8d764d55 UntrainedPersonal action=A3 state=26 outcome=Missed reward=-3 Q=1,90875 visits=3 training=22
+21:58:10.054 ability reaction BellySlam knockback=0,000 stunRemaining=0,800
+21:58:10.054 ability BellySlam used=True duplicate=False HP=7->4 energy=97,72->73,72->73,72 cost=24,00 cooldown=5,00
+21:58:10.282 ability displacement BellySlam meters=0,000
+21:58:10.620 ability reaction Shockwave knockback=5,000 stunRemaining=0,155
+21:58:10.621 ability Shockwave used=True duplicate=False HP=4->2 energy=78,24->42,24->42,24 cost=36,00 cooldown=9,00
+21:58:10.833 ability displacement Shockwave meters=0,868
+21:58:53.743 profile UntrainedPersonal count=1
+21:58:55.491 profile PretrainedPersonal count=109
+21:58:55.763 profile UntrainedPersonal count=0

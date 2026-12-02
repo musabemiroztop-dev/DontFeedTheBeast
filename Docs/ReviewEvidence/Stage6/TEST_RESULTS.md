@@ -57,3 +57,12 @@ Unity 6000.3.29f1 ve aynı üretim kaynakları, izole test kopyasında düşük 
 | Profil PlayMode | 7 geçti, 0 başarısız, 2 atlandı | Varsayılan yol regresyonu ayrılmış ürün kimliği şartı, öğrenme deneyi açık opt-in şartı nedeniyle atlandı. İkisi önceki paketlerde çalıştı. `closure-profiles.xml`, SHA-256 `FFED64042E33A9898374E36DA299871285A25F5639000443326354ED7CBFC577`. |
 
 Ham XML ve log kökü `%TEMP%/DFTB-stage6-live-f1c66c58/evidence`. Önceki Windows build ve Player smoke sonuçları geçerli. Bu koşular canlı görüntü ve sürekli donanım girdisi kanıtı sağlamaz.
+
+## 2 Aralık 2026 · Nihai canlı koşu
+
+- Unity 6000.3.29f1 GUI EditMode 57/57. GUI PlayMode 67 geçti, 0 başarısız, 2 koşullu atlama. Varsayılan yol regresyonu özel ürün kimliği, öğrenme deneyi opt-in şartı nedeniyle atlandı. Önceki 69/69 başsız paket bu iki testi de çalıştırdı.
+- .NET Release 80/80 önceki kapanış koşusunda geçti. Bu oturum üretim kaynaklarını değiştirmedi.
+- Windows x64 Development Player açılışı ve HUD doğru pencerede doğrulandı. Önceki build hash'i aynı.
+- PR #24'ün `4297733` revizyonu için .NET Project CI geçti. [GitHub koşusu](https://github.com/musabemiroztop-dev/DontFeedTheBeast/actions/runs/46928213741)
+
+[Canlı kanıt tablosu](Live/Final/README.md) · [Son PlayMode ekranı](Live/Final/final-playmode-gui.jpg)

@@ -19,3 +19,7 @@ Windows geliştirme build'i ve Player'ın oyun döngüsünde izole öğrenme kay
 ## Kapanış PR'ı
 
 [Taslak PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) main'i hedefliyor. [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) açık, ekip devri teyidi ve kalan canlı kanıtlar bekliyor. Aşama 7 `BLOCKED`.
+
+## Nihai canlı doğrulama ve GitHub
+
+Windows Player'ın kendi penceresinde açılış ve HUD görüldü. Canlı ve otomatik kanıtlar [grup tablosunda](Live/Final/README.md). PR #24'ün başlangıç revizyonu için [Project CI](https://github.com/musabemiroztop-dev/DontFeedTheBeast/actions/runs/46928213741) geçti. GitHub `main` korumalı dal olarak işaretlenmiyor. Ekip devrinin aynı Issue'da iki geliştirici tarafından onaylanması koşulu açık. Issue #22 açık ve Hüseyin'e atalı. Aşama 6 resmî kabulü ve Aşama 7 `BLOCKED`. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24)

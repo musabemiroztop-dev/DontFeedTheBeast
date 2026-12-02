@@ -134,3 +134,7 @@ Bu tablodaki isimler kanıtın nerede bulunacağını gösterir. Koşu durumu ve
 ## 2 Aralık 2026 · Kapanış oturumu
 
 Görünür Unity Editor başlatması otomatik onay denetiminde reddedildi. Bu koşuda yeni GUI kanıtı alınmadı. Önceki 2/12 grup kanıtı korunuyor. Başsız hedefli koşuların kapsamı [test tablosunda](TEST_RESULTS.md). Bu koşular açık görsel ve fiziksel giriş maddelerini kapatmaz.
+
+## 2 Aralık 2026 · Nihai canlı doğrulama
+
+Canlı Unity, Windows Player ve otomatik regresyon kanıtları birlikte [12 grupluk kabul tablosuna](Live/Final/README.md) işlendi. Sürekli oyun girdileri programlı Input System ile verildi. Masaüstü aracı Editor, Test Runner ve Windows Player'ı ayrı pencerelerde doğruladı. Yukarıdaki önceki oturum durumları tarihsel kayıttır.

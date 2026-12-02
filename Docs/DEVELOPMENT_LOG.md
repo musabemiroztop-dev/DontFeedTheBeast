@@ -133,3 +133,9 @@
 
 - Unity 6000.3.29f1, commit `1b9c53f` ve izole Gameplay kopyasıyla ilk açılışı ve Play giriş-çıkışını tamamladı. Console ilk tur sonunda 0 hata, 0 uyarı gösterdi. İki ayrı kişisel profilde on canlı saldırının tekil AttackID, Q ve ziyaret artışları kaydedildi.
 - Windows x64 Development build 0 hata ve 486 uyarıyla tamamlandı. Çalıştırılabilir dosya, izole eğitimsiz profili 5 → 10 güncelledi. Görsel Player yakalaması ile kalan canlı kontrol ve bağımsız GitHub kabulü bekliyor. [Canlı kanıtlar](ReviewEvidence/Stage6/Live/README.md)
+
+## 2 Aralık 2026 · Aşama 0–6 · Nihai canlı kanıt
+
+- Windows Player'ın kendi penceresinde açılış, arena, materyaller ve HUD doğrulandı. Editor'de Build Profiles, Inspector, 16:9 ve 16:10, yedi kilo ve yemek modeli, dört sınır ve dört köşe belgelendi.
+- A1/A2/A3 isabet, kaçış, Q kesilmesi, tek AttackID sonucu ve profil geçişindeki teknik iptal canlı kaydedildi. Ayrı dosyalarda yükleme, terminal checkpoint ve kontrollü yedek kurtarması doğrulandı. [Canlı kanıt](ReviewEvidence/Stage6/Live/Final/README.md)
+- Ekip devrinin ikinci teyidi bekleniyor. [PR #24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) · [Issue #22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22)
