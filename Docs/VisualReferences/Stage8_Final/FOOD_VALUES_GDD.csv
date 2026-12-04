@@ -1,0 +1,8 @@
+﻿food,score,weight_kg,hunger_reduction,energy_delta,rarity,source
+Ekmek,10,1.8,11,0,Yaygın,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
+Salata,20,0.4,22,3,Yaygın,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
+Mercimek çorbası,40,1.2,26,2,Orta,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
+Hamburger,65,5.5,27,0,Orta,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
+Pizza,75,7,31,-2,Orta,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
+Adana kebap,75,5,32,6,Nadir,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
+İskender kebap,95,7,38,3,Nadir,Ders GDD v1.0 section 7.1; verify actual Unity FoodDefinition
