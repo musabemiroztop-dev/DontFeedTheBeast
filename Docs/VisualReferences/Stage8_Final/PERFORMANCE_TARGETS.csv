@@ -1,0 +1,5 @@
+level,gpu_reference,ram_gb,resolution,preset,target_fps,verified
+Entry,GTX 1050 Ti 4 GB,8,720p-900p,Low,30,NO
+Primary,GTX 1650 4 GB,16,1080p,Low-Medium,60,NO
+Mid,GTX 1660 Super or RTX 2060,16,1080p,High,60,NO
+High,RTX 3060 or RTX 4060 or RTX 5070+,16,1080p-1440p,High-Ultra,60-120,NO

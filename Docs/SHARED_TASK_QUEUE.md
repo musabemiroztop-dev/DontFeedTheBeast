@@ -58,7 +58,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 - **Kapsam ve kabul.** Her kiloda Omuz Atışı ve Space kaçınma. Belly Slam 40 kg'da açılır ve 37 kg altında kapanır. Shockwave 80 kg'da açılır ve 77 kg altında kapanır. Yetenekler enerji ve cooldown kullanır. HUD kilo, açlık, enerji, beş kalp, skor, süre ve Sol Tık/Q/E/Space durumunu gösterir. Kilitli yetenekler gereken kiloyu gösterir. Şefin görünümü ağırlıkla sürekli değişir. En az üç genel form ayırt edilir.
 - **Test.** EditMode'da kesintisiz görsel büyüme ve prefab denetimi. .NET'te eşik ve cooldown kuralları. PlayMode'da Gameplay sahnesindeki hedefe hasar, itme ve sersemletme, HUD'un gerçek değerleri, 16–2.000 kg arası görsel değişim, duraklatma ve reset. Lokmacı bağlantısı Aşama 5'te doğrulanır.
 - **Doğrulama.** Unity EditMode 12/12, PlayMode 30/30, yerel .NET Release 32/32. Game View'da 16–2.000 kg örnekleri kaydedildi. Unity Console 0 hata ve 0 uyarı gösterdi.
-- [Görsel yön ve referanslar](VisualReferences/VISUAL_DIRECTION.md)
+- [Aşama 2B görsel yönü ve referansları (tarihsel)](https://github.com/musabemiroztop-dev/DontFeedTheBeast/blob/e2a4b54e564e36d7b982056ea82901d29b672553/Docs/VisualReferences/VISUAL_DIRECTION.md)
 
 ### 06 · Aşama 3 · Arena ve yedi yemek
 
@@ -89,7 +89,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 ### 11 · Aşama 8 · Animasyon, olay sesleri ve müzik
 
 - **Kapsam ve kabul.** Oyuncu ve Lokmacı animasyonları ilgili oyun olaylarına ve isabet anlarına bağlıdır. Üç saldırının sesleri ayırt edilir. Yemek, hasar ve oyuncu yetenekleri olay sesi üretir. Döngüsel müzik, müzik/SFX ayarı ve varlık lisans kayıtları vardır.
-- **Kullanıcı kararları.** Şef ve Lokmacı için Blender’da kaliteli, stilize 3B karakterler ve animasyonlar hedeflenir. Kolezyum, yemekler, HUD, saldırı VFX’leri, olay sesleri ve müzik aynı festival kimliğini yansıtmalı. Kilo dengesi için [geliştirme günlüğündeki oyuncu geri bildirimi](DEVELOPMENT_LOG.md#3-aralık-2026--aşama-7--ana-menü-duraklatma-ve-sonuç) esas alınır.
+- **Kullanıcı kararları.** Şef ve Lokmacı için Blender’da kaliteli, stilize 3B karakterler ve animasyonlar hedeflenir. [Onaylı Aşama 8 sanat referansları](VisualReferences/Stage8_Final/README_FIRST.md) esas alınır. Kolezyum, yemekler, HUD, saldırı VFX’leri, olay sesleri ve müzik aynı festival kimliğini yansıtmalı. Kilo dengesi için [geliştirme günlüğündeki oyuncu geri bildirimi](DEVELOPMENT_LOG.md#3-aralık-2026--aşama-7--ana-menü-duraklatma-ve-sonuç) esas alınır.
 - **Üretim ve doğrulama.** Codex, Blender üretimini ve Unity entegrasyonunu mümkün olduğunca otomatikleştirir. GPT Plus/Codex kullanım limitini korumak için mevcut test kanıtları değerlendirilir ve değişikliğin etkilediği kontroller çalıştırılır.
 - **Test.** Unity PlayMode'da klip ve olay bağları. Görsel/işitsel oynanış kontrolünde üç saldırı işareti, oyuncu dönüşümleri, ses ayrımı, müzik döngüsü ve pause davranışı doğrulanır.
 
