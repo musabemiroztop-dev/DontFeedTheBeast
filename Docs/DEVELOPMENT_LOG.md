@@ -157,3 +157,8 @@
 
 - Kullanıcının onayladığı FINAL v3 görselleri, sanat ve ses rehberi, arayüz ve performans eki, yemek değerleri, performans hedefleri ve lisans şablonu [Stage8_Final](VisualReferences/Stage8_Final/README_FIRST.md) altında toplandı. [Görsel yön](VisualReferences/VISUAL_DIRECTION.md) bu klasörü Aşama 8 ve sonrası için yetkili kaynak olarak belirler. Önceki sekiz konsept Git geçmişinde tarihsel kayıt olarak erişilebilir.
 - Yemek görseli yalnız stil referansıdır. Sayısal değerler Ders GDD v1.0 §7.1’e, oyun içi gösterim FoodDefinition verisine dayanır. Performans değerleri ölçüm öncesi hedeflerdir. Dokümantasyon aktarımı Aşama 8 geliştirmesinden ayrı yürütülür. [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27)
+
+## 5 Aralık 2026 · Aşama 8 · İlk Şef görsel kabulü
+
+- Onaylı ikinci Şef konseptine göre Blender kaynağı, 60 kg nötr model, tek rig, WeightLoss/WeightGain ve Idle/Walk hazırlandı. Unity’de ayrı ChefPreview prefabi ile ChefArtPreview sahnesi kuruldu. [İlk görsel kabul kanıtları](ReviewEvidence/Stage8Chef/README.md)
+- Ölçek, sekiz kilo kontrolü, 1000 kg üzerindeki büyüme, hedefli EditMode ve izole PlayMode doğrulandı. Oynanış sahnelerine entegrasyon, Run, yüksek kilo animasyon taraması ve donanım performans ölçümü sonraki incelemeye bırakıldı. Şefin görsel onayı bekleniyor. [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27)

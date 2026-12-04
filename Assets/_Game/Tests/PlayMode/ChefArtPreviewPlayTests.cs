@@ -1,0 +1,56 @@
+#if UNITY_EDITOR
+using System.Collections;
+using System.Linq;
+using NUnit.Framework;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace DontFeedTheBeast.Tests
+{
+    public sealed class ChefArtPreviewPlayTests
+    {
+        [UnityTest]
+        public IEnumerator IsolatedScenePlaysIdleAndWalkOnTheImportedRig()
+        {
+            const string path = "Assets/_Game/Scenes/Tests/ChefArtPreview.unity";
+            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Additive));
+            var scene = SceneManager.GetSceneByPath(path);
+            try
+            {
+                var animator = scene.GetRootGameObjects().SelectMany(root =>
+                    root.GetComponentsInChildren<Animator>()).Single();
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), Is.True);
+                var visual = animator.GetComponent("ChefWeightVisual");
+                visual.GetType().GetMethod("SetWeight").Invoke(visual, new object[] { 220f });
+                var torso = animator.GetComponentsInChildren<SkinnedMeshRenderer>().Single(renderer =>
+                    renderer.name == "Chef Uniform");
+                int gain = torso.sharedMesh.GetBlendShapeIndex("WeightGain");
+                var thigh = animator.GetComponentsInChildren<Transform>().Single(child => child.name == "Thigh.L");
+                animator.SetBool("Walk", true);
+                float deadline = Time.realtimeSinceStartup + 5f;
+                while (!animator.GetCurrentAnimatorStateInfo(0).IsName("Walk") &&
+                       Time.realtimeSinceStartup < deadline)
+                    yield return null;
+
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), Is.True);
+                Quaternion start = thigh.localRotation;
+                float time = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
+                deadline = Time.realtimeSinceStartup + 5f;
+                while (animator.GetCurrentAnimatorStateInfo(0).normalizedTime < time + .19f &&
+                       Time.realtimeSinceStartup < deadline)
+                    yield return null;
+
+                Assert.That(Quaternion.Angle(start, thigh.localRotation), Is.GreaterThan(1f));
+                Assert.That(torso.GetBlendShapeWeight(gain), Is.GreaterThan(30f));
+                LogAssert.NoUnexpectedReceived();
+            }
+            finally
+            {
+                SceneManager.UnloadSceneAsync(scene);
+            }
+        }
+    }
+}
+#endif
