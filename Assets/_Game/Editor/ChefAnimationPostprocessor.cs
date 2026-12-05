@@ -16,7 +16,8 @@ namespace DontFeedTheBeast.Editor
             {
                 if (binding.type == typeof(SkinnedMeshRenderer) &&
                     (binding.propertyName == "blendShape.WeightGain" ||
-                     binding.propertyName == "blendShape.WeightLoss"))
+                     binding.propertyName == "blendShape.WeightLoss" ||
+                     binding.propertyName == "blendShape.WeightSway"))
                 {
                     // The weight visual owns these channels independently of the active clip.
                     AnimationUtility.SetEditorCurve(clip, binding, null);

@@ -167,3 +167,8 @@
 
 - İlk görsel incelemedeki omuz, şapka, yüz geçişleri, kumaş ve önlük geri bildirimleri taslak PR #30 üzerinde uygulandı. 20–2.000 kg on kontrol noktası, aynı rig ve Idle/Walk klipleriyle ölçüldü. [Karşılaştırmalar ve test kanıtları](ReviewEvidence/Stage8Chef/Revision2/README.md)
 - Şef FBX’i içe aktarılırken animasyondaki sabit kilo eğrileri ayıklandı. Unity EditMode 2/2 ve PlayMode 1/1 geçti. İlk görsel onay bekleniyor.
+
+### Aynı gün · Şef Revizyon 3
+
+- Onaylı Şef çizimine göre ağır formun gövde kesitleri, sırt, bel, kalça, kol ve önlük uyumu yeniden düzenlendi. 60 kg detayları ve 120–2.000 kg yan silueti karşılaştırıldı. Aynı rig ve Idle/Walk klipleri korundu. [Revizyon 3 görselleri ve ölçümleri](ReviewEvidence/Stage8Chef/Revision3/README.md)
+- Blender on ağırlığı ölçtü. Unity EditMode 2/2 ve PlayMode 1/1 geçti. İlk görsel kabul bekleniyor. [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)

@@ -46,9 +46,11 @@ namespace DontFeedTheBeast.Tests
                 Assert.That(torso.GetBlendShapeWeight(gain), Is.GreaterThan(30f));
 
                 int loss = torso.sharedMesh.GetBlendShapeIndex("WeightLoss");
+                int sway = torso.sharedMesh.GetBlendShapeIndex("WeightSway");
+                Assert.That(sway, Is.GreaterThanOrEqualTo(0));
                 var spine = animator.GetComponentsInChildren<Transform>().Single(child => child.name == "Spine");
                 animator.speed = 0f;
-                foreach (float kg in new[] { 20f, 60f, 500f, 1000f, 2000f })
+                foreach (float kg in new[] { 20f, 60f, 220f, 500f, 2000f })
                 {
                     visual.GetType().GetMethod("SetWeight").Invoke(visual, new object[] { kg });
                     float expected = torso.GetBlendShapeWeight(gain) - torso.GetBlendShapeWeight(loss);
@@ -65,6 +67,11 @@ namespace DontFeedTheBeast.Tests
                             $"{state} at {kg} kg");
                         Assert.That(torso.GetBlendShapeWeight(gain) - torso.GetBlendShapeWeight(loss),
                             Is.EqualTo(expected).Within(.001f), $"{state} at {kg} kg");
+                        if (kg <= 60f)
+                            Assert.That(torso.GetBlendShapeWeight(sway), Is.Zero);
+                        else
+                            Assert.That(torso.GetBlendShapeWeight(sway), Is.GreaterThan(1f),
+                                $"{state} at {kg} kg has secondary cloth movement");
                     }
                 }
                 LogAssert.NoUnexpectedReceived();

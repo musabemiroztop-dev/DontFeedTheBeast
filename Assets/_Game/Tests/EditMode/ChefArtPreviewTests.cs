@@ -62,7 +62,7 @@ namespace DontFeedTheBeast.Tests
             Assert.That(skinned.SelectMany(renderer =>
                 Enumerable.Range(0, renderer.sharedMesh.blendShapeCount)
                     .Select(renderer.sharedMesh.GetBlendShapeName)),
-                Does.Contain("WeightGain").And.Contain("WeightLoss"));
+                Does.Contain("WeightGain").And.Contain("WeightLoss").And.Contain("WeightSway"));
             var clips = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<AnimationClip>()
                 .Where(clip => !clip.name.StartsWith("__preview__")).ToArray();
             string clipNames = string.Join(", ", clips.Select(clip => clip.name));
@@ -71,7 +71,8 @@ namespace DontFeedTheBeast.Tests
             foreach (var clip in clips)
             {
                 var curves = AnimationUtility.GetCurveBindings(clip).Select(binding => binding.propertyName);
-                Assert.That(curves, Does.Not.Contain("blendShape.WeightGain").And.Not.Contain("blendShape.WeightLoss"),
+                Assert.That(curves, Does.Not.Contain("blendShape.WeightGain").And.Not.Contain("blendShape.WeightLoss")
+                    .And.Not.Contain("blendShape.WeightSway"),
                     clip.name);
             }
         }
