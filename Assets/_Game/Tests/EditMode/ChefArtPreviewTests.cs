@@ -28,8 +28,12 @@ namespace DontFeedTheBeast.Tests
                     renderer.name == "Chef Trousers & Boots");
                 var gain = body.sharedMesh.GetBlendShapeIndex("WeightGain");
                 var loss = body.sharedMesh.GetBlendShapeIndex("WeightLoss");
+                var bulk = body.sharedMesh.GetBlendShapeIndex("WeightBulk");
+                Assert.That(bulk, Is.GreaterThanOrEqualTo(0));
                 float previous = float.NegativeInfinity;
                 float? ground = null;
+                Bounds torsoAt500 = default;
+                float thighAt500 = 0f;
                 foreach (float kg in new[] { 20f, 39.99f, 40f, 60f, 79.99f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f })
                 {
                     setWeight.Invoke(visual, new object[] { kg });
@@ -43,6 +47,27 @@ namespace DontFeedTheBeast.Tests
                     float sole = mesh.vertices.Min(vertex => boots.transform.TransformPoint(vertex).y);
                     ground ??= sole;
                     Assert.That(sole, Is.EqualTo(ground.Value).Within(.001f), $"{kg} kg");
+
+                    if (kg == 500f || kg == 2000f)
+                    {
+                        var thigh = mesh.vertices.Select(vertex => boots.transform.TransformPoint(vertex))
+                            .Where(vertex => vertex.x > 0f && vertex.y is > .44f and < .65f).ToArray();
+                        Assert.That(thigh, Is.Not.Empty);
+                        float thighWidth = thigh.Max(vertex => vertex.x) - thigh.Min(vertex => vertex.x);
+                        body.BakeMesh(mesh);
+                        mesh.RecalculateBounds();
+                        if (kg == 500f)
+                        {
+                            torsoAt500 = mesh.bounds;
+                            thighAt500 = thighWidth;
+                        }
+                        else
+                        {
+                            Assert.That(mesh.bounds.size.x, Is.GreaterThan(torsoAt500.size.x * 1.20f));
+                            Assert.That(mesh.bounds.size.z, Is.GreaterThan(torsoAt500.size.z * 1.20f));
+                            Assert.That(thighWidth, Is.GreaterThan(thighAt500 * 1.12f));
+                        }
+                    }
                 }
             }
             finally
@@ -62,7 +87,8 @@ namespace DontFeedTheBeast.Tests
             Assert.That(skinned.SelectMany(renderer =>
                 Enumerable.Range(0, renderer.sharedMesh.blendShapeCount)
                     .Select(renderer.sharedMesh.GetBlendShapeName)),
-                Does.Contain("WeightGain").And.Contain("WeightLoss").And.Contain("WeightSway"));
+                Does.Contain("WeightGain").And.Contain("WeightLoss").And.Contain("WeightSway")
+                    .And.Contain("WeightBulk"));
             var clips = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<AnimationClip>()
                 .Where(clip => !clip.name.StartsWith("__preview__")).ToArray();
             string clipNames = string.Join(", ", clips.Select(clip => clip.name));
@@ -72,7 +98,7 @@ namespace DontFeedTheBeast.Tests
             {
                 var curves = AnimationUtility.GetCurveBindings(clip).Select(binding => binding.propertyName);
                 Assert.That(curves, Does.Not.Contain("blendShape.WeightGain").And.Not.Contain("blendShape.WeightLoss")
-                    .And.Not.Contain("blendShape.WeightSway"),
+                    .And.Not.Contain("blendShape.WeightSway").And.Not.Contain("blendShape.WeightBulk"),
                     clip.name);
             }
         }

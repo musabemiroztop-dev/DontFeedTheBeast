@@ -76,7 +76,7 @@ namespace DontFeedTheBeast.Editor
             animator.Update(0f);
             foreach (var renderer in preview.GetComponentsInChildren<SkinnedMeshRenderer>())
                 renderer.forceMatrixRecalculationPerRender = true;
-            var evidence = "Docs/ReviewEvidence/Stage8Chef/Revision3";
+            var evidence = "Docs/ReviewEvidence/Stage8Chef/Revision4";
             Directory.CreateDirectory(evidence);
             foreach (float kg in new[] { 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f })
             {

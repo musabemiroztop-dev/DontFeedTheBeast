@@ -172,3 +172,8 @@
 
 - Onaylı Şef çizimine göre ağır formun gövde kesitleri, sırt, bel, kalça, kol ve önlük uyumu yeniden düzenlendi. 60 kg detayları ve 120–2.000 kg yan silueti karşılaştırıldı. Aynı rig ve Idle/Walk klipleri korundu. [Revizyon 3 görselleri ve ölçümleri](ReviewEvidence/Stage8Chef/Revision3/README.md)
 - Blender on ağırlığı ölçtü. Unity EditMode 2/2 ve PlayMode 1/1 geçti. İlk görsel kabul bekleniyor. [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)
+
+### Aynı gün · Şef Revizyon 4
+
+- Sürekli görsel kilo deformasyonu, 120–2.000 kg aralığında göğüs, sırt, bel, kalça, kol ve bacakların hacmini birlikte artırıyor. Önlük eteği ve bel bağı yeniden şekillendirildi, beyaz ceket paneli ceketin yüzeyine alındı ve altı altın düğme şekil hedefleri boyunca yüzeye yerleştirildi.
+- Tek rig ve Idle/Walk klipleriyle 60 ve 500 kg hareket kayıtları, beş kilo için hareket kontrolleri ve aynı ölçekli 500/1.000/2.000 kg ön ve yan panoları alındı. Gerçek oyun hızındaki ayak kayması ölçümü ve görsel kabul açık. [Revizyon 4 kanıtları](ReviewEvidence/Stage8Chef/Revision4/README.md) · [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)

@@ -7,6 +7,8 @@ namespace DontFeedTheBeast.Player
     public sealed class ChefWeightVisual : MonoBehaviour
     {
         private const float NeutralWeightKg = 60f;
+        private const float RestSoleClearance = .007f;
+        private const float IdleHipBob = .007f;
         private static readonly double NeutralSize = WeightVisualCurve.Evaluate(NeutralWeightKg);
 
         [SerializeField, Min(10f)] private float weightKg = NeutralWeightKg;
@@ -14,7 +16,10 @@ namespace DontFeedTheBeast.Player
         private SkinnedMeshRenderer[] renderers;
         private (SkinnedMeshRenderer Renderer, int Index)[] swayTargets;
         private Animator animator;
+        private Transform rigRoot;
+        private Vector3 rigRestPosition;
         private float weightGain;
+        private float weightBulk;
 
         public float WeightKg => weightKg;
 
@@ -22,6 +27,9 @@ namespace DontFeedTheBeast.Player
         {
             renderers = GetComponentsInChildren<SkinnedMeshRenderer>(true);
             animator = GetComponent<Animator>();
+            rigRoot = transform.Find("ChefRig");
+            if (rigRoot)
+                rigRestPosition = rigRoot.localPosition;
             var targets = new List<(SkinnedMeshRenderer, int)>();
             foreach (var renderer in renderers)
             {
@@ -39,17 +47,37 @@ namespace DontFeedTheBeast.Player
             if (!animator || !animator.isInitialized || swayTargets.Length == 0)
                 return;
 
-            float pulse = SwayPulse(animator.GetCurrentAnimatorStateInfo(0));
+            var current = animator.GetCurrentAnimatorStateInfo(0);
+            float pulse = SwayPulse(current);
+            float clearance = SoleClearance(current);
             if (animator.IsInTransition(0))
             {
                 float blend = animator.GetAnimatorTransitionInfo(0).normalizedTime;
-                pulse = Mathf.Lerp(pulse, SwayPulse(animator.GetNextAnimatorStateInfo(0)), blend);
+                var next = animator.GetNextAnimatorStateInfo(0);
+                pulse = Mathf.Lerp(pulse, SwayPulse(next), blend);
+                clearance = Mathf.Lerp(clearance, SoleClearance(next), blend);
             }
 
-            ApplySway(weightGain * weightGain * pulse);
+            ApplySway(Mathf.Clamp01(weightGain * weightGain * (1f + .18f * weightBulk) * pulse));
+            if (rigRoot)
+                rigRoot.localPosition = rigRestPosition - Vector3.up * clearance;
         }
 
-        private void OnDisable() => ApplySway(0f);
+        private void OnDisable()
+        {
+            ApplySway(0f);
+            if (rigRoot)
+                rigRoot.localPosition = rigRestPosition;
+        }
+
+        private static float SoleClearance(AnimatorStateInfo state)
+        {
+            // The in-place Walk keeps the support ankle at rest height. Idle keys add a vertical hip bob.
+            if (state.IsName("Idle"))
+                return RestSoleClearance + IdleHipBob * Mathf.Sin(Mathf.Repeat(state.normalizedTime, 1f) * Mathf.PI * 2f);
+
+            return RestSoleClearance;
+        }
 
         private static float SwayPulse(AnimatorStateInfo state)
         {
@@ -90,6 +118,9 @@ namespace DontFeedTheBeast.Player
             double size = WeightVisualCurve.Evaluate(weightKg);
             weightGain = Mathf.Clamp01((float)((size - NeutralSize) / (1d - NeutralSize)));
             float loss = Mathf.Clamp01((float)((NeutralSize - size) / NeutralSize));
+            // A separate visual target keeps the limbs and torso growing after the broad first morph.
+            float excess = Mathf.Max(0f, weightKg - NeutralWeightKg);
+            weightBulk = Mathf.Pow(1f - 630f / (630f + excess), 1.35f);
 
             foreach (var target in targets)
             {
@@ -99,6 +130,7 @@ namespace DontFeedTheBeast.Player
 
                 ApplyShape(target, mesh.GetBlendShapeIndex("WeightGain"), weightGain);
                 ApplyShape(target, mesh.GetBlendShapeIndex("WeightLoss"), loss);
+                ApplyShape(target, mesh.GetBlendShapeIndex("WeightBulk"), weightBulk);
             }
         }
 

@@ -17,6 +17,7 @@ namespace DontFeedTheBeast.Tests
             const string path = "Assets/_Game/Scenes/Tests/ChefArtPreview.unity";
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Additive));
             var scene = SceneManager.GetSceneByPath(path);
+            var bakedBoots = new Mesh();
             try
             {
                 var animator = scene.GetRootGameObjects().SelectMany(root =>
@@ -47,13 +48,18 @@ namespace DontFeedTheBeast.Tests
 
                 int loss = torso.sharedMesh.GetBlendShapeIndex("WeightLoss");
                 int sway = torso.sharedMesh.GetBlendShapeIndex("WeightSway");
+                int bulk = torso.sharedMesh.GetBlendShapeIndex("WeightBulk");
                 Assert.That(sway, Is.GreaterThanOrEqualTo(0));
+                Assert.That(bulk, Is.GreaterThanOrEqualTo(0));
                 var spine = animator.GetComponentsInChildren<Transform>().Single(child => child.name == "Spine");
+                var boots = animator.GetComponentsInChildren<SkinnedMeshRenderer>().Single(renderer =>
+                    renderer.name == "Chef Trousers & Boots");
                 animator.speed = 0f;
                 foreach (float kg in new[] { 20f, 60f, 220f, 500f, 2000f })
                 {
                     visual.GetType().GetMethod("SetWeight").Invoke(visual, new object[] { kg });
                     float expected = torso.GetBlendShapeWeight(gain) - torso.GetBlendShapeWeight(loss);
+                    float expectedBulk = torso.GetBlendShapeWeight(bulk);
                     foreach (string state in new[] { "Idle", "Walk" })
                     {
                         var bone = state == "Idle" ? spine : thigh;
@@ -67,6 +73,10 @@ namespace DontFeedTheBeast.Tests
                             $"{state} at {kg} kg");
                         Assert.That(torso.GetBlendShapeWeight(gain) - torso.GetBlendShapeWeight(loss),
                             Is.EqualTo(expected).Within(.001f), $"{state} at {kg} kg");
+                        Assert.That(torso.GetBlendShapeWeight(bulk), Is.EqualTo(expectedBulk).Within(.001f));
+                        boots.BakeMesh(bakedBoots);
+                        float sole = bakedBoots.vertices.Min(point => boots.transform.TransformPoint(point).y);
+                        Assert.That(sole, Is.InRange(-.003f, .006f), $"{state}: support sole at {kg} kg");
                         if (kg <= 60f)
                             Assert.That(torso.GetBlendShapeWeight(sway), Is.Zero);
                         else
@@ -78,6 +88,7 @@ namespace DontFeedTheBeast.Tests
             }
             finally
             {
+                Object.Destroy(bakedBoots);
                 SceneManager.UnloadSceneAsync(scene);
             }
         }
