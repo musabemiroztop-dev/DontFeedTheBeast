@@ -162,3 +162,8 @@
 
 - Onaylı ikinci Şef konseptine göre Blender kaynağı, 60 kg nötr model, tek rig, WeightLoss/WeightGain ve Idle/Walk hazırlandı. Unity’de ayrı ChefPreview prefabi ile ChefArtPreview sahnesi kuruldu. [İlk görsel kabul kanıtları](ReviewEvidence/Stage8Chef/README.md)
 - Ölçek, sekiz kilo kontrolü, 1000 kg üzerindeki büyüme, hedefli EditMode ve izole PlayMode doğrulandı. Oynanış sahnelerine entegrasyon, Run, yüksek kilo animasyon taraması ve donanım performans ölçümü sonraki incelemeye bırakıldı. Şefin görsel onayı bekleniyor. [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27)
+
+### Aynı gün · Şef görsel düzeltmesi
+
+- İlk görsel incelemedeki omuz, şapka, yüz geçişleri, kumaş ve önlük geri bildirimleri taslak PR #30 üzerinde uygulandı. 20–2.000 kg on kontrol noktası, aynı rig ve Idle/Walk klipleriyle ölçüldü. [Karşılaştırmalar ve test kanıtları](ReviewEvidence/Stage8Chef/Revision2/README.md)
+- Şef FBX’i içe aktarılırken animasyondaki sabit kilo eğrileri ayıklandı. Unity EditMode 2/2 ve PlayMode 1/1 geçti. İlk görsel onay bekleniyor.

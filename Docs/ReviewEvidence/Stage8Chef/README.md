@@ -1,5 +1,7 @@
 # Aşama 8 · Şef ilk görsel kabulü
 
+[İkinci görsel inceleme ve güncel kanıtlar](Revision2/README.md)
+
 Bu teslim, onaylanan ikinci Şef tasarımını 60 kg nötr model, tek rig, Idle/Walk ve izole Unity önizlemesi olarak sunar. Sanat yönü [onaylı FINAL v3 çizimine](../../VisualReferences/Stage8_Final/References/01_Chef_Final_APPROVED.png) dayanır.
 
 ## Görsel kanıt

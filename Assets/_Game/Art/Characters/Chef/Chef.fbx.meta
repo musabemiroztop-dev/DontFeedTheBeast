@@ -37,6 +37,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Chef Jacket
+    second: {fileID: 2100000, guid: 0cce79df62991cc4692a031356d059bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Chef Leather
     second: {fileID: -3301231277970522894, guid: 0cce79df62991cc4692a031356d059bb, type: 2}
   - first:

@@ -44,6 +44,29 @@ namespace DontFeedTheBeast.Tests
 
                 Assert.That(Quaternion.Angle(start, thigh.localRotation), Is.GreaterThan(1f));
                 Assert.That(torso.GetBlendShapeWeight(gain), Is.GreaterThan(30f));
+
+                int loss = torso.sharedMesh.GetBlendShapeIndex("WeightLoss");
+                var spine = animator.GetComponentsInChildren<Transform>().Single(child => child.name == "Spine");
+                animator.speed = 0f;
+                foreach (float kg in new[] { 20f, 60f, 500f, 1000f, 2000f })
+                {
+                    visual.GetType().GetMethod("SetWeight").Invoke(visual, new object[] { kg });
+                    float expected = torso.GetBlendShapeWeight(gain) - torso.GetBlendShapeWeight(loss);
+                    foreach (string state in new[] { "Idle", "Walk" })
+                    {
+                        var bone = state == "Idle" ? spine : thigh;
+                        animator.Play(state, 0, 0f);
+                        animator.Update(0f);
+                        Quaternion first = bone.localRotation;
+                        animator.Play(state, 0, .25f);
+                        animator.Update(0f);
+                        yield return null;
+                        Assert.That(Quaternion.Angle(first, bone.localRotation), Is.GreaterThan(.5f),
+                            $"{state} at {kg} kg");
+                        Assert.That(torso.GetBlendShapeWeight(gain) - torso.GetBlendShapeWeight(loss),
+                            Is.EqualTo(expected).Within(.001f), $"{state} at {kg} kg");
+                    }
+                }
                 LogAssert.NoUnexpectedReceived();
             }
             finally

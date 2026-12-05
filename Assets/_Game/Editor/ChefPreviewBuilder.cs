@@ -23,14 +23,14 @@ namespace DontFeedTheBeast.Editor
 
         private static readonly (string Name, string Color, float Smoothness, float Metallic)[] Palette =
         {
-            ("Chef Jacket", "#BE252D", .48f, 0), ("Chef Linen", "#F5E9DA", .34f, 0),
-            ("Chef Linen Trim", "#DFD1BE", .38f, 0), ("Chef Gold", "#EEB044", .63f, .48f),
+            ("Chef Jacket", "#C32B32", .22f, 0), ("Chef Linen", "#F5E9DA", .21f, 0),
+            ("Chef Linen Trim", "#DFD1BE", .23f, 0), ("Chef Gold", "#EEB044", .63f, .48f),
             ("Chef Skin", "#EFA27A", .45f, 0), ("Chef Warm Skin", "#E87D59", .42f, 0),
             ("Chef Ear", "#BE5748", .34f, 0), ("Chef Hair", "#2C1718", .43f, 0),
             ("Chef Hair Light", "#4B2420", .43f, 0), ("Chef Mouth", "#531E22", .36f, 0),
             ("Chef Tongue", "#D67162", .36f, 0), ("Chef Eye", "#FFFAEA", .65f, 0),
             ("Chef Iris", "#7C482E", .66f, 0), ("Chef Pupil", "#201717", .67f, 0),
-            ("Chef Pants", "#29232A", .31f, 0), ("Chef Leather", "#3E2828", .52f, 0),
+            ("Chef Pants", "#29232A", .17f, 0), ("Chef Leather", "#392827", .32f, 0),
             ("Chef Sole", "#251C24", .40f, 0), ("Review Floor", "#B8A18A", .24f, 0),
         };
 
@@ -76,9 +76,9 @@ namespace DontFeedTheBeast.Editor
             animator.Update(0f);
             foreach (var renderer in preview.GetComponentsInChildren<SkinnedMeshRenderer>())
                 renderer.forceMatrixRecalculationPerRender = true;
-            var evidence = "Docs/ReviewEvidence/Stage8Chef";
+            var evidence = "Docs/ReviewEvidence/Stage8Chef/Revision2";
             Directory.CreateDirectory(evidence);
-            foreach (float kg in new[] { 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f })
+            foreach (float kg in new[] { 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f })
             {
                 preview.SetWeight(kg);
                 Bounds bounds = Measure(preview.gameObject);
@@ -104,23 +104,24 @@ namespace DontFeedTheBeast.Editor
         private static Material[] CreateMaterials()
         {
             var existing = AssetDatabase.LoadAllAssetsAtPath(MaterialPath).OfType<Material>().ToArray();
-            if (existing.Length != 0)
-                return existing;
-
             Shader shader = Shader.Find("Universal Render Pipeline/Lit");
             var result = new Material[Palette.Length];
             for (int i = 0; i < Palette.Length; i++)
             {
                 var (name, html, smoothness, metallic) = Palette[i];
                 ColorUtility.TryParseHtmlString(html, out Color color);
-                var material = new Material(shader) { name = name };
+                var saved = i == 0 ? AssetDatabase.LoadAssetAtPath<Material>(MaterialPath) :
+                    existing.SingleOrDefault(item => item.name == name);
+                var material = saved ?? new Material(shader) { name = name };
                 material.SetColor("_BaseColor", color);
                 material.SetFloat("_Smoothness", smoothness);
                 material.SetFloat("_Metallic", metallic);
                 // The cloth front panel is visible in open poses and during weight changes.
                 if (name == "Chef Linen")
                     material.SetFloat("_Cull", (float)CullMode.Off);
-                if (i == 0)
+                if (saved != null)
+                    EditorUtility.SetDirty(material);
+                else if (i == 0)
                     AssetDatabase.CreateAsset(material, MaterialPath);
                 else
                     AssetDatabase.AddObjectToAsset(material, MaterialPath);
@@ -142,8 +143,12 @@ namespace DontFeedTheBeast.Editor
             importer.animationCompression = ModelImporterAnimationCompression.Off;
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
             importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
-            foreach (var material in materials.Where(material => material.name != "Review Floor"))
-                importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), material.name), material);
+            for (int i = 0; i < Palette.Length; i++)
+            {
+                string name = Palette[i].Name;
+                if (name != "Review Floor")
+                    importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), name), materials[i]);
+            }
             importer.SaveAndReimport();
 
             var clips = importer.defaultClipAnimations;

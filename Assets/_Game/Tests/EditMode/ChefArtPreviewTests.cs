@@ -30,12 +30,12 @@ namespace DontFeedTheBeast.Tests
                 var loss = body.sharedMesh.GetBlendShapeIndex("WeightLoss");
                 float previous = float.NegativeInfinity;
                 float? ground = null;
-                foreach (float kg in new[] { 20f, 39.99f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 1500f })
+                foreach (float kg in new[] { 20f, 39.99f, 40f, 60f, 79.99f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f })
                 {
                     setWeight.Invoke(visual, new object[] { kg });
                     float signedMorph = body.GetBlendShapeWeight(gain) - body.GetBlendShapeWeight(loss);
                     Assert.That(signedMorph, Is.GreaterThan(previous), $"{kg} kg");
-                    if (kg == 40f)
+                    if (kg == 40f || kg == 80f)
                         Assert.That(signedMorph - previous, Is.LessThan(.05f));
                     previous = signedMorph;
 
@@ -64,9 +64,16 @@ namespace DontFeedTheBeast.Tests
                     .Select(renderer.sharedMesh.GetBlendShapeName)),
                 Does.Contain("WeightGain").And.Contain("WeightLoss"));
             var clips = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<AnimationClip>()
-                .Where(clip => !clip.name.StartsWith("__preview__")).Select(clip => clip.name).ToArray();
-            Assert.That(clips.Any(name => name.EndsWith("Idle")), Is.True, string.Join(", ", clips));
-            Assert.That(clips.Any(name => name.EndsWith("Walk")), Is.True, string.Join(", ", clips));
+                .Where(clip => !clip.name.StartsWith("__preview__")).ToArray();
+            string clipNames = string.Join(", ", clips.Select(clip => clip.name));
+            Assert.That(clips.Any(clip => clip.name.EndsWith("Idle")), Is.True, clipNames);
+            Assert.That(clips.Any(clip => clip.name.EndsWith("Walk")), Is.True, clipNames);
+            foreach (var clip in clips)
+            {
+                var curves = AnimationUtility.GetCurveBindings(clip).Select(binding => binding.propertyName);
+                Assert.That(curves, Does.Not.Contain("blendShape.WeightGain").And.Not.Contain("blendShape.WeightLoss"),
+                    clip.name);
+            }
         }
     }
 }
