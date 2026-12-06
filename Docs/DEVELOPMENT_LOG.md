@@ -181,3 +181,7 @@
 ## 6 Aralık 2026 · Aşama 8 · Şef Revizyon 5A
 
 - Önlüğün üst yan bağlantısı ağır kilo hedeflerinde bel bağına uyarlandı. 2.000 kg örnek ölçümü 139,73 mm'den 52,79 mm'ye düştü. Kök hızının oyun formülünden alındığı Blender ölçümünde destek ayağı kayması sürdü. Şefin nihai görsel kabulü ve donanım performans doğrulaması açık. [Revizyon 5A kanıtları](ReviewEvidence/Stage8Chef/Revision5/README.md)
+
+### Aynı gün · Şef Revizyon 5B
+
+- Rig'li Şef, yalnızca test sırasında gerçek Gameplay oyuncusuna bağlandı. Dört kiloda ayak konumları, oyun zamanlaması ve destek pencereleri kaydedildi. 1,35× kadans düz yürümede kaymayı azalttı, kök hareketi ile adım mesafesi uyuşmazlığı sürdü. Kadans değişikliği test içinde kaldı. EditMode 60/60 ve iki hedefli PlayMode koşusunda ayrı ayrı 3/3 geçti. [Ölçüm ve Gameplay görüntüleri](ReviewEvidence/Stage8Chef/Revision5B/README.md)
