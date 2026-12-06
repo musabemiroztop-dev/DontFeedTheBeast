@@ -107,7 +107,7 @@ def main():
     parser.add_argument("frames", type=Path, nargs="+")
     args = parser.parse_args()
     with args.output.open("w", newline="") as output:
-        writer = csv.writer(output, lineterminator="\\n")
+        writer = csv.writer(output, lineterminator="\n")
         writer.writerow((
             "variant", "target_kg", "phase", "foot", "frames", "stance_windows",
             "max_stance_excursion_m", "median_net_sole_displacement_m",
