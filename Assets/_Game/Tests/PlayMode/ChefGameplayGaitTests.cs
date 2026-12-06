@@ -47,14 +47,31 @@ namespace DontFeedTheBeast.Tests
             ("stop", .8f, Array.Empty<Key>())
         };
 
+        private static readonly (string Name, float Duration, Key[] Keys)[] PivotPhases =
+        {
+            ("idle", .35f, Array.Empty<Key>()),
+            ("walk", 1.65f, new[] { Key.W }),
+            ("speed_change", .9f, new[] { Key.W }),
+            ("turn_right", .55f, new[] { Key.D }),
+            ("turn_left", .6f, new[] { Key.W }),
+            ("reverse_back", .45f, new[] { Key.S }),
+            ("reverse_forward", .48f, new[] { Key.W }),
+            ("quick_right", .17f, new[] { Key.D }),
+            ("quick_left", .3f, new[] { Key.A }),
+            ("quick_right_again", .3f, new[] { Key.D }),
+            ("stop", .8f, Array.Empty<Key>())
+        };
+
         [UnityTest]
         public IEnumerator RecordsTheImportedChefOverRealGameplayMovement()
         {
             string evidence = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_OUTPUT");
             string variant = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_VARIANT") ?? "baseline";
             Assert.That(variant, Is.EqualTo("baseline").Or.EqualTo("cadence_probe")
-                .Or.EqualTo("matched_baseline").Or.EqualTo("settle_ik"));
-            bool matched = variant is "matched_baseline" or "settle_ik";
+                .Or.EqualTo("matched_baseline").Or.EqualTo("settle_ik")
+                .Or.EqualTo("pivot_baseline").Or.EqualTo("pivot_ik"));
+            bool pivotRoute = variant is "pivot_baseline" or "pivot_ik";
+            bool matched = pivotRoute || variant is "matched_baseline" or "settle_ik";
             bool capture = !string.IsNullOrEmpty(evidence) &&
                            SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
             bool film = capture && matched && Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_FILM") == "1";
@@ -71,7 +88,7 @@ namespace DontFeedTheBeast.Tests
             PlayModeAIProfileIsolation.UseFreshDirectory();
             using var csv = string.IsNullOrEmpty(evidence) ? null :
                 new StreamWriter(Path.Combine(evidence, variant + "-frames.csv"));
-            csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact,repetition,clip_support,reach_limited");
+            csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact,repetition,clip_support,reach_limited,pivot_swing");
             try
             {
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -122,7 +139,10 @@ namespace DontFeedTheBeast.Tests
                     float floorHeight = ground.Max(collider => collider.bounds.max.y);
                     chef.transform.localPosition = Vector3.up * (floorHeight - player.transform.position.y);
                     visual.SetWeight(kg);
-                    var footPlacement = variant == "settle_ik" ? chef.AddComponent<ChefFootPlacement>() : null;
+                    var footPlacement = variant is "settle_ik" or "pivot_baseline" or "pivot_ik"
+                        ? chef.AddComponent<ChefFootPlacement>() : null;
+                    if (footPlacement)
+                        footPlacement.EnablePivotSteps = variant == "pivot_ik";
                     boots.BakeMesh(baked);
                     baked.GetVertices(vertices);
                     var rest = vertices.Select(point => chef.transform.InverseTransformPoint(
@@ -145,7 +165,7 @@ namespace DontFeedTheBeast.Tests
                     int walk = Animator.StringToHash("Walk");
                     double sampleAt = clock.ElapsedTime;
                     int filmFrame = 0;
-                    foreach (var phase in matched ? MatchedPhases : Phases)
+                    foreach (var phase in pivotRoute ? PivotPhases : matched ? MatchedPhases : Phases)
                     {
                         movement.SetSpeedScale(phase.Name == "speed_change" ? .65f : 1f);
                         InputState.Change(keyboard, new KeyboardState(phase.Keys), InputUpdateType.Dynamic);
@@ -153,6 +173,12 @@ namespace DontFeedTheBeast.Tests
                         double nextFilmFrame = start;
                         float initialYaw = player.transform.eulerAngles.y;
                         float phaseTurnAngle = 0f;
+                        float highestSupport = 0f;
+                        int supportSamples = 0;
+                        bool turns = phase.Name.StartsWith("turn", StringComparison.Ordinal) ||
+                                     phase.Name == "quick_right";
+                        bool reverses = phase.Name.StartsWith("reverse", StringComparison.Ordinal) ||
+                                        phase.Name is "quick_left" or "quick_right_again";
                         sampler.Sample = SampleFrame;
                         double deadline = Time.realtimeSinceStartupAsDouble + phase.Duration + 5d;
                         while (clock.ElapsedTime - start < phase.Duration)
@@ -168,12 +194,19 @@ namespace DontFeedTheBeast.Tests
                             }
                         }
                         sampler.Sample = null;
-                        if (phase.Name.StartsWith("turn", StringComparison.Ordinal))
+                        if (turns || reverses)
                         {
-                            Assert.That(phaseTurnAngle, Is.InRange(85f, 95f), $"{phase.Name} at {kg} kg");
+                            Assert.That(phaseTurnAngle, reverses ? Is.InRange(165f, 180.1f) : Is.InRange(85f, 95f),
+                                $"{phase.Name} at {kg} kg");
                             turnAngle = Mathf.Max(turnAngle, phaseTurnAngle);
+                            if (variant == "pivot_ik")
+                            {
+                                Assert.That(supportSamples, Is.GreaterThan(3), $"{phase.Name} supported samples at {kg} kg");
+                                Assert.That(highestSupport, Is.LessThanOrEqualTo(.03f),
+                                    $"{phase.Name}: support foot height at {kg} kg, repeat {trial.repetition}");
+                            }
                         }
-                        if (capture && trial.repetition == 1 && phase.Name is "walk" or "turn" or "turn_right" or "turn_left")
+                        if (capture && trial.repetition == 1 && (phase.Name == "walk" || turns || reverses))
                             Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-{phase.Name}.png"));
 
                         void SampleFrame()
@@ -204,7 +237,7 @@ namespace DontFeedTheBeast.Tests
                             }
                             if (clock.ElapsedTime - start > .4f && phase.Name == "speed_change")
                                 slowedSpeed = Mathf.Max(slowedSpeed, speed);
-                            if (phase.Name.StartsWith("turn", StringComparison.Ordinal))
+                            if (turns || reverses)
                                 phaseTurnAngle = Mathf.Max(phaseTurnAngle,
                                     Mathf.Abs(Mathf.DeltaAngle(initialYaw, player.transform.eulerAngles.y)));
                             if (clock.ElapsedTime >= sampleAt)
@@ -251,8 +284,14 @@ namespace DontFeedTheBeast.Tests
                                         ? footPlacement.HasProceduralSupport(leftFoot)
                                         : ChefFootPlacement.IsSupportPhase(state.normalizedTime, leftFoot));
                                     bool limited = footPlacement && (leftFoot ? footPlacement.LeftReachLimited : footPlacement.RightReachLimited);
+                                    bool pivotSwing = footPlacement && footPlacement.IsPivotSwing(leftFoot);
+                                    if (support && controllerGrounded && floorHit)
+                                    {
+                                        supportSamples++;
+                                        highestSupport = Mathf.Max(highestSupport, clearance);
+                                    }
                                     csv?.WriteLine(FormattableString.Invariant(
-                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)},{trial.repetition},{(support ? 1 : 0)},{(limited ? 1 : 0)}"));
+                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)},{trial.repetition},{(support ? 1 : 0)},{(limited ? 1 : 0)},{(pivotSwing ? 1 : 0)}"));
                                 }
                             }
                         }

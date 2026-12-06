@@ -10,9 +10,12 @@ namespace DontFeedTheBeast.Player
     {
         private static readonly ProfilerMarker SolveMarker = new("Chef.FootPlacement");
         private static readonly int Walk = Animator.StringToHash("Walk");
+        private static readonly int Idle = Animator.StringToHash("Idle");
+        private static readonly int Sprint = Animator.StringToHash("Sprint");
         private const float SwingEnd = .5f;
         private const float SoleOffset = .156f;
         private const float SupportedTravel = .64f;
+        private const float PivotDuration = .13f;
 
         private sealed class Leg
         {
@@ -22,6 +25,7 @@ namespace DontFeedTheBeast.Player
             public Quaternion RestRotation;
             public Vector3 RestOffset, SwingStart;
             public float Blend;
+            public float PivotTime, PivotHold;
             public bool Planted;
             public bool ReachLimited;
         }
@@ -33,6 +37,7 @@ namespace DontFeedTheBeast.Player
         private CharacterController controller;
         private Transform hips;
         private Vector3 previous;
+        private float previousYaw, turningTime;
         private Vector3 animatedHips;
         private float hipDrop;
         private Vector3 hipCounter;
@@ -43,8 +48,11 @@ namespace DontFeedTheBeast.Player
 
         public bool LeftReachLimited => left.ReachLimited;
         public bool RightReachLimited => right.ReachLimited;
-        public bool HasProceduralSupport(bool leftFoot) =>
-            Mathf.Repeat(gaitTime + (leftFoot ? 0f : .5f), 1f) < stanceShare;
+        public bool EnablePivotSteps { get; set; } = true;
+        public bool IsPivotSwing(bool leftFoot) => (leftFoot ? left : right).PivotTime > 0f;
+        public bool HasProceduralSupport(bool leftFoot) => EnablePivotSteps
+            ? (leftFoot ? left : right).Planted
+            : Mathf.Repeat(gaitTime + (leftFoot ? 0f : .5f), 1f) < stanceShare;
 
         private void OnEnable()
         {
@@ -73,19 +81,27 @@ namespace DontFeedTheBeast.Player
                 leg.RestRotation = Quaternion.Inverse(transform.rotation) * leg.Foot.rotation;
             }
             previous = transform.position;
+            previousYaw = transform.eulerAngles.y;
         }
 
         private void OnDisable()
         {
-            if (animator)
-                animator.speed = originalAnimatorSpeed;
             if (hips && hipDrop > 0f)
                 hips.localPosition = animatedHips;
+            ResetPlacement();
+        }
+
+        private void ResetPlacement()
+        {
+            if (animator)
+                animator.speed = originalAnimatorSpeed;
             hipDrop = 0f;
             hipCounter = Vector3.zero;
             hasMoved = holdingStop = false;
             left.Blend = right.Blend = 0f;
             left.Planted = right.Planted = false;
+            left.PivotTime = right.PivotTime = left.PivotHold = right.PivotHold = 0f;
+            turningTime = 0f;
         }
 
         // Verified against Unity's imported Foot.L/Foot.R sole heights. Export
@@ -99,25 +115,35 @@ namespace DontFeedTheBeast.Player
             float dt = Time.deltaTime;
             Vector3 delta = Vector3.ProjectOnPlane(transform.position - previous, Vector3.up);
             previous = transform.position;
+            float yaw = transform.eulerAngles.y;
+            float yawTravel = Mathf.DeltaAngle(previousYaw, yaw);
+            previousYaw = yaw;
             if (dt <= 0f || !animator.isInitialized || !hips || !left.Foot || !right.Foot ||
                 !left.Thigh || !right.Thigh || !left.Shin || !right.Shin)
                 return;
 
             var state = animator.GetCurrentAnimatorStateInfo(0);
-            bool walking = state.shortNameHash == Walk ||
-                animator.IsInTransition(0) && animator.GetNextAnimatorStateInfo(0).shortNameHash == Walk;
+            int next = animator.IsInTransition(0) ? animator.GetNextAnimatorStateInfo(0).shortNameHash : state.shortNameHash;
+            if (!IsLocomotion(state.shortNameHash) || !IsLocomotion(next))
+            {
+                ResetPlacement();
+                return;
+            }
+            bool walking = state.shortNameHash != Idle || next != Idle;
             bool grounded = !controller || controller.isGrounded;
             float speed = delta.magnitude / dt;
             if (delta.sqrMagnitude > 1f)
             {
-                left.Planted = right.Planted = false;
-                left.Blend = right.Blend = 0f;
-                hasMoved = false;
-                hipCounter = Vector3.zero;
+                ResetPlacement();
                 speed = 0f;
             }
 
             bool supporting = grounded && walking;
+            if (EnablePivotSteps && supporting && Mathf.Abs(yawTravel) > 120f * dt)
+                turningTime = .42f;
+            else
+                turningTime = Mathf.Max(0f, turningTime - dt);
+            bool turning = EnablePivotSteps && grounded && (turningTime > 0f || left.PivotTime > 0f || right.PivotTime > 0f);
             hasMoved |= supporting && speed > .12f;
             bool stop = grounded && hasMoved && speed <= .12f;
             if (stop && !holdingStop)
@@ -150,8 +176,42 @@ namespace DontFeedTheBeast.Player
             float previousPhase = gaitTime;
             if (supporting && speed > .12f)
                 gaitTime = Mathf.Repeat(gaitTime + frequency * dt, 1f);
-            Step(left, previousPhase, gaitTime, supporting || stop, velocity, frequency, dt);
-            Step(right, previousPhase + .5f, gaitTime + .5f, supporting || stop, velocity, frequency, dt);
+            if (turning && supporting && !stop)
+                PlanPivot(velocity, Mathf.Clamp(yawTravel / dt, -900f, 900f));
+            Step(left, right, previousPhase, gaitTime, supporting || stop, turning, velocity, frequency, dt);
+            Step(right, left, previousPhase + .5f, gaitTime + .5f, supporting || stop, turning, velocity, frequency, dt);
+        }
+
+        private static bool IsLocomotion(int state) => state == Idle || state == Walk || state == Sprint;
+
+        private void PlanPivot(Vector3 velocity, float yawRate)
+        {
+            if (left.PivotTime > 0f || right.PivotTime > 0f || !left.Planted && !right.Planted)
+                return;
+
+            float leftLoad = left.Planted ? PredictedReach(left, velocity, yawRate) : 0f;
+            float rightLoad = right.Planted ? PredictedReach(right, velocity, yawRate) : 0f;
+            if (Mathf.Max(leftLoad, rightLoad) < .94f)
+                return;
+
+            Leg loaded = leftLoad > rightLoad ? left : right;
+            Leg other = loaded == left ? right : left;
+            // With one support leg, finish the other foot's step before release.
+            Leg stepping = other.Planted ? loaded : other;
+            stepping.SwingStart = stepping.Planted ? stepping.Anchor : stepping.Foot.position;
+            stepping.Planted = false;
+            stepping.PivotTime = PivotDuration;
+            stepping.PivotHold = 0f;
+        }
+
+        private float PredictedReach(Leg leg, Vector3 velocity, float yawRate)
+        {
+            Vector3 hip = leg.Thigh.position;
+            Vector3 aroundRoot = hip - hips.position;
+            Vector3 turn = Quaternion.AngleAxis(yawRate * .045f, Vector3.up) * aroundRoot - aroundRoot;
+            float current = Vector3.Distance(leg.Anchor, hip);
+            float lookAhead = Vector3.Distance(leg.Anchor, hip + turn + velocity * .045f);
+            return Mathf.Max(current, lookAhead) / Reach(leg);
         }
 
         private void Settle(Leg leg)
@@ -176,8 +236,8 @@ namespace DontFeedTheBeast.Player
             return planar - Vector3.ClampMagnitude(planar, reach);
         }
 
-        private void Step(Leg leg, float previousPhase, float phase, bool supporting,
-            Vector3 velocity, float frequency, float dt)
+        private void Step(Leg leg, Leg other, float previousPhase, float phase, bool supporting,
+            bool turning, Vector3 velocity, float frequency, float dt)
         {
             phase = Mathf.Repeat(phase, 1f);
             bool contact = phase < stanceShare || velocity.sqrMagnitude < .0144f;
@@ -201,11 +261,39 @@ namespace DontFeedTheBeast.Player
                 return;
             }
 
+            leg.PivotHold = Mathf.Max(0f, leg.PivotHold - dt);
+            if (turning && leg.PivotTime > 0f)
+            {
+                leg.PivotTime = Mathf.Max(0f, leg.PivotTime - dt);
+                float progress = 1f - leg.PivotTime / PivotDuration;
+                Vector3 destination = rest + Vector3.ClampMagnitude(velocity * .045f, .18f);
+                if (TryGround(destination, out Vector3 ground))
+                    destination = WithinGroundReach(leg, ground, .075f);
+                leg.Anchor = Vector3.Lerp(leg.SwingStart, destination, Mathf.SmoothStep(0f, 1f, progress))
+                    + Vector3.up * (.075f * Mathf.Sin(Mathf.PI * progress));
+                leg.AnchorRotation = footRotation;
+                if (leg.PivotTime <= 0f)
+                {
+                    leg.Planted = true;
+                    leg.PivotHold = .065f;
+                }
+                ApplyLeg(leg, dt);
+                return;
+            }
+
+            if (turning && (other.PivotTime > 0f || leg.PivotHold > 0f))
+            {
+                ApplyLeg(leg, dt);
+                return;
+            }
+
             if (contact)
             {
                 if (!leg.Planted || phase < Mathf.Repeat(previousPhase, 1f))
                 {
-                    leg.Anchor = TryGround(placement, out Vector3 ground) ? ground : leg.Foot.position;
+                    leg.Anchor = TryGround(placement, out Vector3 ground)
+                        ? turning ? WithinGroundReach(leg, ground, .08f) : ground
+                        : leg.Foot.position;
                     leg.AnchorRotation = footRotation;
                     leg.Planted = true;
                 }
@@ -229,10 +317,40 @@ namespace DontFeedTheBeast.Player
                 leg.AnchorRotation = footRotation;
             }
 
+            ApplyLeg(leg, dt);
+        }
+
+        private void ApplyLeg(Leg leg, float dt)
+        {
             leg.Blend = Mathf.MoveTowards(leg.Blend, 1f, 15f * dt);
             Quaternion original = leg.Foot.rotation;
-            leg.ReachLimited = Solve(leg, Vector3.Lerp(leg.Foot.position, leg.Anchor, leg.Blend));
+            Vector3 desired = Vector3.Lerp(leg.Foot.position, leg.Anchor, leg.Blend);
+            if (EnablePivotSteps && leg.Planted &&
+                Vector3.Distance(desired, leg.Thigh.position) > Reach(leg) * .994f)
+            {
+                // If a fast input outruns the handoff, retain the floor plane.
+                // The measured XZ displacement still includes the reach correction.
+                Vector3 reachable = WithinGroundReach(leg, desired, .008f);
+                leg.ReachLimited = (reachable - desired).sqrMagnitude > .000001f;
+                desired = reachable;
+            }
+            leg.ReachLimited |= Solve(leg, desired);
             leg.Foot.rotation = Quaternion.Slerp(original, leg.AnchorRotation, leg.Blend);
+        }
+
+        private static float Reach(Leg leg) =>
+            Vector3.Distance(leg.Thigh.position, leg.Shin.position) + Vector3.Distance(leg.Shin.position, leg.Foot.position);
+
+        private static Vector3 WithinGroundReach(Leg leg, Vector3 point, float margin)
+        {
+            Vector3 hip = leg.Thigh.position;
+            float radius = Reach(leg) - margin;
+            float y = point.y - hip.y;
+            float planarReach = Mathf.Sqrt(Mathf.Max(0f, radius * radius - y * y));
+            Vector3 horizontal = Vector3.ProjectOnPlane(point - hip, Vector3.up);
+            Vector3 result = hip + Vector3.ClampMagnitude(horizontal, planarReach);
+            result.y = point.y;
+            return result;
         }
 
         private bool TryGround(Vector3 ankle, out Vector3 ground)

@@ -24,8 +24,10 @@ namespace DontFeedTheBeast.Tests
                 var setWeight = visual.GetType().GetMethod("SetWeight");
                 var uniform = instance.GetComponentsInChildren<SkinnedMeshRenderer>()
                     .Single(renderer => renderer.name == "Chef Uniform");
+                var renderers = instance.GetComponentsInChildren<SkinnedMeshRenderer>();
                 float previousWidth = 0f;
-                foreach (float kg in new[] { 10f, 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f, 2200f, 5000f })
+                float? standingHeight = null;
+                foreach (float kg in new[] { 10f, 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f, 2200f, 5000f, 1000000f })
                 {
                     setWeight.Invoke(visual, new object[] { kg - .01f });
                     uniform.BakeMesh(baked);
@@ -39,6 +41,20 @@ namespace DontFeedTheBeast.Tests
                     Assert.That(float.IsFinite(atCheckpoint.x), Is.True, $"{kg} kg width");
                     Assert.That(atCheckpoint.x, Is.GreaterThan(previousWidth), $"{kg} kg width");
                     previousWidth = atCheckpoint.x;
+
+                    float bottom = float.PositiveInfinity, top = float.NegativeInfinity;
+                    foreach (var renderer in renderers)
+                    {
+                        renderer.BakeMesh(baked);
+                        foreach (Vector3 vertex in baked.vertices)
+                        {
+                            float height = renderer.transform.TransformPoint(vertex).y;
+                            bottom = Mathf.Min(bottom, height);
+                            top = Mathf.Max(top, height);
+                        }
+                    }
+                    standingHeight ??= top - bottom;
+                    Assert.That(top - bottom, Is.EqualTo(standingHeight.Value).Within(.001f), $"{kg} kg standing height");
                 }
             }
             finally
