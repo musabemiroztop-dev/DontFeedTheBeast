@@ -7,6 +7,7 @@ from summarize_gait import contact_windows, window_metrics, summarize
 
 
 def sample(t, *, state="Walk", transition="0", contact="1",
+           controller_grounded="1", floor_hit="1",
            root_x=None, root_z=0.0, sole_x=None, sole_z=0.0):
     return {
         "real_time_s": str(t),
@@ -14,8 +15,8 @@ def sample(t, *, state="Walk", transition="0", contact="1",
         "anim_state": state,
         "anim_transition": transition,
         "contact": contact,
-        "controller_grounded": "1",
-        "floor_hit": "1",
+        "controller_grounded": controller_grounded,
+        "floor_hit": floor_hit,
         "root_x": str(t if root_x is None else root_x),
         "root_z": str(root_z),
         "sole_x": str(t if sole_x is None else sole_x),
