@@ -1,4 +1,8 @@
-"""Summarize consecutive recorded boot contacts, independently by phase and foot."""
+"""Summarize validated stance windows from recorded Gameplay gait samples.
+
+A stance window contains only stable Walk samples marked as floor contact. Gaps are
+measured from real-time timestamps, not the GameClock delta stored on each frame.
+"""
 import argparse
 import csv
 import math
@@ -6,38 +10,64 @@ import statistics
 from collections import defaultdict
 from pathlib import Path
 
+MAX_SAMPLE_GAP_S = 0.05
+MIN_WINDOW_SAMPLES = 3
+
 
 def planar_distance(a, b):
     return math.hypot(float(a["sole_x"]) - float(b["sole_x"]),
                       float(a["sole_z"]) - float(b["sole_z"]))
 
 
-def contacts(rows):
+def is_stable_contact(row):
+    return (row["phase"] == "walk"
+            and row["anim_state"] == "Walk"
+            and row["anim_transition"] == "0"
+            and row["contact"] == "1")
+
+
+def contact_windows(rows, max_gap_s=MAX_SAMPLE_GAP_S):
+    """Yield stance windows; invalid animation/contact samples terminate a window."""
+    ordered = sorted(rows, key=lambda row: float(row["real_time_s"]))
     window = []
-    for row in rows:
-        consecutive = not window or float(row["game_time_s"]) - float(window[-1]["game_time_s"]) <= .05
-        if row["contact"] == "0" or not consecutive:
-            if len(window) >= 3:
+    previous_time = None
+    for row in ordered:
+        timestamp = float(row["real_time_s"])
+        valid = is_stable_contact(row)
+        gap = previous_time is not None and timestamp - previous_time > max_gap_s
+        if not valid or gap:
+            if len(window) >= MIN_WINDOW_SAMPLES:
                 yield window
             window = []
-        if row["contact"] == "1":
+        if valid:
             window.append(row)
-    if len(window) >= 3:
+        previous_time = timestamp
+    if len(window) >= MIN_WINDOW_SAMPLES:
         yield window
 
 
-def stride_ratio(window):
+def window_metrics(window):
     first, last = window[0], window[-1]
-    root_x = float(last["root_x"]) - float(first["root_x"])
-    root_z = float(last["root_z"]) - float(first["root_z"])
-    squared_travel = root_x * root_x + root_z * root_z
-    if squared_travel < .04 or any(row["anim_transition"] == "1" or row["anim_state"] != "Walk"
-                                   for row in window):
-        return None
-    sole_x = float(last["sole_x"]) - float(first["sole_x"])
-    sole_z = float(last["sole_z"]) - float(first["sole_z"])
-    # 1 means the local foot stroke canceled all root travel along the walk direction.
-    return 1 - (sole_x * root_x + sole_z * root_z) / squared_travel
+    root_dx = float(last["root_x"]) - float(first["root_x"])
+    root_dz = float(last["root_z"]) - float(first["root_z"])
+    sole_dx = float(last["sole_x"]) - float(first["sole_x"])
+    sole_dz = float(last["sole_z"]) - float(first["sole_z"])
+    distances = [planar_distance(window[0], row) for row in window]
+    real_times = [float(row["real_time_s"]) for row in window]
+    gaps = [b - a for a, b in zip(real_times, real_times[1:])]
+    root_travel = math.hypot(root_dx, root_dz)
+    root_cancel_ratio = None
+    if root_travel >= 0.02:
+        root_cancel_ratio = 1.0 - (sole_dx * root_dx + sole_dz * root_dz) / (root_travel ** 2)
+    return {
+        "max_excursion_m": max(distances),
+        "net_sole_displacement_m": math.hypot(sole_dx, sole_dz),
+        "root_displacement_m": root_travel,
+        "duration_s": real_times[-1] - real_times[0],
+        "max_sample_gap_s": max(gaps, default=0.0),
+        "median_sample_gap_s": statistics.median(gaps) if gaps else 0.0,
+        "root_cancel_ratio": root_cancel_ratio,
+    }
 
 
 def summarize(path):
@@ -45,25 +75,31 @@ def summarize(path):
     with path.open(newline="") as source:
         for row in csv.DictReader(source):
             groups[row["variant"], row["target_kg"], row["phase"], row["foot"]].append(row)
+
     for key, rows in groups.items():
-        windows = list(contacts(rows))
-        slip = [max(planar_distance(window[0], row) for row in window) for window in windows]
-        duration = [float(window[-1]["game_time_s"]) - float(window[0]["game_time_s"])
-                    for window in windows]
+        windows = list(contact_windows(rows))
+        metrics = [window_metrics(window) for window in windows]
         speeds = [float(row["root_speed_mps"]) for row in rows]
-        walk = [row for row in rows if row["anim_state"] == "Walk" and row["anim_transition"] == "0"]
-        clip_speed = [float(row["anim_speed"]) for row in walk]
-        ratios = [ratio for window in windows if key[2] == "walk"
-                  and (ratio := stride_ratio(window)) is not None]
-        yield (*key, len(rows), len(windows),
-               f"{max(slip):.4f}" if slip else "",
-               f"{statistics.median(slip):.4f}" if slip else "",
-               f"{max(duration):.4f}" if duration else "",
-               f"{statistics.median(speeds):.4f}", f"{max(speeds):.4f}",
-               f"{statistics.median(clip_speed):.4f}" if clip_speed else "",
-               f"{max(float(row['game_dt_s']) for row in rows):.5f}",
-               f"{max(float(row['anim_root_delta_m']) for row in rows):.6f}",
-               f"{statistics.median(ratios):.4f}" if ratios else "")
+        walk_rates = [float(row["anim_speed"]) for row in rows
+                      if row["anim_state"] == "Walk" and row["anim_transition"] == "0"]
+        row_times = sorted(float(row["real_time_s"]) for row in rows)
+        all_gaps = [b - a for a, b in zip(row_times, row_times[1:])]
+        ratios = [item["root_cancel_ratio"] for item in metrics
+                  if item["root_cancel_ratio"] is not None]
+        yield (
+            *key, len(rows), len(windows),
+            f"{max((m['max_excursion_m'] for m in metrics), default=0.0):.4f}",
+            f"{statistics.median([m['net_sole_displacement_m'] for m in metrics]):.4f}" if metrics else "",
+            f"{statistics.median([m['root_displacement_m'] for m in metrics]):.4f}" if metrics else "",
+            f"{max((m['duration_s'] for m in metrics), default=0.0):.4f}",
+            f"{max(all_gaps, default=0.0):.5f}",
+            f"{statistics.median(all_gaps):.5f}" if all_gaps else "",
+            f"{max((m['max_sample_gap_s'] for m in metrics), default=0.0):.5f}",
+            f"{statistics.median(speeds):.4f}" if speeds else "",
+            f"{max(speeds, default=0.0):.4f}",
+            f"{statistics.median(walk_rates):.4f}" if walk_rates else "",
+            f"{statistics.median(ratios):.4f}" if ratios else "",
+        )
 
 
 def main():
@@ -72,11 +108,15 @@ def main():
     parser.add_argument("frames", type=Path, nargs="+")
     args = parser.parse_args()
     with args.output.open("w", newline="") as output:
-        writer = csv.writer(output, lineterminator="\n")
-        writer.writerow(("variant", "target_kg", "phase", "foot", "frames", "contact_windows",
-                         "max_slip_m", "median_window_slip_m", "max_contact_seconds",
-                         "median_root_mps", "max_root_mps", "median_walk_multiplier",
-                         "max_game_dt_s", "max_anim_root_delta_m", "median_root_cancel_ratio"))
+        writer = csv.writer(output, lineterminator="\\n")
+        writer.writerow((
+            "variant", "target_kg", "phase", "foot", "frames", "stance_windows",
+            "max_stance_excursion_m", "median_net_sole_displacement_m",
+            "median_root_displacement_m", "max_stance_duration_s",
+            "max_real_sample_gap_s", "median_real_sample_gap_s",
+            "max_stance_sample_gap_s", "median_root_mps", "max_root_mps",
+            "median_walk_multiplier", "median_root_cancel_ratio",
+        ))
         for source in args.frames:
             writer.writerows(summarize(source))
 
