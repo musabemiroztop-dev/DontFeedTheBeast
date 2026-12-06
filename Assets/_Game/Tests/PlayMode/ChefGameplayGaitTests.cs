@@ -58,7 +58,7 @@ namespace DontFeedTheBeast.Tests
             PlayModeAIProfileIsolation.UseFreshDirectory();
             using var csv = string.IsNullOrEmpty(evidence) ? null :
                 new StreamWriter(Path.Combine(evidence, variant + "-frames.csv"));
-            csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,contact");
+            csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact");
             try
             {
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -197,18 +197,24 @@ namespace DontFeedTheBeast.Tests
                                     sole /= soleIndices[i].Length;
                                     var ray = new Ray(sole + Vector3.up, Vector3.down);
                                     float clearance = float.NaN;
+                                    bool floorHit = false;
                                     foreach (var collider in ground)
                                     {
                                         if (collider.Raycast(ray, out var hit, 2f) && hit.normal.y > .9f)
+                                        {
+                                            floorHit = true;
                                             clearance = float.IsNaN(clearance)
                                                 ? lowest - hit.point.y : Mathf.Min(clearance, lowest - hit.point.y);
+                                        }
                                     }
-                                    bool contact = controller.isGrounded && Mathf.Abs(clearance) <= ContactHeight;
+                                    bool controllerGrounded = controller.isGrounded;
+                                    bool contact = controllerGrounded && floorHit &&
+                                                   Mathf.Abs(clearance) <= ContactHeight;
                                     if (walking && speed > .3f && contact)
                                         movingContacts[i]++;
                                     var foot = feet[i].position;
                                     csv?.WriteLine(FormattableString.Invariant(
-                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(contact ? 1 : 0)}"));
+                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)}"));
                                 }
                             }
                         }
