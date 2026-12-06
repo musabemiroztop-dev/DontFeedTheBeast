@@ -101,6 +101,39 @@ namespace DontFeedTheBeast.Editor
             }
         }
 
+        public static void CaptureRevision5GameplayFraming()
+        {
+            EditorSceneManager.OpenScene(ScenePath);
+            var preview = Object.FindFirstObjectByType<ChefWeightVisual>();
+            var camera = Object.FindFirstObjectByType<Camera>();
+            var animator = preview.GetComponent<Animator>();
+            animator.Rebind();
+            animator.Play("Idle", 0, 0f);
+            animator.Update(0f);
+            foreach (var renderer in preview.GetComponentsInChildren<SkinnedMeshRenderer>())
+                renderer.forceMatrixRecalculationPerRender = true;
+
+            // Match the centered Gameplay camera. Arena bounds, HUD and the opening orbit
+            // are outside this isolated preview.
+            camera.orthographic = false;
+            camera.fieldOfView = 54f;
+            camera.nearClipPlane = .15f;
+            camera.farClipPlane = 100f;
+            var rotation = Quaternion.Euler(50f, 45f, 0f);
+            const float distance = 17f;
+            var pivot = preview.transform.position + Vector3.up * 1.05f;
+            camera.transform.SetPositionAndRotation(pivot - rotation * Vector3.forward * distance, rotation);
+            preview.transform.Rotate(0f, 180f, 0f);
+            camera.ResetProjectionMatrix();
+
+            const string output = "Docs/ReviewEvidence/Stage8Chef/Revision5";
+            Directory.CreateDirectory(output);
+            preview.SetWeight(60f);
+            WriteCameraFrame(camera, Path.Combine(output, "unity-game-view.png"), 1600, 900);
+            preview.SetWeight(2000f);
+            WriteCameraFrame(camera, Path.Combine(output, "unity-heavy-framing.png"), 1600, 900);
+        }
+
         private static Material[] CreateMaterials()
         {
             var existing = AssetDatabase.LoadAllAssetsAtPath(MaterialPath).OfType<Material>().ToArray();
@@ -305,9 +338,9 @@ namespace DontFeedTheBeast.Editor
             return bounds;
         }
 
-        private static void WriteCameraFrame(Camera camera, string path)
+        private static void WriteCameraFrame(Camera camera, string path, int width = 1080, int height = 900)
         {
-            var target = new RenderTexture(1080, 900, 24);
+            var target = new RenderTexture(width, height, 24);
             var frame = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
             var active = RenderTexture.active;
             try

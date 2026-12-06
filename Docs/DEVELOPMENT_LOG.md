@@ -177,3 +177,7 @@
 
 - Sürekli görsel kilo deformasyonu, 120–2.000 kg aralığında göğüs, sırt, bel, kalça, kol ve bacakların hacmini birlikte artırıyor. Önlük eteği ve bel bağı yeniden şekillendirildi, beyaz ceket paneli ceketin yüzeyine alındı ve altı altın düğme şekil hedefleri boyunca yüzeye yerleştirildi.
 - Tek rig ve Idle/Walk klipleriyle 60 ve 500 kg hareket kayıtları, beş kilo için hareket kontrolleri ve aynı ölçekli 500/1.000/2.000 kg ön ve yan panoları alındı. Gerçek oyun hızındaki ayak kayması ölçümü ve görsel kabul açık. [Revizyon 4 kanıtları](ReviewEvidence/Stage8Chef/Revision4/README.md) · [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)
+
+## 6 Aralık 2026 · Aşama 8 · Şef Revizyon 5A
+
+- Önlüğün üst yan bağlantısı ağır kilo hedeflerinde bel bağına uyarlandı. 2.000 kg örnek ölçümü 139,73 mm'den 52,79 mm'ye düştü. Kök hızının oyun formülünden alındığı Blender ölçümünde destek ayağı kayması sürdü. Şefin nihai görsel kabulü ve donanım performans doğrulaması açık. [Revizyon 5A kanıtları](ReviewEvidence/Stage8Chef/Revision5/README.md)

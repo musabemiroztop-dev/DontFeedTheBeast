@@ -10,6 +10,46 @@ namespace DontFeedTheBeast.Tests
         private const string ModelPath = "Assets/_Game/Art/Characters/Chef/Chef.fbx";
 
         [Test]
+        public void ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints()
+        {
+            const string prefabPath = "Assets/_Game/Prefabs/Characters/ChefPreview.prefab";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+            Assert.That(prefab, Is.Not.Null);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            var baked = new Mesh();
+            try
+            {
+                var visual = instance.GetComponent("ChefWeightVisual");
+                Assert.That(visual, Is.Not.Null);
+                var setWeight = visual.GetType().GetMethod("SetWeight");
+                var uniform = instance.GetComponentsInChildren<SkinnedMeshRenderer>()
+                    .Single(renderer => renderer.name == "Chef Uniform");
+                float widthAt500 = 0f;
+                foreach (float kg in new[] { 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f })
+                {
+                    setWeight.Invoke(visual, new object[] { kg - .01f });
+                    uniform.BakeMesh(baked);
+                    baked.RecalculateBounds();
+                    Vector3 before = baked.bounds.size;
+                    setWeight.Invoke(visual, new object[] { kg });
+                    uniform.BakeMesh(baked);
+                    baked.RecalculateBounds();
+                    Vector3 atCheckpoint = baked.bounds.size;
+                    Assert.That((before - atCheckpoint).magnitude, Is.LessThan(.001f), $"{kg} kg");
+                    if (kg == 500f)
+                        widthAt500 = atCheckpoint.x;
+                    if (kg == 1000f || kg == 2000f)
+                        Assert.That(atCheckpoint.x, Is.GreaterThan(widthAt500), $"{kg} kg width");
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(baked);
+                Object.DestroyImmediate(instance);
+            }
+        }
+
+        [Test]
         public void ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
