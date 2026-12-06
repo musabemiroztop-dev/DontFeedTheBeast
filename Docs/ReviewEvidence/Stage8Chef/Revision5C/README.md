@@ -37,6 +37,20 @@ Yerel Python harness'inde aynı pencereleme ve metrik fonksiyonları altı senar
 
 ## Tekrar çalıştırma
 
+### Unity Test Runner'da testi bulma
+
+Unity Hub'da PR #30'un `codex/stage8-chef-first-pass` dalının açık olduğu Stage 8 proje klasörünü aç. Bu makinede klasörün adı `DontFeedTheBeast-stage8`. `main` dalındaki `DontFeedTheBeast-shared` projesi bu test dosyasını içermiyor. Terminalde `git branch --show-current` ve `git rev-parse HEAD` ile Unity'ye verdiğin proje klasörünü doğrulayabilirsin.
+
+Unity 6000.3.29f1'de derleme bitince **Window → General → Test Runner → PlayMode** yolunu izle. `DontFeedTheBeast.PlayMode.Tests.dll → DontFeedTheBeast → Tests → ChefGameplayGaitTests` ağacını aç ve `RecordsTheImportedChefOverRealGameplayMovement` testini seç. Önceki arama ve kategori filtreleri sonucu dışlıyorsa filtreleri temizle.
+
+Test, `DontFeedTheBeast.PlayMode.Tests` assembly'sinde yer alır. Assembly `TestAssemblies` bağımlılığına sahiptir ve platform listesi kısıtlanmamıştır. İki Şef test dosyasındaki `UNITY_EDITOR` denetimi bu koşuyu Editor PlayMode'a sınırlar. `AssetDatabase` ile yüklenen Şef prefabı nedeniyle Standalone Player araması bu test için uygun değildir. Assembly'yi yalnız `Editor` platformuna alırsan Test Framework onu EditMode assembly'si olarak sınıflandırır.
+
+`DFTB_CHEF_GAIT_OUTPUT` isteğe bağlı çıktı klasörüdür. Tanımsızsa test çalışır ve Console'a ölçüm sonucu yazar. Tanımlandığında `<varyant>-frames.csv` oluşturulur ve grafik aygıtı varsa kamera görüntüleri de kaydedilir. `DFTB_CHEF_GAIT_VARIANT` tanımsızsa `baseline` seçilir. Diğer geçerli değer `cadence_probe` olur. GUI koşusunda bu değişkenleri Unity'yi başlatan süreçte ayarla. Zaten açık olan Editor, başka bir terminalde sonradan ayarlanan değişkenleri almaz.
+
+**Doğrulama.** `aa938d4` üzerinde kaynak ve assembly değişikliği olmadan Unity 6000.3.29f1 derlemesi başarılı oldu. Komut satırındaki `baseline` koşusu **1/1** geçti. Unity Test Runner penceresinin PlayMode listesinde test görüldü ve **Run Selected** ile `cadence_probe` koşusu da **1/1** geçti. Her iki koşu gerçek Gameplay sahnesini ve ChefPreview prefabını kullandı. 60, 500, 1.000 ve 2.000 kg için 90° dönüş ve yavaşlama doğrulandı. Yeni ham CSV'ler sırasıyla 4.626 ve 3.506 ölçüm satırı içerdi. Bağımsız `controller_grounded` ve `floor_hit` sütunları iki kayıtta mevcut. Arayüz koşusu ayrıca sekiz Gameplay kamera görüntüsü üretti.
+
+### CSV analizi
+
 Python 3 ile:
 
 ```text
