@@ -14,6 +14,8 @@ def sample(t, *, state="Walk", transition="0", contact="1",
         "anim_state": state,
         "anim_transition": transition,
         "contact": contact,
+        "controller_grounded": "1",
+        "floor_hit": "1",
         "root_x": str(t if root_x is None else root_x),
         "root_z": str(root_z),
         "sole_x": str(t if sole_x is None else sole_x),
@@ -30,6 +32,19 @@ class ContactWindowTests(unittest.TestCase):
             sample(0.03),
             sample(0.04),
             sample(0.05, state="Idle"),
+        ]
+        windows = list(contact_windows(rows))
+        self.assertEqual(len(windows), 1)
+        self.assertEqual([row["real_time_s"] for row in windows[0]],
+                         ["0.02", "0.03", "0.04"])
+
+    def test_false_grounded_or_missing_floor_hit_is_not_stance(self):
+        rows = [
+            sample(0.00, controller_grounded="0"),
+            sample(0.01, floor_hit="0"),
+            sample(0.02),
+            sample(0.03),
+            sample(0.04),
         ]
         windows = list(contact_windows(rows))
         self.assertEqual(len(windows), 1)
@@ -72,7 +87,7 @@ class ContactWindowTests(unittest.TestCase):
         from pathlib import Path
 
         fields = ["variant", "target_kg", "phase", "foot", "real_time_s",
-                  "anim_state", "anim_transition", "contact", "root_x", "root_z",
+                  "anim_state", "anim_transition", "contact", "controller_grounded", "floor_hit", "root_x", "root_z",
                   "sole_x", "sole_z", "root_speed_mps", "anim_speed"]
         rows = [
             sample(0.00, state="Idle"), sample(0.01, transition="1"),
