@@ -20,8 +20,7 @@ def planar_distance(a, b):
 
 
 def is_stable_contact(row):
-    return (row["phase"] == "walk"
-            and row["anim_state"] == "Walk"
+    return (row["anim_state"] == "Walk"
             and row["anim_transition"] == "0"
             and row["contact"] == "1")
 
