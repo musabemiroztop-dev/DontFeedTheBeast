@@ -45,3 +45,14 @@ python Docs/ReviewEvidence/Stage8Chef/Revision5B/summarize_gait.py <çıktı.csv
 ```
 
 Unity PlayMode kaydı için Revizyon 5B README'sindeki Unity 6000.3.29f1 test komutu ve izole çıktı dizini kullanılır. Yeni baseline ve kadans karşılaştırması ayrı oturumlarda alınmalıdır.
+
+## Bağımsız temas sinyalleri · yeni PlayMode kaydı
+
+`ChefGameplayGaitTests` CSV çıktısına şu iki ayrı alan eklendi:
+
+- `controller_grounded`: oyuncu `CharacterController.isGrounded` değeri.
+- `floor_hit`: taban işaretinin altından gerçek Floor collider'ına yapılan ışının geçerli, yukarı bakan yüzey kesişimi bulup bulmadığı.
+
+Bir stance örneği artık Walk durumunda, geçiş dışında, `controller_grounded == 1`, `floor_hit == 1` ve birleşik `contact == 1` olduğunda kabul edilir. Eski CSV dosyalarıyla geriye dönük analiz için iki yeni alan yoksa eski kayıt biçimi kabul edilir.
+
+Bu alanlar temas kararının hangi bileşenden geldiğini teşhis etmeye yardım eder; hâlâ gerçek kuvvet/ayak basıncı sensörü değildir. Yeni CSV alınmadan 5B verisine bu alanlar eklenmiş gibi davranılmamalıdır.
