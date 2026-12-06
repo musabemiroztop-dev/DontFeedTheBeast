@@ -185,3 +185,7 @@
 ### Aynı gün · Şef Revizyon 5B
 
 - Rig'li Şef, yalnızca test sırasında gerçek Gameplay oyuncusuna bağlandı. Dört kiloda ayak konumları, oyun zamanlaması ve destek pencereleri kaydedildi. 1,35× kadans düz yürümede kaymayı azalttı, kök hareketi ile adım mesafesi uyuşmazlığı sürdü. Kadans değişikliği test içinde kaldı. EditMode 60/60 ve iki hedefli PlayMode koşusunda ayrı ayrı 3/3 geçti. [Ölçüm ve Gameplay görüntüleri](ReviewEvidence/Stage8Chef/Revision5B/README.md)
+
+### Şef Revizyon 5D
+
+- 5C Unity Gameplay kayıtları iki ayak, dört ağırlık ve hareket fazlarına göre analiz edildi. 1,35× kadans düz yürüyüşte tepe kaymasını yaklaşık %28–30 azalttı, dönüş girişinde dört ağırlıkta da artırdı. Kök ilerlemesi, gövde dönüşü ve yerel adım katkıları ayrı ölçüldü. [Analiz, grafikler ve Revizyon 5E planı](ReviewEvidence/Stage8Chef/Revision5D/README.md)
