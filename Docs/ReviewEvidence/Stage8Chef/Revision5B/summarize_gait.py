@@ -20,8 +20,14 @@ def planar_distance(a, b):
 
 
 def is_stable_contact(row):
+    # Older Revision 5B CSVs have only the combined contact flag. New captures
+    # expose the independent ground-controller and raycast signals as well.
+    controller_grounded = row.get("controller_grounded", "1") == "1"
+    floor_hit = row.get("floor_hit", "1") == "1"
     return (row["anim_state"] == "Walk"
             and row["anim_transition"] == "0"
+            and controller_grounded
+            and floor_hit
             and row["contact"] == "1")
 
 
