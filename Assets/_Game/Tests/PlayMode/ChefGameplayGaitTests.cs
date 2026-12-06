@@ -37,14 +37,27 @@ namespace DontFeedTheBeast.Tests
             ("stop", .8f, Array.Empty<Key>())
         };
 
+        private static readonly (string Name, float Duration, Key[] Keys)[] MatchedPhases =
+        {
+            ("idle", .35f, Array.Empty<Key>()),
+            ("walk", 1.65f, new[] { Key.W }),
+            ("speed_change", .9f, new[] { Key.W }),
+            ("turn_right", .55f, new[] { Key.D }),
+            ("turn_left", .6f, new[] { Key.W }),
+            ("stop", .8f, Array.Empty<Key>())
+        };
+
         [UnityTest]
         public IEnumerator RecordsTheImportedChefOverRealGameplayMovement()
         {
             string evidence = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_OUTPUT");
             string variant = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_VARIANT") ?? "baseline";
-            Assert.That(variant, Is.EqualTo("baseline").Or.EqualTo("cadence_probe"));
+            Assert.That(variant, Is.EqualTo("baseline").Or.EqualTo("cadence_probe")
+                .Or.EqualTo("matched_baseline").Or.EqualTo("settle_ik"));
+            bool matched = variant is "matched_baseline" or "settle_ik";
             bool capture = !string.IsNullOrEmpty(evidence) &&
                            SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
+            bool film = capture && matched && Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_FILM") == "1";
             if (!string.IsNullOrEmpty(evidence))
                 Directory.CreateDirectory(evidence);
             var originalBackground = InputSystem.settings.backgroundBehavior;
@@ -58,14 +71,17 @@ namespace DontFeedTheBeast.Tests
             PlayModeAIProfileIsolation.UseFreshDirectory();
             using var csv = string.IsNullOrEmpty(evidence) ? null :
                 new StreamWriter(Path.Combine(evidence, variant + "-frames.csv"));
-            csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact");
+            csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact,repetition,clip_support,reach_limited");
             try
             {
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode =
                     InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-                foreach (int kg in new[] { 60, 500, 1000, 2000 })
+                int repeats = matched && !film ? 3 : 1;
+                foreach (var trial in Enumerable.Range(1, repeats).SelectMany(repetition =>
+                             new[] { 60, 500, 1000, 2000 }.Select(kg => (kg, repetition))))
                 {
+                    int kg = trial.kg;
                     yield return SceneManager.LoadSceneAsync(GameplayPath, LoadSceneMode.Additive);
                     scene = SceneManager.GetSceneByPath(GameplayPath);
                     var roots = scene.GetRootGameObjects();
@@ -106,6 +122,7 @@ namespace DontFeedTheBeast.Tests
                     float floorHeight = ground.Max(collider => collider.bounds.max.y);
                     chef.transform.localPosition = Vector3.up * (floorHeight - player.transform.position.y);
                     visual.SetWeight(kg);
+                    var footPlacement = variant == "settle_ik" ? chef.AddComponent<ChefFootPlacement>() : null;
                     boots.BakeMesh(baked);
                     baked.GetVertices(vertices);
                     var rest = vertices.Select(point => chef.transform.InverseTransformPoint(
@@ -127,12 +144,15 @@ namespace DontFeedTheBeast.Tests
                     bool sawIdle = false, sawWalk = false;
                     int walk = Animator.StringToHash("Walk");
                     double sampleAt = clock.ElapsedTime;
-                    foreach (var phase in Phases)
+                    int filmFrame = 0;
+                    foreach (var phase in matched ? MatchedPhases : Phases)
                     {
                         movement.SetSpeedScale(phase.Name == "speed_change" ? .65f : 1f);
                         InputState.Change(keyboard, new KeyboardState(phase.Keys), InputUpdateType.Dynamic);
                         double start = clock.ElapsedTime;
+                        double nextFilmFrame = start;
                         float initialYaw = player.transform.eulerAngles.y;
+                        float phaseTurnAngle = 0f;
                         sampler.Sample = SampleFrame;
                         double deadline = Time.realtimeSinceStartupAsDouble + phase.Duration + 5d;
                         while (clock.ElapsedTime - start < phase.Duration)
@@ -140,9 +160,20 @@ namespace DontFeedTheBeast.Tests
                             yield return null;
                             Assert.That(Time.realtimeSinceStartupAsDouble, Is.LessThan(deadline),
                                 $"Gameplay clock stalled in {phase.Name} at {kg} kg.");
+                            if (film && (kg is 60 or 500) && (phase.Name is "walk" or "speed_change" or "turn_right" or "turn_left" or "stop")
+                                && clock.ElapsedTime >= nextFilmFrame)
+                            {
+                                Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-film-{filmFrame++:D3}.png"));
+                                nextFilmFrame += .1d;
+                            }
                         }
                         sampler.Sample = null;
-                        if (capture && phase.Name is "walk" or "turn")
+                        if (phase.Name.StartsWith("turn", StringComparison.Ordinal))
+                        {
+                            Assert.That(phaseTurnAngle, Is.InRange(85f, 95f), $"{phase.Name} at {kg} kg");
+                            turnAngle = Mathf.Max(turnAngle, phaseTurnAngle);
+                        }
+                        if (capture && trial.repetition == 1 && phase.Name is "walk" or "turn" or "turn_right" or "turn_left")
                             Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-{phase.Name}.png"));
 
                         void SampleFrame()
@@ -160,7 +191,8 @@ namespace DontFeedTheBeast.Tests
                             animator.SetBool(walk, speed > .12f);
                             // The probe tests a modest 35% cadence increase. It never changes
                             // the clip, prefab, production locomotion or the player's speed.
-                            animator.speed = variant == "cadence_probe" && speed > .12f ? 1.35f : 1f;
+                            if (!footPlacement)
+                                animator.speed = variant == "cadence_probe" && speed > .12f ? 1.35f : 1f;
                             visual.SetWeight((float)player.Current.WeightKg);
                             sawIdle |= state.IsName("Idle");
                             sawWalk |= walking;
@@ -172,8 +204,9 @@ namespace DontFeedTheBeast.Tests
                             }
                             if (clock.ElapsedTime - start > .4f && phase.Name == "speed_change")
                                 slowedSpeed = Mathf.Max(slowedSpeed, speed);
-                            if (phase.Name == "turn")
-                                turnAngle = Mathf.Max(turnAngle, Mathf.Abs(Mathf.DeltaAngle(initialYaw, player.transform.eulerAngles.y)));
+                            if (phase.Name.StartsWith("turn", StringComparison.Ordinal))
+                                phaseTurnAngle = Mathf.Max(phaseTurnAngle,
+                                    Mathf.Abs(Mathf.DeltaAngle(initialYaw, player.transform.eulerAngles.y)));
                             if (clock.ElapsedTime >= sampleAt)
                             {
                                 sampleAt = clock.ElapsedTime + 1d / 120d;
@@ -213,8 +246,13 @@ namespace DontFeedTheBeast.Tests
                                     if (walking && speed > .3f && contact)
                                         movingContacts[i]++;
                                     var foot = feet[i].position;
+                                    bool leftFoot = feet[i].name == "Foot.L";
+                                    bool support = walking && (footPlacement
+                                        ? footPlacement.HasProceduralSupport(leftFoot)
+                                        : ChefFootPlacement.IsSupportPhase(state.normalizedTime, leftFoot));
+                                    bool limited = footPlacement && (leftFoot ? footPlacement.LeftReachLimited : footPlacement.RightReachLimited);
                                     csv?.WriteLine(FormattableString.Invariant(
-                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)}"));
+                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)},{trial.repetition},{(support ? 1 : 0)},{(limited ? 1 : 0)}"));
                                 }
                             }
                         }
@@ -224,7 +262,6 @@ namespace DontFeedTheBeast.Tests
                     Assert.That(steadyWalkMinimum / testedWalkSpeed, Is.GreaterThan(.93f),
                         "The steady walk must stay clear of arena collisions.");
                     Assert.That(slowedSpeed / testedWalkSpeed, Is.InRange(.59f, .71f));
-                    Assert.That(turnAngle, Is.InRange(85f, 95f));
                     Assert.That(sawIdle && sawWalk, Is.True);
                     Assert.That(movingContacts.Min(), Is.GreaterThan(2));
                     Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), Is.True);

@@ -24,8 +24,8 @@ namespace DontFeedTheBeast.Tests
                 var setWeight = visual.GetType().GetMethod("SetWeight");
                 var uniform = instance.GetComponentsInChildren<SkinnedMeshRenderer>()
                     .Single(renderer => renderer.name == "Chef Uniform");
-                float widthAt500 = 0f;
-                foreach (float kg in new[] { 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f })
+                float previousWidth = 0f;
+                foreach (float kg in new[] { 10f, 20f, 40f, 60f, 80f, 120f, 220f, 320f, 500f, 1000f, 2000f, 2200f, 5000f })
                 {
                     setWeight.Invoke(visual, new object[] { kg - .01f });
                     uniform.BakeMesh(baked);
@@ -36,10 +36,9 @@ namespace DontFeedTheBeast.Tests
                     baked.RecalculateBounds();
                     Vector3 atCheckpoint = baked.bounds.size;
                     Assert.That((before - atCheckpoint).magnitude, Is.LessThan(.001f), $"{kg} kg");
-                    if (kg == 500f)
-                        widthAt500 = atCheckpoint.x;
-                    if (kg == 1000f || kg == 2000f)
-                        Assert.That(atCheckpoint.x, Is.GreaterThan(widthAt500), $"{kg} kg width");
+                    Assert.That(float.IsFinite(atCheckpoint.x), Is.True, $"{kg} kg width");
+                    Assert.That(atCheckpoint.x, Is.GreaterThan(previousWidth), $"{kg} kg width");
+                    previousWidth = atCheckpoint.x;
                 }
             }
             finally

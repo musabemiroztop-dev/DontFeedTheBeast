@@ -189,3 +189,8 @@
 ### Şef Revizyon 5D
 
 - 5C Unity Gameplay kayıtları iki ayak, dört ağırlık ve hareket fazlarına göre analiz edildi. 1,35× kadans düz yürüyüşte tepe kaymasını yaklaşık %28–30 azalttı, dönüş girişinde dört ağırlıkta da artırdı. Kök ilerlemesi, gövde dönüşü ve yerel adım katkıları ayrı ölçüldü. [Analiz, grafikler ve Revizyon 5E planı](ReviewEvidence/Stage8Chef/Revision5D/README.md)
+
+## 7 Aralık 2026 · Aşama 8 · Şef Revizyon 5E
+
+- Şef alt görevi proje sahibine [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) üzerinden devredildi. Mevcut PR dalı 5D commit’inden sürdürüldü.
+- Eşleştirilmiş gerçek Gameplay koşularında dünya ankrajı, hıza bağlı adım ve Generic rig IK ile düz yürüyüş p95’i dört kiloda 0,6 mm veya altına indi. Keskin dönüşte ölçülen destek ayağı yüksekliği üretim bağlantısını engelliyor. [5E ölçümleri ve hareket kayıtları](ReviewEvidence/Stage8Chef/Revision5E/README.md)
