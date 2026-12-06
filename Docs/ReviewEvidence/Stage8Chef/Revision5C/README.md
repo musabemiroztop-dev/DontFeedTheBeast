@@ -12,7 +12,7 @@ Bu klasör, Revizyon 5B'nin gerçek Gameplay kaydını yeniden yorumlamak için 
 
 ## Sentetik doğrulama
 
-Yerel Python harness'inde aynı pencereleme ve metrik fonksiyonları beş senaryoyla kontrol edildi:
+Yerel Python harness'inde aynı pencereleme ve metrik fonksiyonları altı senaryoyla kontrol edildi:
 
 | Senaryo | Sonuç |
 |---|---|
@@ -21,8 +21,9 @@ Yerel Python harness'inde aynı pencereleme ve metrik fonksiyonları beş senary
 | 50 ms üzeri gerçek zaman boşluğu | Geçti |
 | Dönüşte XZ düzleminde kök/taban yer değiştirmesi | Geçti |
 | Üç örnekten kısa temas parçasının reddi | Geçti |
+| Özet CSV'sinde yalnız stance ölçümü ve gerçek zaman aralığı | Geçti |
 
-**Sonuç: 5/5 sentetik test geçti.** Bu sonuç Unity EditMode/PlayMode veya GitHub Actions CI sonucu değildir.
+**Sonuç: 6/6 sentetik test geçti.** Bu sonuç Unity EditMode/PlayMode veya GitHub Actions CI sonucu değildir.
 
 ## Ölçüm sınırları ve sonraki doğrulama
 
