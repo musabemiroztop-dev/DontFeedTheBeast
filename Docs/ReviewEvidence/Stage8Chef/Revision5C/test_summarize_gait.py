@@ -1,5 +1,8 @@
+import sys
 import unittest
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Revision5B"))
 from summarize_gait import contact_windows, window_metrics
 
 
