@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "Revision5B"))
-from summarize_gait import contact_windows, window_metrics
+from summarize_gait import contact_windows, window_metrics, summarize
 
 
 def sample(t, *, state="Walk", transition="0", contact="1",
@@ -65,6 +65,35 @@ class ContactWindowTests(unittest.TestCase):
     def test_short_contact_fragment_is_discarded(self):
         rows = [sample(0.00), sample(0.01)]
         self.assertEqual(list(contact_windows(rows)), [])
+
+    def test_phase_summary_reports_real_time_gaps_and_stance_only(self):
+        import csv
+        import tempfile
+        from pathlib import Path
+
+        fields = ["variant", "target_kg", "phase", "foot", "real_time_s",
+                  "anim_state", "anim_transition", "contact", "root_x", "root_z",
+                  "sole_x", "sole_z", "root_speed_mps", "anim_speed"]
+        rows = [
+            sample(0.00, state="Idle"), sample(0.01, transition="1"),
+            sample(0.02), sample(0.03), sample(0.04),
+            sample(0.10, state="Idle"),
+        ]
+        for row in rows:
+            row.update({"variant": "baseline", "target_kg": "60",
+                        "phase": "walk", "foot": "Foot.L",
+                        "root_speed_mps": "1.0", "anim_speed": "1.0"})
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "frames.csv"
+            with source.open("w", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields)
+                writer.writeheader()
+                writer.writerows(rows)
+            result = list(summarize(source))
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0][5], 1)
+        self.assertAlmostEqual(float(result[0][10]), 0.06, places=5)
+        self.assertEqual(result[0][6], "0.0200")
 
 
 if __name__ == "__main__":
