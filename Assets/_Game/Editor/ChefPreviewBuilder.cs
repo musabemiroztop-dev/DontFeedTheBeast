@@ -134,6 +134,36 @@ namespace DontFeedTheBeast.Editor
             WriteCameraFrame(camera, Path.Combine(output, "unity-heavy-framing.png"), 1600, 900);
         }
 
+        public static void CaptureRevision5FActions()
+        {
+            string output = Environment.GetEnvironmentVariable("DFTB_CHEF_ACTION_FRAMES");
+            if (string.IsNullOrWhiteSpace(output))
+                throw new InvalidOperationException("Set DFTB_CHEF_ACTION_FRAMES to an output directory.");
+            EditorSceneManager.OpenScene(ScenePath);
+            var preview = Object.FindFirstObjectByType<ChefWeightVisual>();
+            var camera = Object.FindFirstObjectByType<Camera>();
+            var animator = preview.GetComponent<Animator>();
+            animator.Rebind();
+            foreach (var renderer in preview.GetComponentsInChildren<SkinnedMeshRenderer>())
+                renderer.forceMatrixRecalculationPerRender = true;
+            foreach (string state in new[] { "Idle", "Walk", "Sprint", "Dodge", "ShoulderBash",
+                         "BellySlam", "Shockwave", "Hit", "Death", "Eat" })
+            {
+                var directory = Path.Combine(output, state);
+                Directory.CreateDirectory(directory);
+                foreach (float weight in new[] { 60f, 2000f })
+                {
+                    preview.SetWeight(weight);
+                    for (int frame = 0; frame < 12; frame++)
+                    {
+                        animator.Play(state, 0, frame / 12f);
+                        animator.Update(0f);
+                        WriteCameraFrame(camera, Path.Combine(directory, $"{weight:F0}-{frame:D2}.png"), 440, 400);
+                    }
+                }
+            }
+        }
+
         private static Material[] CreateMaterials()
         {
             var existing = AssetDatabase.LoadAllAssetsAtPath(MaterialPath).OfType<Material>().ToArray();

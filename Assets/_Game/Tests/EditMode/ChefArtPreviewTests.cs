@@ -110,16 +110,21 @@ namespace DontFeedTheBeast.Tests
                         Assert.That(thigh, Is.Not.Empty);
                         float thighWidth = thigh.Max(vertex => vertex.x) - thigh.Min(vertex => vertex.x);
                         body.BakeMesh(mesh);
-                        mesh.RecalculateBounds();
+                        // The imported mesh's local Z is vertical in Unity.
+                        // Compare the actual torso width and depth in the prefab's world axes.
+                        var bodyPoints = mesh.vertices.Select(body.transform.TransformPoint).ToArray();
+                        var torsoBounds = new Bounds(bodyPoints[0], Vector3.zero);
+                        foreach (Vector3 point in bodyPoints)
+                            torsoBounds.Encapsulate(point);
                         if (kg == 500f)
                         {
-                            torsoAt500 = mesh.bounds;
+                            torsoAt500 = torsoBounds;
                             thighAt500 = thighWidth;
                         }
                         else
                         {
-                            Assert.That(mesh.bounds.size.x, Is.GreaterThan(torsoAt500.size.x * 1.20f));
-                            Assert.That(mesh.bounds.size.z, Is.GreaterThan(torsoAt500.size.z * 1.20f));
+                            Assert.That(torsoBounds.size.x, Is.GreaterThan(torsoAt500.size.x * 1.20f));
+                            Assert.That(torsoBounds.size.z, Is.GreaterThan(torsoAt500.size.z * 1.20f));
                             Assert.That(thighWidth, Is.GreaterThan(thighAt500 * 1.12f));
                         }
                     }
