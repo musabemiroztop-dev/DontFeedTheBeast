@@ -45,6 +45,8 @@ Kamera PNG okuması çıkarılınca `pivot_baseline` ve `pivot_ik` 12'şer rotay
 
 [Eşleştirilmiş pencere ölçümleri](recovery-gait-windows.csv) · [Faz ve tekrar desteği](recovery-pivot-support.csv) · [Temel ham veri](recovery-pivot_baseline-frames.csv.gz) · [Aday ham veri](recovery-pivot_ik-frames.csv.gz)
 
+Aktif pivotun karşı ayak ankrajı kısa Animator Idle geçişinde de korununca artırılan PlayMode kontrolü 12/12 rotada geçti. Düz yürüyüş p95/tepe, 60/500/1.000/2.000 kg için sırasıyla 0,01/0,01, 0,80/2,92, 0,11/0,24 ve 0,07/0,25 mm. Tam duruşta 0 mm. Dönüş ve ters yön fazlarında 30 mm destek yüksekliği aşılmadı ve taranan pivot karelerinde karşı destek kaybı yoktu. Yatay dönüş kayması hâlâ kabulü engelliyor. En belirgin örnek 1.000 kg sola dönüşte 412,6 mm. Ham kayıtta bu pencerede ayak kemeri erişim düzeltmesi boyunca yana sürükleniyor. Sprint ve sprint duruşunda destek yüksekliği sırasıyla 113,4 ve 65,9 mm'ye ulaştı. [Güçlendirilmiş kontrolün ham verisi](handoff-pivot_ik-frames.csv.gz) · [Ayak kayması özeti](handoff-gait-windows.csv) · [Faz bazlı temas](handoff-support.csv)
+
 Rafine adayın 387 yeni Gameplay pozunda 2.000 kg önlük eteğinde örneklenen ceket/pantolon çakışması görülmedi. 60 kg'da 25 pantolon kesişimi kaydedildi. Kol–karın ve taban–zemin bulguları ayrıca CSV'de bulunuyor. [IK poz taraması](pivot-cloth.csv)
 
 Kalıcı Gameplay bağlantısı, teknik kabulden sonra yapılacak. Bu aşamada sahne düzenlemesi veya üretim performans sonucu yok.

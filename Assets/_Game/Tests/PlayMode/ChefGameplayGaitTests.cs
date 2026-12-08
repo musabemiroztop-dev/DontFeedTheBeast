@@ -59,13 +59,16 @@ namespace DontFeedTheBeast.Tests
             ("quick_right", .17f, new[] { Key.D }),
             ("quick_left", .3f, new[] { Key.A }),
             ("quick_right_again", .3f, new[] { Key.D }),
-            ("stop", .8f, Array.Empty<Key>())
+            ("stop", .8f, Array.Empty<Key>()),
+            ("sprint", .42f, new[] { Key.D, Key.LeftShift }),
+            ("sprint_stop", .8f, Array.Empty<Key>())
         };
 
         [UnityTest]
         public IEnumerator RecordsTheImportedChefOverRealGameplayMovement()
         {
             string evidence = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_OUTPUT");
+            string poseOutput = Environment.GetEnvironmentVariable("DFTB_CHEF_POSE_OUTPUT");
             string variant = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_VARIANT") ?? "baseline";
             Assert.That(variant, Is.EqualTo("baseline").Or.EqualTo("cadence_probe")
                 .Or.EqualTo("matched_baseline").Or.EqualTo("settle_ik")
@@ -73,6 +76,7 @@ namespace DontFeedTheBeast.Tests
             bool pivotRoute = variant is "pivot_baseline" or "pivot_ik";
             bool matched = pivotRoute || variant is "matched_baseline" or "settle_ik";
             bool capture = !string.IsNullOrEmpty(evidence) &&
+                           Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_RENDER") != "0" &&
                            SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
             bool film = capture && matched && Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_FILM") == "1";
             if (!string.IsNullOrEmpty(evidence))
@@ -95,6 +99,7 @@ namespace DontFeedTheBeast.Tests
                 InputSystem.settings.editorInputBehaviorInPlayMode =
                     InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 int repeats = matched && !film ? 3 : 1;
+                var pivotViolations = new List<string>();
                 foreach (var trial in Enumerable.Range(1, repeats).SelectMany(repetition =>
                              new[] { 60, 500, 1000, 2000 }.Select(kg => (kg, repetition))))
                 {
@@ -163,6 +168,11 @@ namespace DontFeedTheBeast.Tests
                     var movingContacts = new int[2];
                     bool sawIdle = false, sawWalk = false;
                     int walk = Animator.StringToHash("Walk");
+                    int sprint = Animator.StringToHash(ChefPlayerAnimation.Sprint);
+                    bool hasSprint = animator.parameters.Any(parameter => parameter.nameHash == sprint);
+                    using var poseCapture = trial.repetition != 1 || string.IsNullOrEmpty(poseOutput) ? null :
+                        new ChefPoseCapture(Path.Combine(poseOutput, $"{variant}-{kg}.chefpose"), chef);
+                    double nextPose = 0d;
                     double sampleAt = clock.ElapsedTime;
                     int filmFrame = 0;
                     foreach (var phase in pivotRoute ? PivotPhases : matched ? MatchedPhases : Phases)
@@ -175,6 +185,8 @@ namespace DontFeedTheBeast.Tests
                         float phaseTurnAngle = 0f;
                         float highestSupport = 0f;
                         int supportSamples = 0;
+                        int unsupportedPivotFrames = 0;
+                        bool sprintObserved = false;
                         bool turns = phase.Name.StartsWith("turn", StringComparison.Ordinal) ||
                                      phase.Name == "quick_right";
                         bool reverses = phase.Name.StartsWith("reverse", StringComparison.Ordinal) ||
@@ -201,11 +213,16 @@ namespace DontFeedTheBeast.Tests
                             turnAngle = Mathf.Max(turnAngle, phaseTurnAngle);
                             if (variant == "pivot_ik")
                             {
-                                Assert.That(supportSamples, Is.GreaterThan(3), $"{phase.Name} supported samples at {kg} kg");
-                                Assert.That(highestSupport, Is.LessThanOrEqualTo(.03f),
-                                    $"{phase.Name}: support foot height at {kg} kg, repeat {trial.repetition}");
+                                if (supportSamples <= 3)
+                                    pivotViolations.Add($"{phase.Name} at {kg} kg, repeat {trial.repetition}: only {supportSamples} grounded support samples");
+                                if (highestSupport > .03f)
+                                    pivotViolations.Add($"{phase.Name} at {kg} kg, repeat {trial.repetition}: {highestSupport * 1000f:F1} mm");
+                                if (unsupportedPivotFrames > 0)
+                                    pivotViolations.Add($"{phase.Name} at {kg} kg, repeat {trial.repetition}: {unsupportedPivotFrames} pivot samples without a grounded opposite foot");
                             }
                         }
+                        if (phase.Name == "sprint")
+                            Assert.That(sprintObserved, Is.True, $"{kg} kg sprint input");
                         if (capture && trial.repetition == 1 && (phase.Name == "walk" || turns || reverses))
                             Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-{phase.Name}.png"));
 
@@ -219,9 +236,14 @@ namespace DontFeedTheBeast.Tests
                             float speed = planar.magnitude / dt;
                             previous = root;
                             var state = animator.GetCurrentAnimatorStateInfo(0);
-                            bool walking = state.shortNameHash == walk;
+                            bool running = state.shortNameHash == sprint;
+                            bool walking = state.shortNameHash == walk || running;
                             float animationRate = animator.speed * state.speed * state.speedMultiplier;
                             animator.SetBool(walk, speed > .12f);
+                            bool sprinting = player.LastActivity == PlayerActivity.Sprinting;
+                            sprintObserved |= sprinting;
+                            if (hasSprint)
+                                animator.SetBool(sprint, sprinting);
                             // The probe tests a modest 35% cadence increase. It never changes
                             // the clip, prefab, production locomotion or the player's speed.
                             if (!footPlacement)
@@ -245,8 +267,16 @@ namespace DontFeedTheBeast.Tests
                                 sampleAt = clock.ElapsedTime + 1d / 120d;
                                 RecordFeet();
                             }
+                            if (poseCapture != null && clock.ElapsedTime >= nextPose)
+                            {
+                                poseCapture.Record(phase.Name, (float)player.Current.WeightKg,
+                                    clock.ElapsedTime, floorHeight);
+                                nextPose = clock.ElapsedTime + .075d;
+                            }
                             void RecordFeet()
                             {
+                                bool pivotInProgress = false;
+                                bool groundedSupport = false;
                                 double timestamp = Time.realtimeSinceStartupAsDouble;
                                 boots.BakeMesh(baked);
                                 baked.GetVertices(vertices);
@@ -280,19 +310,26 @@ namespace DontFeedTheBeast.Tests
                                         movingContacts[i]++;
                                     var foot = feet[i].position;
                                     bool leftFoot = feet[i].name == "Foot.L";
-                                    bool support = walking && (footPlacement
+                                    bool support = variant == "pivot_ik"
                                         ? footPlacement.HasProceduralSupport(leftFoot)
-                                        : ChefFootPlacement.IsSupportPhase(state.normalizedTime, leftFoot));
+                                        : walking && (footPlacement
+                                            ? footPlacement.HasProceduralSupport(leftFoot)
+                                            : ChefFootPlacement.IsSupportPhase(state.normalizedTime, leftFoot));
                                     bool limited = footPlacement && (leftFoot ? footPlacement.LeftReachLimited : footPlacement.RightReachLimited);
                                     bool pivotSwing = footPlacement && footPlacement.IsPivotSwing(leftFoot);
+                                    pivotInProgress |= pivotSwing;
+                                    groundedSupport |= !pivotSwing && support && controllerGrounded && floorHit &&
+                                                       Mathf.Abs(clearance) <= .03f;
                                     if (support && controllerGrounded && floorHit)
                                     {
                                         supportSamples++;
                                         highestSupport = Mathf.Max(highestSupport, clearance);
                                     }
                                     csv?.WriteLine(FormattableString.Invariant(
-                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)},{trial.repetition},{(support ? 1 : 0)},{(limited ? 1 : 0)},{(pivotSwing ? 1 : 0)}"));
+                                        $"{variant},{kg},{player.Current.WeightKg:F5},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{Time.deltaTime:F6},{dt:F6},{root.x:F5},{root.y:F5},{root.z:F5},{player.transform.eulerAngles.y:F4},{speed:F5},{(running ? "Sprint" : walking ? "Walk" : "Idle")},{state.normalizedTime:F5},{(animator.IsInTransition(0) ? 1 : 0)},{animationRate:F5},{animator.deltaPosition.magnitude:F6},{feet[i].name},{foot.x:F5},{foot.y:F5},{foot.z:F5},{sole.x:F5},{sole.y:F5},{sole.z:F5},{clearance:F5},{(controllerGrounded ? 1 : 0)},{(floorHit ? 1 : 0)},{(contact ? 1 : 0)},{trial.repetition},{(support ? 1 : 0)},{(limited ? 1 : 0)},{(pivotSwing ? 1 : 0)}"));
                                 }
+                                if (pivotInProgress && !groundedSupport)
+                                    unsupportedPivotFrames++;
                             }
                         }
                     }
@@ -306,6 +343,7 @@ namespace DontFeedTheBeast.Tests
                     Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), Is.True);
                     yield return SceneManager.UnloadSceneAsync(scene);
                 }
+                Assert.That(pivotViolations, Is.Empty, string.Join("\n", pivotViolations));
             }
             finally
             {
