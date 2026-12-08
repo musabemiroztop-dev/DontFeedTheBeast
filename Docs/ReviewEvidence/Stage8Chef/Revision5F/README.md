@@ -49,6 +49,22 @@ Aktif pivotun karşı ayak ankrajı kısa Animator Idle geçişinde de korununca
 
 Rafine adayın 387 yeni Gameplay pozunda 2.000 kg önlük eteğinde örneklenen ceket/pantolon çakışması görülmedi. 60 kg'da 25 pantolon kesişimi kaydedildi. Kol–karın ve taban–zemin bulguları ayrıca CSV'de bulunuyor. [IK poz taraması](pivot-cloth.csv)
 
+### Dönüşte kalça telafisi denemesi
+
+Dönüşte görsel kalçanın yatay telafisini 140 mm'den 240 mm'ye çıkaran aday aynı dört ağırlıkta üçer D3D11 rotası tamamladı. Destek yüksekliği kontrolü geçti ve düz yürüyüş tepe kayması 2,92 mm'den 1,15 mm'ye indi. 1.000 kg sola dönüş tepe kayması 412,59 mm'den 387,33 mm'ye inerken 2.000 kg sola dönüşte 191,28 mm'den 376,88 mm'ye çıktı. 60 kg sprintten boşta duruşa geçişin iki ayağı kapsayan tepe yer değiştirmesi 435,04 mm'den 557,62 mm'ye çıktı. Bu karışık sonuç nedeniyle 240 mm adayını üretim dalına almadık.
+
+[Mevcut çözüm ve sprint pencereleri](handoff-gait-windows-with-sprint.csv) · [240 mm adayının ölçüm özeti](pelvis-probe-gait-windows.csv) · [Adayın faz bazlı yer teması](pelvis-probe-support.csv) · [Adayın ham verisi](pelvis-probe-frames.csv.gz)
+
+`sprint_stop_blend` her iki ayağın geçiş hareketini içerir. Bu pencerenin yatay yer değiştirmesi ile `summarize_pivots.py` çıktısındaki yalnızca destek ayağına ait taban yüksekliği farklı ölçümlerdir.
+
+### Sprintte destek düzlemi denemesi
+
+Mevcut dönüş düzeltmesini sprintte de etkinleştiren ayrı aday 12 rotanın tamamında dönüş kontrolünü geçti. Sprintte destek tabanı 113,41 mm yüksekliğe çıkmak yerine düzlemde kaldı. Bunun karşılığında sprintin yatay tepe kayması 91,56 mm'den 330,57 mm'ye yükseldi. Sprint sonrası duruşta destek tabanı tepe yüksekliği 65,91 mm'den 58,04 mm'ye indi, ancak iki ayağın ölçüldüğü geçiş penceresinin tepe yer değiştirmesi 449,47 mm'den 553,34 mm'ye çıktı. Aday dalda tutulmadı.
+
+[Sprint adayı ölçüm özeti](sprint-guard-gait-windows.csv) · [Faz bazlı destek](sprint-guard-support.csv) · [Ham kare verisi](sprint-guard-frames.csv.gz)
+
+Destek ayağını zemin düzlemine zorlamak erişim sorunu çözülmeden kaymayı yatay eksene taşıdı. Sonraki teknik adım, kökün ölçülen hareketinden basışın ne zaman erişim dışına çıkacağını hesaplayıp diğer ayağın gerçekten zemine basmasıyla desteği daha erken devretmek. Sprintten çıkışta bu devir tamamlanırken Animator geçişinden bağımsız olarak tabanı kontrol etmek gerekiyor.
+
 Kalıcı Gameplay bağlantısı, teknik kabulden sonra yapılacak. Bu aşamada sahne düzenlemesi veya üretim performans sonucu yok.
 
 ## Windows x64

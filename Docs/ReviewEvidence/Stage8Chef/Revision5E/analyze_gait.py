@@ -22,6 +22,10 @@ def classify(row, elapsed):
         if row["anim_transition"] == "1":
             return "walk_idle_blend"
         return "stop_walk" if row["anim_state"] == "Walk" else "stopped_idle"
+    if phase == "sprint_stop":
+        if row["anim_transition"] == "1":
+            return "sprint_stop_blend"
+        return "sprint_stopped_idle" if row["anim_state"] == "Idle" else "sprint_stop_moving"
     if phase == "walk":
         return "acceleration" if elapsed < .35 else "steady_walk"
     if phase == "speed_change":
@@ -77,8 +81,9 @@ def analyze(path):
             cycle = float(row["anim_phase"]) % 1
             authored_support = (cycle < .5) == (row["foot"] == "Foot.L")
             support = row["clip_support"] == "1" if variant not in ("matched_baseline", "baseline") else authored_support
-            eligible = label in ("walk_idle_blend", "stopped_idle") or (
-                row["anim_state"] == "Walk" and not transition and support)
+            eligible = label in ("walk_idle_blend", "stopped_idle", "sprint_stop_blend",
+                                 "sprint_stopped_idle") or (
+                row["anim_state"] in ("Walk", "Sprint") and not transition and support)
             grounded = row["controller_grounded"] == "1" and row["floor_hit"] == "1"
             values = stats[group]
             if not eligible or not grounded:

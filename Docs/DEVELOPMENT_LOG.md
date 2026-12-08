@@ -199,3 +199,10 @@
 
 - İş, Issue #27 üzerinden `f2fe567` WIP aktarımından sürdürüldü. Sabit boy için üst `WeightBulk` düzeltildi. Sekiz Unity eylem klibi kaydedildi. İkinci poz taramasında kliplerin en derin taban penetrasyonu 273,28 mm'den 8,09 mm'ye indi.
 - Dört kiloda Gameplay düz yürüyüşü, hız değişimi, dönüş, 180° yön değişimi, sprint ve duruş ölçüldü. 5E'nin milimetre düzeyindeki performansı, 30 mm dönüş sınırı ve gerçek karşı ayak desteği birlikte kabul ölçütü olarak tutuldu. Kumaş taramasındaki açık kesişimler kalıcı sahne entegrasyonunu bekletiyor. [Ölçümler, testler ve görseller](ReviewEvidence/Stage8Chef/Revision5F/README.md)
+
+### 9 Aralık 2026 · Şef Revizyon 5F devamı
+
+- 520 yeni klip örneğinde ölüm ve omuz atışındaki önlük kesişimleri giderildi. Poz zamanları kaynak klip süresiyle kaydedildi. Kol–karın kesişimleri ayrı açık madde. Hedefli PlayMode 5/5.
+- Aktif pivot sırasında karşı ayağın dünya ankrajı kısa Idle geçişinde korundu. 12 rotada 30 mm dönüş yüksekliği ve karşı ayak desteği doğrulandı. Düz yürüyüş tepe kayması 2,92 mm ölçüldü. Yatay dönüş kayması ve sprint destek yüksekliği nedeniyle kalıcı Gameplay entegrasyonu bekliyor. [5F kanıtları](ReviewEvidence/Stage8Chef/Revision5F/README.md)
+- Ayrı 240 mm yatay kalça telafisi denemesi 12 rotayı tamamladı. 1.000 kg sola dönüşte iyileşme görülürken 2.000 kg sola dönüşte ve 60 kg sprint duruş geçişinde yer değiştirme arttı. Deneme üretim dalına alınmadı.
+- Dönüşteki zemin düzlemi düzeltmesi sprintte de denendi. Taban yükselmesi giderildi, ancak sprint yatay tepe kayması 91,56 mm'den 330,57 mm'ye çıktı. Deneme korunmadı. Sonraki düzeltmede destek devrinin zamanlaması ve gerçek taban teması birlikte doğrulanmalı.
