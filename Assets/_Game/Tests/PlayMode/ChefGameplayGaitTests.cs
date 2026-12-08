@@ -198,7 +198,7 @@ namespace DontFeedTheBeast.Tests
                             yield return null;
                             Assert.That(Time.realtimeSinceStartupAsDouble, Is.LessThan(deadline),
                                 $"Gameplay clock stalled in {phase.Name} at {kg} kg.");
-                            if (film && (kg is 60 or 500) && (phase.Name is "walk" or "speed_change" or "turn_right" or "turn_left" or "stop")
+                            if (film && (kg is 60 or 2000) && (phase.Name is "walk" or "speed_change" or "turn_right" or "turn_left" or "stop" or "sprint" or "sprint_stop")
                                 && clock.ElapsedTime >= nextFilmFrame)
                             {
                                 Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-film-{filmFrame++:D3}.png"));
@@ -223,7 +223,7 @@ namespace DontFeedTheBeast.Tests
                         }
                         if (phase.Name == "sprint")
                             Assert.That(sprintObserved, Is.True, $"{kg} kg sprint input");
-                        if (capture && trial.repetition == 1 && (phase.Name == "walk" || turns || reverses))
+                        if (capture && trial.repetition == 1 && (phase.Name is "walk" or "sprint" or "sprint_stop" || turns || reverses))
                             Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-{phase.Name}.png"));
 
                         void SampleFrame()

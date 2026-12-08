@@ -17,6 +17,9 @@ namespace DontFeedTheBeast.Player
         private (SkinnedMeshRenderer Renderer, int Index)[] swayTargets;
         private Animator animator;
         private Transform rigRoot;
+        private Transform leftUpperArm, leftForearm, rightUpperArm, rightForearm;
+        private Quaternion leftArmPose, rightArmPose;
+        private bool hasLocomotionArmPose;
         private Vector3 rigRestPosition;
         private float weightGain;
         private float weightBulk;
@@ -30,6 +33,16 @@ namespace DontFeedTheBeast.Player
             rigRoot = transform.Find("ChefRig");
             if (rigRoot)
                 rigRestPosition = rigRoot.localPosition;
+            foreach (var bone in GetComponentsInChildren<Transform>(true))
+            {
+                switch (bone.name)
+                {
+                    case "UpperArm.L": leftUpperArm = bone; break;
+                    case "Forearm.L": leftForearm = bone; break;
+                    case "UpperArm.R": rightUpperArm = bone; break;
+                    case "Forearm.R": rightForearm = bone; break;
+                }
+            }
             var targets = new List<(SkinnedMeshRenderer, int)>();
             foreach (var renderer in renderers)
             {
@@ -50,22 +63,61 @@ namespace DontFeedTheBeast.Player
             var current = animator.GetCurrentAnimatorStateInfo(0);
             float pulse = SwayPulse(current);
             float clearance = SoleClearance(current);
+            float armClearance = ArmClearance(current);
             if (animator.IsInTransition(0))
             {
                 float blend = animator.GetAnimatorTransitionInfo(0).normalizedTime;
                 var next = animator.GetNextAnimatorStateInfo(0);
                 pulse = Mathf.Lerp(pulse, SwayPulse(next), blend);
                 clearance = Mathf.Lerp(clearance, SoleClearance(next), blend);
+                armClearance = Mathf.Lerp(armClearance, ArmClearance(next), blend);
             }
 
             ApplySway(Mathf.Clamp01(weightGain * weightGain * (1f + .18f * weightBulk) * pulse));
             if (rigRoot)
                 rigRoot.localPosition = rigRestPosition - Vector3.up * clearance;
+            if (armClearance > 0f && animator.isActiveAndEnabled && animator.speed > 0f
+                && leftUpperArm && rightUpperArm)
+            {
+                if (Time.timeScale == 0f && hasLocomotionArmPose)
+                {
+                    // Animator can resample its uncorrected bones during pause.
+                    leftUpperArm.localRotation = leftArmPose;
+                    rightUpperArm.localRotation = rightArmPose;
+                }
+                else if (Time.deltaTime > 0f)
+                {
+                    float amount = armClearance * Mathf.Lerp(.23f, .47f, weightBulk);
+                    OpenArm(leftUpperArm, leftForearm, amount);
+                    OpenArm(rightUpperArm, rightForearm, amount);
+                    leftArmPose = leftUpperArm.localRotation;
+                    rightArmPose = rightUpperArm.localRotation;
+                    hasLocomotionArmPose = true;
+                }
+            }
+            else
+            {
+                hasLocomotionArmPose = false;
+            }
+        }
+
+        private static float ArmClearance(AnimatorStateInfo state) =>
+            state.IsName("Walk") || state.IsName("Sprint") ? 1f : 0f;
+
+        private void OpenArm(Transform upper, Transform elbow, float amount)
+        {
+            if (!upper || !elbow)
+                return;
+            Vector3 outward = transform.right * Mathf.Sign(Vector3.Dot(upper.position - transform.position, transform.right));
+            Vector3 authored = (elbow.position - upper.position).normalized;
+            Vector3 adjusted = (authored + outward * amount).normalized;
+            upper.rotation = Quaternion.FromToRotation(authored, adjusted) * upper.rotation;
         }
 
         private void OnDisable()
         {
             ApplySway(0f);
+            hasLocomotionArmPose = false;
             if (rigRoot)
                 rigRoot.localPosition = rigRestPosition;
         }

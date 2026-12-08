@@ -206,3 +206,8 @@
 - Aktif pivot sırasında karşı ayağın dünya ankrajı kısa Idle geçişinde korundu. 12 rotada 30 mm dönüş yüksekliği ve karşı ayak desteği doğrulandı. Düz yürüyüş tepe kayması 2,92 mm ölçüldü. Yatay dönüş kayması ve sprint destek yüksekliği nedeniyle kalıcı Gameplay entegrasyonu bekliyor. [5F kanıtları](ReviewEvidence/Stage8Chef/Revision5F/README.md)
 - Ayrı 240 mm yatay kalça telafisi denemesi 12 rotayı tamamladı. 1.000 kg sola dönüşte iyileşme görülürken 2.000 kg sola dönüşte ve 60 kg sprint duruş geçişinde yer değiştirme arttı. Deneme üretim dalına alınmadı.
 - Dönüşteki zemin düzlemi düzeltmesi sprintte de denendi. Taban yükselmesi giderildi, ancak sprint yatay tepe kayması 91,56 mm'den 330,57 mm'ye çıktı. Deneme korunmadı. Sonraki düzeltmede destek devrinin zamanlaması ve gerçek taban teması birlikte doğrulanmalı.
+
+## 9 Aralık 2026 · Aşama 8 · Şef Revizyon 5G
+
+- Dört kiloda üçer tekrarla, üç farklı öngörülü destek devri adayı ölçüldü. Adayların hepsi en az bir dönüş veya fiziksel destek kontrolünde başarısız oldu. 5F IK kodu korundu.
+- Walk ve Sprint için sınırlı kol açısı düzeltmesi eklendi. 60 kg kol–karın kesişimi kamera okuması kapalı taramada önceki 89/94'ten 31/103'e geriledi. 60 kg önlük–pantolon kesişimi ve ağır formlardaki kol–karın kesişimleri sürüyor. Kamera okuması kapalı 12 rotanın dönüş testi geçti. Kalıcı Gameplay bağlantısı ve Windows performans kabulü açık. [5G ölçümleri, oynanış kaydı ve testler](ReviewEvidence/Stage8Chef/Revision5G/README.md)

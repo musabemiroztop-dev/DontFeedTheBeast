@@ -88,6 +88,38 @@ namespace DontFeedTheBeast.Tests
         }
 
         [UnityTest]
+        public IEnumerator LocomotionArmClearanceKeepsThePoseStableWhilePaused()
+        {
+            var chef = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath));
+            var animator = chef.GetComponent<Animator>();
+            var shoulder = chef.GetComponentsInChildren<Transform>()
+                .Single(bone => bone.name == "UpperArm.L");
+            float previousTimeScale = Time.timeScale;
+            try
+            {
+                Time.timeScale = 1f;
+                chef.GetComponent<ChefWeightVisual>().SetWeight(2000f);
+                yield return null;
+                animator.SetBool("Walk", true);
+                animator.Play("Base Layer.Walk", 0, .3f);
+                yield return null;
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), Is.True);
+
+                Time.timeScale = 0f;
+                yield return null;
+                Quaternion paused = shoulder.rotation;
+                for (int frame = 0; frame < 4; frame++)
+                    yield return null;
+                Assert.That(Quaternion.Angle(paused, shoulder.rotation), Is.LessThan(.1f));
+            }
+            finally
+            {
+                Time.timeScale = previousTimeScale;
+                Object.Destroy(chef);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator GameplayEventsDriveActionsAndDeathHasPriority()
         {
             const string path = "Assets/_Game/Scenes/Gameplay.unity";
