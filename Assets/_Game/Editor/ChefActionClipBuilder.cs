@@ -229,6 +229,8 @@ namespace DontFeedTheBeast.Editor
                         (bone.localPosition + bone.parent.InverseTransformVector(root.TransformVector(pose.HipOffset)))[index]);
             }
             clip.EnsureQuaternionContinuity();
+            if (!loop)
+                GroundActionSoles(clip, root.gameObject, AnimationUtility.CalculateTransformPath(bones["Hips"], root));
             var settings = AnimationUtility.GetAnimationClipSettings(clip);
             settings.loopTime = loop;
             AnimationUtility.SetAnimationClipSettings(clip, settings);
@@ -236,6 +238,58 @@ namespace DontFeedTheBeast.Editor
             var state = GetState(stateMachine, name) ?? stateMachine.AddState(name);
             state.motion = clip;
             return state;
+        }
+
+        private static void GroundActionSoles(AnimationClip clip, GameObject model, string hipPath)
+        {
+            // Derive only the vertical hip correction from the actual deformed
+            // boots. Keep the player root, clip duration and authored rotations.
+            GameObject instance = UnityEngine.Object.Instantiate(model);
+            var baked = new Mesh();
+            try
+            {
+                var hip = instance.transform.Find(hipPath);
+                var boots = instance.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                    .Single(renderer => renderer.name == "Chef Trousers & Boots");
+                var visual = instance.AddComponent<ChefWeightVisual>();
+                var weights = new[] { 60f, 500f, 1000f, 2000f };
+                int frames = Mathf.CeilToInt(clip.length * clip.frameRate);
+                var samples = new Vector3[frames + 1];
+                float length = clip.length;
+                for (int frame = 0; frame <= frames; frame++)
+                {
+                    float time = length * frame / frames;
+                    clip.SampleAnimation(instance, time);
+                    float minimum = 0f;
+                    foreach (float weight in weights)
+                    {
+                        visual.SetWeight(weight);
+                        boots.BakeMesh(baked);
+                        foreach (Vector3 vertex in baked.vertices)
+                            minimum = Mathf.Min(minimum, boots.transform.TransformPoint(vertex).y);
+                    }
+                    samples[frame] = hip.localPosition + hip.parent.InverseTransformVector(Vector3.up * -minimum);
+                }
+                for (int axis = 0; axis < 3; axis++)
+                {
+                    var keys = new Keyframe[samples.Length];
+                    for (int frame = 0; frame < samples.Length; frame++)
+                        keys[frame] = new Keyframe(length * frame / frames, samples[frame][axis]);
+                    var curve = new AnimationCurve(keys);
+                    for (int frame = 0; frame < keys.Length; frame++)
+                    {
+                        AnimationUtility.SetKeyLeftTangentMode(curve, frame, AnimationUtility.TangentMode.Linear);
+                        AnimationUtility.SetKeyRightTangentMode(curve, frame, AnimationUtility.TangentMode.Linear);
+                    }
+                    var binding = EditorCurveBinding.FloatCurve(hipPath, typeof(Transform), $"m_LocalPosition.{"xyz"[axis]}");
+                    AnimationUtility.SetEditorCurve(clip, binding, curve);
+                }
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(baked);
+                UnityEngine.Object.DestroyImmediate(instance);
+            }
         }
 
         private static void AddCurves(AnimationClip clip, string path, string property, int components,

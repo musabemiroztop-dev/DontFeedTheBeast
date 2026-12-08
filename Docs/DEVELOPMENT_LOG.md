@@ -194,3 +194,8 @@
 
 - Şef alt görevi proje sahibine [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) üzerinden devredildi. Mevcut PR dalı 5D commit’inden sürdürüldü.
 - Eşleştirilmiş gerçek Gameplay koşularında dünya ankrajı, hıza bağlı adım ve Generic rig IK ile düz yürüyüş p95’i dört kiloda 0,6 mm veya altına indi. Keskin dönüşte ölçülen destek ayağı yüksekliği üretim bağlantısını engelliyor. [5E ölçümleri ve hareket kayıtları](ReviewEvidence/Stage8Chef/Revision5E/README.md)
+
+## 8 Aralık 2026 · Aşama 8 · Şef Revizyon 5F
+
+- İş, Issue #27 üzerinden `f2fe567` WIP aktarımından sürdürüldü. Sabit boy için üst `WeightBulk` düzeltildi. Sekiz Unity eylem klibi kaydedildi. İkinci poz taramasında kliplerin en derin taban penetrasyonu 273,28 mm'den 8,09 mm'ye indi.
+- Dört kiloda Gameplay düz yürüyüşü, hız değişimi, dönüş, 180° yön değişimi, sprint ve duruş ölçüldü. 5E'nin milimetre düzeyindeki performansı, 30 mm dönüş sınırı ve gerçek karşı ayak desteği birlikte kabul ölçütü olarak tutuldu. Kumaş taramasındaki açık kesişimler kalıcı sahne entegrasyonunu bekletiyor. [Ölçümler, testler ve görseller](ReviewEvidence/Stage8Chef/Revision5F/README.md)

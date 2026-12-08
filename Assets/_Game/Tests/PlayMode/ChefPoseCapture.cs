@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Unity.Collections;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -40,7 +42,12 @@ namespace DontFeedTheBeast.Tests
             foreach (var skin in renderers)
             {
                 writer.Write(skin.name);
-                skin.sharedMesh.GetVertices(vertices);
+                using var data = MeshUtility.AcquireReadOnlyMeshData(skin.sharedMesh);
+                using var positions = new NativeArray<Vector3>(data[0].vertexCount, Allocator.Temp);
+                data[0].GetVertices(positions);
+                vertices.Clear();
+                foreach (Vector3 vertex in positions)
+                    vertices.Add(vertex);
                 writer.Write(vertices.Count);
                 WriteVertices(skin);
             }
