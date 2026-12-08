@@ -66,8 +66,9 @@ namespace DontFeedTheBeast.Tests
                             yield return null;
                             var current = animator.GetCurrentAnimatorStateInfo(0);
                             Assert.That(current.fullPathHash, Is.EqualTo(hash), state);
-                            Assert.That(current.length, Is.Positive, state);
-                            capture?.Record(state, kg, normalizedTime * current.length, 0f);
+                            var clip = animator.GetCurrentAnimatorClipInfo(0).Single().clip;
+                            Assert.That(float.IsFinite(clip.length) && clip.length > 0f, Is.True, state);
+                            capture?.Record(state, kg, normalizedTime * clip.length, 0f);
                             boots.BakeMesh(mesh);
                             mesh.GetVertices(vertices);
                             float clearance = vertices.Min(vertex => boots.transform.TransformPoint(vertex).y);

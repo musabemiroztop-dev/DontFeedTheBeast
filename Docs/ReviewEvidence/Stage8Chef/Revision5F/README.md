@@ -20,6 +20,8 @@ Yeni Unity pozları bake edilip Blender yüzeylerine nötr koordinatlarla eşlen
 
 Klip üreticisi son denemede dört kilonun bake edilen tabanlarından düşey kalça telafisi üretti. 520 yeni örnekte en derin taban penetrasyonu 273,28 mm'den 8,09 mm'ye indi. Kök hareketi ve kemik rotasyonları aynı kaldı. Ölümde 7, omuz atışında 3 etek–ceket kesişimi ve kol–karın bulguları sürüyor. EditMode 60/60, taban düzeltmesi sonrası hedefli PlayMode 5/5, .NET Release 82/82, Python 7/7. [Yeni pose taraması](grounded-action-cloth.csv)
 
+9 Aralık klip iterasyonunda ölüm ve omuz atışının gövde eğimleri azaltıldı. Son 520 örnekte önlük eteği ve ceket, pantolon veya diz bölgeleri arasında çakışma saptanmadı. En derin taban penetrasyonu 8,09 mm'de kaldı. Kol–karın çakışmaları bu taramada devam etti. Örnek zamanları sabitlenen Animator durumunun süresi yerine kaynak klip süresinden alındı ve 520 zaman damgasının tamamı sonlu. Hedefli PlayMode 5/5 geçti. [Son klip taraması](action-cloth-pose-adjustment.csv)
+
 ## Pivot ölçümleri
 
 1.000 kg yön değiştirme kaydında kök hızı sıfıra yaklaşırken `Settle`, salınımdaki ayağı erken yere basmış duruma alıyordu. Aktif salınım artık inişini bitiriyor. Yeni pivotu gerçek taban yüksekliğiyle destek doğrulandıktan sonra başlatma, ulaşılabilir temas hedefi ve yalnız dönüş çevresine uygulanan destek düzlemi sınırları kullanılıyor. Hareket, rotalar ve pozlar kaydedilmiş Gameplay sahnesinde test prefabı ile üretildi. Sahne dosyası değişmedi.
@@ -36,6 +38,12 @@ WIP dönüş tepesinde 86,2 mm destek yüksekliği ölçüldü. İlk iniş düze
 [60 kg yürüyüş](pivot_ik-60-walk.png) · [2.000 kg sola dönüş](pivot_ik-2000-turn_left.png) · [2.000 kg ters yön](pivot_ik-2000-reverse_back.png)
 
 [5E ve rafine 5F düz yürüyüş karşılaştırması](refined-gait-comparison.png)
+
+### Kamera kaydı olmadan eşleştirilen takip koşusu
+
+Kamera PNG okuması çıkarılınca `pivot_baseline` ve `pivot_ik` 12'şer rotayı tamamladı. Düz yürüyüş p95/tepe 60 kg'da 0,01/0,01 mm, 500 kg'da 0,59/0,82 mm, 1.000 kg'da 0,13/0,24 mm ve 2.000 kg'da 0,42/0,54 mm. Tam durmuş Idle tepe 0,01 mm'ydi. Bu koşunun eski kontrolü yalnız Animator'ın Walk veya Sprint olarak raporlandığı kareleri sayıyordu. Ham eşleştirmede 500 kg ters dönüş sırasında Animator Idle geçişindeyken karşı ayağın 30 mm'yi aştığı 10 pivot örneği bulundu. Dolayısıyla bu XML başarısı gerçek karşı ayak desteği için yeterli kabul sayılmadı.
+
+[Eşleştirilmiş pencere ölçümleri](recovery-gait-windows.csv) · [Faz ve tekrar desteği](recovery-pivot-support.csv) · [Temel ham veri](recovery-pivot_baseline-frames.csv.gz) · [Aday ham veri](recovery-pivot_ik-frames.csv.gz)
 
 Rafine adayın 387 yeni Gameplay pozunda 2.000 kg önlük eteğinde örneklenen ceket/pantolon çakışması görülmedi. 60 kg'da 25 pantolon kesişimi kaydedildi. Kol–karın ve taban–zemin bulguları ayrıca CSV'de bulunuyor. [IK poz taraması](pivot-cloth.csv)
 
