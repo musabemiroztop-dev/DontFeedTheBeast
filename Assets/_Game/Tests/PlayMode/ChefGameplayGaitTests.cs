@@ -79,6 +79,8 @@ namespace DontFeedTheBeast.Tests
                            Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_RENDER") != "0" &&
                            SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null;
             bool film = capture && matched && Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_FILM") == "1";
+            capture &= SystemInfo.supportsAsyncGPUReadback;
+            film &= capture;
             if (!string.IsNullOrEmpty(evidence))
                 Directory.CreateDirectory(evidence);
             var originalBackground = InputSystem.settings.backgroundBehavior;
@@ -87,6 +89,7 @@ namespace DontFeedTheBeast.Tests
             Scene scene = default;
             var baked = new Mesh();
             var vertices = new List<Vector3>();
+            var images = new List<(string Path, byte[] Pixels)>();
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Assert.That(prefab, Is.Not.Null);
             PlayModeAIProfileIsolation.UseFreshDirectory();
@@ -206,7 +209,7 @@ namespace DontFeedTheBeast.Tests
                             if (film && (kg is 60 or 2000) && (phase.Name is "walk" or "speed_change" or "turn_right" or "turn_left" or "stop" or "sprint" or "sprint_stop")
                                 && clock.ElapsedTime >= nextFilmFrame)
                             {
-                                Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-film-{filmFrame++:D3}.png"));
+                                Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-film-{filmFrame++:D3}.png"), images);
                                 nextFilmFrame += .1d;
                             }
                         }
@@ -229,7 +232,7 @@ namespace DontFeedTheBeast.Tests
                         if (phase.Name == "sprint")
                             Assert.That(sprintObserved, Is.True, $"{kg} kg sprint input");
                         if (capture && trial.repetition == 1 && (phase.Name is "walk" or "sprint" or "sprint_stop" || turns || reverses))
-                            Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-{phase.Name}.png"));
+                            Capture(camera, Path.Combine(evidence, $"{variant}-{kg}-{phase.Name}.png"), images);
 
                         void SampleFrame()
                         {
@@ -366,6 +369,13 @@ namespace DontFeedTheBeast.Tests
                     Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), Is.True);
                     yield return SceneManager.UnloadSceneAsync(scene);
                 }
+                if (capture)
+                {
+                    AsyncGPUReadback.WaitAllRequests();
+                    foreach (var (path, pixels) in images)
+                        File.WriteAllBytes(path, ImageConversion.EncodeArrayToPNG(pixels,
+                            UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm, CaptureWidth, CaptureHeight));
+                }
                 Assert.That(pivotViolations, Is.Empty, string.Join("\n", pivotViolations));
             }
             finally
@@ -379,24 +389,33 @@ namespace DontFeedTheBeast.Tests
             }
         }
 
-        private static void Capture(Camera camera, string path)
+        private const int CaptureWidth = 640;
+        private const int CaptureHeight = 360;
+
+        private static void Capture(Camera camera, string path, List<(string Path, byte[] Pixels)> images)
         {
-            var target = new RenderTexture(1280, 720, 24);
-            var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
-            var active = RenderTexture.active;
+            var target = RenderTexture.GetTemporary(CaptureWidth, CaptureHeight, 24, RenderTextureFormat.ARGB32);
             try
             {
                 var request = new UniversalRenderPipeline.SingleCameraRequest { destination = target };
                 RenderPipeline.SubmitRenderRequest(camera, request);
-                RenderTexture.active = target;
-                pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
-                File.WriteAllBytes(path, pixels.EncodeToPNG());
+                AsyncGPUReadback.Request(target, 0, TextureFormat.RGBA32, requestResult =>
+                {
+                    try
+                    {
+                        if (!requestResult.hasError)
+                            images.Add((path, requestResult.GetData<byte>().ToArray()));
+                    }
+                    finally
+                    {
+                        RenderTexture.ReleaseTemporary(target);
+                    }
+                });
             }
-            finally
+            catch
             {
-                RenderTexture.active = active;
-                Object.Destroy(pixels);
-                Object.Destroy(target);
+                RenderTexture.ReleaseTemporary(target);
+                throw;
             }
         }
     }

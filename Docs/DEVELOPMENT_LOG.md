@@ -221,3 +221,9 @@
 
 - Dört ağırlığın eşleştirilmiş Gameplay rotasında fiziksel erişim bütçesi çıkarıldı. 60 kg sprintin medyan koşulunda 95 ms boyunca gereken kök ilerlemesi 538 mm, en elverişli yatay erişim çapı yaklaşık 516 mm.
 - Güncel girdi ve kök hızına bakan iki adım planlama denemesi, kabul eşiklerini birlikte sağlamadı. 5F IK ve 5G kol düzeltmesi korundu. Ayrı Blender poz tekrarında önlük yan açıklığı 60 kg önlük–pantolon kesişimini 25/104'ten 11/104'e indirdi. Unity'de giydirilmiş üretim düzeltmesi ve performans kabulü açık. [5I ölçümleri](ReviewEvidence/Stage8Chef/Revision5I/README.md)
+
+## Aşama 8 · Şef Revizyon 5J
+
+- Önlük yan açıklığı Blender ve FBX'e yerel Shape Key olarak işlendi. Unity'de 60 kg gerçek Gameplay taramasında 11/104 kesişimli poz kaldı. 520 klip pozunda önlük ile ceket, pantolon veya diz arasında kesişim bulunmadı.
+- Sprint döngüsü ve görsel pelvis dönüşü ayrı koşularda ölçüldü. Sprintte destek kayması düştü, ancak diz pozu ve frenleme kabulü açık. Pelvis denemesi dönüş eşiklerini sağlamadı. Hareket adayları üretime alınmadı.
+- Gameplay kayıt aracı GPU okumasını asenkron yapıyor ve PNG kodlamasını rotadan sonraya erteliyor. Görüntülü rota aynı eşikle geçti. [5J hareket, kıyafet ve test kanıtları](ReviewEvidence/Stage8Chef/Revision5J/README.md)
