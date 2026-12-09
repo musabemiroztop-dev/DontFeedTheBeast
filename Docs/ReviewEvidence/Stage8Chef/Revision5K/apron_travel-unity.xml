@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95,6907896">
+  <test-suite type="TestSuite" id="1105" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95.690790" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1099" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95.683510" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12608" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1100" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95.682122" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1101" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95.681353" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1019" name="ChefGameplayGaitTests" fullname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" classname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95.679592" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1020" name="RecordsTheImportedChefOverRealGameplayMovement" fullname="DontFeedTheBeast.Tests.ChefGameplayGaitTests.RecordsTheImportedChefOverRealGameplayMovement" methodname="RecordsTheImportedChefOverRealGameplayMovement" classname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" runstate="Runnable" seed="1224467222" result="Passed" start-time="2026-12-09 16:17:56Z" end-time="2026-12-09 16:19:32Z" duration="95.667408" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Chef gait pivot_ik 60 kg: walk=5,894, slowed=3,833 m/s, turn=180,0°, moving contacts=316/309, authored frames=0
+Chef gait pivot_ik 500 kg: walk=3,329, slowed=2,163 m/s, turn=180,0°, moving contacts=351/380, authored frames=0
+Chef gait pivot_ik 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=355/349, authored frames=0
+Chef gait pivot_ik 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=364/354, authored frames=0
+Chef gait pivot_ik 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving contacts=321/330, authored frames=0
+Chef gait pivot_ik 500 kg: walk=3,329, slowed=2,163 m/s, turn=180,0°, moving contacts=356/383, authored frames=0
+Chef gait pivot_ik 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=360/361, authored frames=0
+Chef gait pivot_ik 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=375/366, authored frames=0
+Chef gait pivot_ik 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving contacts=328/332, authored frames=0
+Chef gait pivot_ik 500 kg: walk=3,329, slowed=2,163 m/s, turn=180,0°, moving contacts=354/383, authored frames=0
+Chef gait pivot_ik 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=356/352, authored frames=0
+Chef gait pivot_ik 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=372/370, authored frames=0
+Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

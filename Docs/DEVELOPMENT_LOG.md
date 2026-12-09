@@ -227,3 +227,9 @@
 - Önlük yan açıklığı Blender ve FBX'e yerel Shape Key olarak işlendi. Unity'de 60 kg gerçek Gameplay taramasında 11/104 kesişimli poz kaldı. 520 klip pozunda önlük ile ceket, pantolon veya diz arasında kesişim bulunmadı.
 - Sprint döngüsü ve görsel pelvis dönüşü ayrı koşularda ölçüldü. Sprintte destek kayması düştü, ancak diz pozu ve frenleme kabulü açık. Pelvis denemesi dönüş eşiklerini sağlamadı. Hareket adayları üretime alınmadı.
 - Gameplay kayıt aracı GPU okumasını asenkron yapıyor ve PNG kodlamasını rotadan sonraya erteliyor. Görüntülü rota aynı eşikle geçti. [5J hareket, kıyafet ve test kanıtları](ReviewEvidence/Stage8Chef/Revision5J/README.md)
+
+## Aşama 8 · Şef Revizyon 5K
+
+- Özel sprint, frenleme ve 90°/180° dönüş klipleri dört kiloda üçer gerçek Gameplay rotasında ayrı denendi. 60 kg minimum sprint diz açısı 51,4° → 80,1° oldu. Sprintte 60 ve 1.000 kg destek yüksekliği 30 mm'yi aştı. Frenlemede 500 kg çift taban yükselişi 26,8 ms sürdü. Dönüş adayında 60 kg yatay kayması 768,7 mm'ye ulaştı.
+- Yerel önlük karşı biçimi 60 kg kesişimli pozları 11/104'ten 4–5/104'e düşürdü. Geri dönüşte penetrasyon derinleşti. Kilo ve poza duyarlı omuz–dirsek adayı 1.000 ve 2.000 kg'da kol–karın kesişimini azalttı. 500 kg'da 100/104 poz çakıştı.
+- Aday klipler ve kıyafet düzeltmeleri arşivlendi. 5F ayak yerleşimi, 5G kol düzeltmesi, 5J önlük Shape Key'i ve asenkron kamera kaydı teslimde korundu. Kalıcı Gameplay bağlantısı ve Windows Player kabulü açık. [5K rotaları, animasyonlar, BVH taramaları ve test raporları](ReviewEvidence/Stage8Chef/Revision5K/README.md)

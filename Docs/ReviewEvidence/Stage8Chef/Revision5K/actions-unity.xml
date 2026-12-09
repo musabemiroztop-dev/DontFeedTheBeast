@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="4" result="Passed" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:05Z" duration="2,5086215">
+  <test-suite type="TestSuite" id="1105" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:05Z" duration="2.508622" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1099" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:05Z" duration="2.500797" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31096" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1100" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:05Z" duration="2.499809" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1101" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:05Z" duration="2.498729" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1012" name="ChefActionPoseTests" fullname="DontFeedTheBeast.Tests.ChefActionPoseTests" classname="DontFeedTheBeast.Tests.ChefActionPoseTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:05Z" duration="2.496436" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1016" name="GameplayEventsDriveActionsAndDeathHasPriority" fullname="DontFeedTheBeast.Tests.ChefActionPoseTests.GameplayEventsDriveActionsAndDeathHasPriority" methodname="GameplayEventsDriveActionsAndDeathHasPriority" classname="DontFeedTheBeast.Tests.ChefActionPoseTests" runstate="Runnable" seed="433419004" result="Passed" start-time="2026-12-09 16:26:02Z" end-time="2026-12-09 16:26:03Z" duration="0.684369" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1013" name="ImportedApronCorrectionFadesWithPoseAndWeight" fullname="DontFeedTheBeast.Tests.ChefActionPoseTests.ImportedApronCorrectionFadesWithPoseAndWeight" methodname="ImportedApronCorrectionFadesWithPoseAndWeight" classname="DontFeedTheBeast.Tests.ChefActionPoseTests" runstate="Runnable" seed="126217677" result="Passed" start-time="2026-12-09 16:26:03Z" end-time="2026-12-09 16:26:03Z" duration="0.013469" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="LocomotionArmClearanceKeepsThePoseStableWhilePaused" fullname="DontFeedTheBeast.Tests.ChefActionPoseTests.LocomotionArmClearanceKeepsThePoseStableWhilePaused" methodname="LocomotionArmClearanceKeepsThePoseStableWhilePaused" classname="DontFeedTheBeast.Tests.ChefActionPoseTests" runstate="Runnable" seed="1195190981" result="Passed" start-time="2026-12-09 16:26:03Z" end-time="2026-12-09 16:26:03Z" duration="0.002827" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="SamplesEverySavedActionOnTheImportedChef" fullname="DontFeedTheBeast.Tests.ChefActionPoseTests.SamplesEverySavedActionOnTheImportedChef" methodname="SamplesEverySavedActionOnTheImportedChef" classname="DontFeedTheBeast.Tests.ChefActionPoseTests" runstate="Runnable" seed="1701830195" result="Passed" start-time="2026-12-09 16:26:03Z" end-time="2026-12-09 16:26:05Z" duration="1.784564" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
