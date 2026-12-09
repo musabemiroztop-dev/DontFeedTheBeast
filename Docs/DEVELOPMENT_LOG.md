@@ -216,3 +216,8 @@
 
 - Unity Gameplay'de kare başına kök, ayak, IK hedefi ve fiziksel taban teması kaydedildi. 1.000 kg sola dönüşte erişim sorunu önceki sağ dönüşün basışında başlıyor. 2.000 kg sprintte sağ ayağın hedefi, tabanın 30 mm'yi aşmasından 74–79 ms önce erişim dışına çıkıyor.
 - Öngörülü pivot süresi sola dönüşü kısmen iyileştirdi, ancak ağır sprinti kötüleştirdi. Kıyafet adayı 60 kg önlük–pantolon kesişimini artırdı. İki aday üretime alınmadı. Köşe kamera testi, konum örneğini ilgili kare süresiyle karşılaştırıyor. [5H ham kayıtları ve testler](ReviewEvidence/Stage8Chef/Revision5H/README.md)
+
+## Aşama 8 · Şef Revizyon 5I
+
+- Dört ağırlığın eşleştirilmiş Gameplay rotasında fiziksel erişim bütçesi çıkarıldı. 60 kg sprintin medyan koşulunda 95 ms boyunca gereken kök ilerlemesi 538 mm, en elverişli yatay erişim çapı yaklaşık 516 mm.
+- Güncel girdi ve kök hızına bakan iki adım planlama denemesi, kabul eşiklerini birlikte sağlamadı. 5F IK ve 5G kol düzeltmesi korundu. Ayrı Blender poz tekrarında önlük yan açıklığı 60 kg önlük–pantolon kesişimini 25/104'ten 11/104'e indirdi. Unity'de giydirilmiş üretim düzeltmesi ve performans kabulü açık. [5I ölçümleri](ReviewEvidence/Stage8Chef/Revision5I/README.md)

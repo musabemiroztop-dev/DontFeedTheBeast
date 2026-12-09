@@ -1,0 +1,7 @@
+"run","passed","failed","skipped","total","result"
+"baseline","1","0","0","1","Passed"
+"planner","0","1","0","1","Failed(Child)"
+"planner-sprint","1","0","0","1","Passed"
+"edit","60","0","0","60","Passed"
+"play","81","0","2","83","Skipped:Ignored"
+"gallery","0","1","0","1","Failed(Child)"

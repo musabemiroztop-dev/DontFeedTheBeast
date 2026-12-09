@@ -51,7 +51,8 @@ def region_label(name, triangles, index):
     return f"{side}:{area}"
 
 
-def analyze(path, regions, output):
+def analyze(path, regions, output, transform_pose=None,
+            pairs=(("skirt", "pants"), ("forearms", "belly"))):
     with path.open("rb") as file:
         if string(file) != "C5FPOSE1":
             raise ValueError("Unsupported capture")
@@ -75,9 +76,11 @@ def analyze(path, regions, output):
             for name, (size, remap) in mapping.items():
                 xyz = coordinates(file, size)
                 posed[name] = [Vector(xyz[index]) for index in remap]
+            if transform_pose is not None:
+                transform_pose(posed, phase, kg)
             trees = {name: BVHTree.FromPolygons(posed[mesh], triangles, all_triangles=True)
                      for name, (mesh, triangles) in regions.items()}
-            for first_name, obstacle in (("skirt", "pants"), ("forearms", "belly")):
+            for first_name, obstacle in pairs:
                 mesh, triangles = regions[first_name]
                 obstacle_mesh, obstacle_triangles = regions[obstacle]
                 contacts = trees[first_name].overlap(trees[obstacle])

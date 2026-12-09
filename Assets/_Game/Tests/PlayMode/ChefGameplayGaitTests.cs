@@ -94,6 +94,7 @@ namespace DontFeedTheBeast.Tests
                 new StreamWriter(Path.Combine(evidence, variant + "-frames.csv"));
             using var diagnosis = csv != null && Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_DIAG") == "1"
                 ? new StreamWriter(Path.Combine(evidence, "diagnostics.csv")) : null;
+            bool traceAll = Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_DIAG_ALL") == "1";
             diagnosis?.WriteLine("kg,repeat,phase,frame,real_s,game_s,dt_s,root_x,root_y,root_z,velocity_x,velocity_y,velocity_z,yaw_deg,yaw_deg_s,foot,hip_x,hip_y,hip_z,target_x,target_y,target_z,target_distance_m,max_reach_m,margin_m,pivot_remaining_s,gait_estimated_remaining_s,sole_clearance_m,floor_hit,controller_grounded,planted,pivot,anim_state,anim_transition,hip_correction_x,hip_correction_y,hip_correction_z");
             csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact,repetition,clip_support,reach_limited,pivot_swing");
             try
@@ -270,9 +271,9 @@ namespace DontFeedTheBeast.Tests
                             if (turns || reverses)
                                 phaseTurnAngle = Mathf.Max(phaseTurnAngle,
                                     Mathf.Abs(Mathf.DeltaAngle(initialYaw, player.transform.eulerAngles.y)));
-                            bool tracing = diagnosis != null && footPlacement &&
+                            bool tracing = diagnosis != null && footPlacement && (traceAll ||
                                 ((kg == 1000 && phase.Name is "turn_right" or "turn_left" or "reverse_back") ||
-                                 (kg == 2000 && phase.Name is "stop" or "sprint" or "sprint_stop"));
+                                 (kg == 2000 && phase.Name is "stop" or "sprint" or "sprint_stop")));
                             bool sampleGait = clock.ElapsedTime >= sampleAt;
                             if (sampleGait)
                                 sampleAt = clock.ElapsedTime + 1d / 120d;
