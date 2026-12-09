@@ -25,6 +25,38 @@ namespace DontFeedTheBeast.Tests
         private const string PrefabPath = "Assets/_Game/Prefabs/Characters/ChefPreview.prefab";
 
         [UnityTest]
+        public IEnumerator ImportedApronCorrectionFadesWithPoseAndWeight()
+        {
+            var chef = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath));
+            try
+            {
+                var visual = chef.GetComponent<ChefWeightVisual>();
+                var animator = chef.GetComponent<Animator>();
+                var apron = chef.GetComponentsInChildren<SkinnedMeshRenderer>()
+                    .Single(renderer => renderer.name == "Chef Uniform");
+                int shape = apron.sharedMesh.GetBlendShapeIndex("ApronStrideClearance");
+                Assert.That(shape, Is.GreaterThanOrEqualTo(0));
+                yield return null;
+                visual.SetWeight(60f);
+                Assert.That(apron.GetBlendShapeWeight(shape), Is.Zero);
+                animator.SetBool("Walk", true);
+                animator.Play("Base Layer.Walk", 0, .35f);
+                yield return null;
+                Assert.That(apron.GetBlendShapeWeight(shape), Is.EqualTo(100f).Within(.01f));
+                visual.SetWeight(100f);
+                yield return null;
+                Assert.That(apron.GetBlendShapeWeight(shape), Is.EqualTo(50f).Within(.01f));
+                visual.SetWeight(500f);
+                yield return null;
+                Assert.That(apron.GetBlendShapeWeight(shape), Is.Zero);
+            }
+            finally
+            {
+                Object.Destroy(chef);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator SamplesEverySavedActionOnTheImportedChef()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);

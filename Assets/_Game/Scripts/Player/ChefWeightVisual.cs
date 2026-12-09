@@ -15,6 +15,8 @@ namespace DontFeedTheBeast.Player
 
         private SkinnedMeshRenderer[] renderers;
         private (SkinnedMeshRenderer Renderer, int Index)[] swayTargets;
+        private SkinnedMeshRenderer apronRenderer;
+        private int apronShape = -1;
         private Animator animator;
         private Transform rigRoot;
         private Transform leftUpperArm, leftForearm, rightUpperArm, rightForearm;
@@ -46,6 +48,12 @@ namespace DontFeedTheBeast.Player
             var targets = new List<(SkinnedMeshRenderer, int)>();
             foreach (var renderer in renderers)
             {
+                int corrective = renderer.sharedMesh ? renderer.sharedMesh.GetBlendShapeIndex("ApronStrideClearance") : -1;
+                if (corrective >= 0)
+                {
+                    apronRenderer = renderer;
+                    apronShape = corrective;
+                }
                 int index = renderer.sharedMesh != null ? renderer.sharedMesh.GetBlendShapeIndex("WeightSway") : -1;
                 if (index >= 0)
                     targets.Add((renderer, index));
@@ -74,6 +82,8 @@ namespace DontFeedTheBeast.Player
             }
 
             ApplySway(Mathf.Clamp01(weightGain * weightGain * (1f + .18f * weightBulk) * pulse));
+            if (apronRenderer)
+                ApplyShape(apronRenderer, apronShape, armClearance * (1f - Mathf.InverseLerp(60f, 140f, weightKg)));
             if (rigRoot)
                 rigRoot.localPosition = rigRestPosition - Vector3.up * clearance;
             if (armClearance > 0f && animator.isActiveAndEnabled && animator.speed > 0f
@@ -117,6 +127,8 @@ namespace DontFeedTheBeast.Player
         private void OnDisable()
         {
             ApplySway(0f);
+            if (apronRenderer)
+                ApplyShape(apronRenderer, apronShape, 0f);
             hasLocomotionArmPose = false;
             if (rigRoot)
                 rigRoot.localPosition = rigRestPosition;

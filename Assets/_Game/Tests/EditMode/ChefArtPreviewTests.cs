@@ -144,6 +144,8 @@ namespace DontFeedTheBeast.Tests
             var skinned = model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
             Assert.That(skinned.Length, Is.GreaterThanOrEqualTo(3));
             Assert.That(skinned.All(renderer => renderer.bones.Length > 0), Is.True);
+            var uniform = skinned.Single(renderer => renderer.name == "Chef Uniform");
+            Assert.That(uniform.sharedMesh.GetBlendShapeIndex("ApronStrideClearance"), Is.GreaterThanOrEqualTo(0));
             Assert.That(skinned.SelectMany(renderer =>
                 Enumerable.Range(0, renderer.sharedMesh.blendShapeCount)
                     .Select(renderer.sharedMesh.GetBlendShapeName)),
