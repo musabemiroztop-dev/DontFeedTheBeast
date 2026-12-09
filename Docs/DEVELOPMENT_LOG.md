@@ -211,3 +211,8 @@
 
 - Dört kiloda üçer tekrarla, üç farklı öngörülü destek devri adayı ölçüldü. Adayların hepsi en az bir dönüş veya fiziksel destek kontrolünde başarısız oldu. 5F IK kodu korundu.
 - Walk ve Sprint için sınırlı kol açısı düzeltmesi eklendi. 60 kg kol–karın kesişimi kamera okuması kapalı taramada önceki 89/94'ten 31/103'e geriledi. 60 kg önlük–pantolon kesişimi ve ağır formlardaki kol–karın kesişimleri sürüyor. Kamera okuması kapalı 12 rotanın dönüş testi geçti. Kalıcı Gameplay bağlantısı ve Windows performans kabulü açık. [5G ölçümleri, oynanış kaydı ve testler](ReviewEvidence/Stage8Chef/Revision5G/README.md)
+
+## Aşama 8 · Şef Revizyon 5H
+
+- Unity Gameplay'de kare başına kök, ayak, IK hedefi ve fiziksel taban teması kaydedildi. 1.000 kg sola dönüşte erişim sorunu önceki sağ dönüşün basışında başlıyor. 2.000 kg sprintte sağ ayağın hedefi, tabanın 30 mm'yi aşmasından 74–79 ms önce erişim dışına çıkıyor.
+- Öngörülü pivot süresi sola dönüşü kısmen iyileştirdi, ancak ağır sprinti kötüleştirdi. Kıyafet adayı 60 kg önlük–pantolon kesişimini artırdı. İki aday üretime alınmadı. Köşe kamera testi, konum örneğini ilgili kare süresiyle karşılaştırıyor. [5H ham kayıtları ve testler](ReviewEvidence/Stage8Chef/Revision5H/README.md)

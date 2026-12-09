@@ -92,6 +92,9 @@ namespace DontFeedTheBeast.Tests
             PlayModeAIProfileIsolation.UseFreshDirectory();
             using var csv = string.IsNullOrEmpty(evidence) ? null :
                 new StreamWriter(Path.Combine(evidence, variant + "-frames.csv"));
+            using var diagnosis = csv != null && Environment.GetEnvironmentVariable("DFTB_CHEF_GAIT_DIAG") == "1"
+                ? new StreamWriter(Path.Combine(evidence, "diagnostics.csv")) : null;
+            diagnosis?.WriteLine("kg,repeat,phase,frame,real_s,game_s,dt_s,root_x,root_y,root_z,velocity_x,velocity_y,velocity_z,yaw_deg,yaw_deg_s,foot,hip_x,hip_y,hip_z,target_x,target_y,target_z,target_distance_m,max_reach_m,margin_m,pivot_remaining_s,gait_estimated_remaining_s,sole_clearance_m,floor_hit,controller_grounded,planted,pivot,anim_state,anim_transition,hip_correction_x,hip_correction_y,hip_correction_z");
             csv?.WriteLine("variant,target_kg,actual_kg,phase,frame,real_time_s,game_time_s,unity_dt_s,game_dt_s,root_x,root_y,root_z,root_yaw_deg,root_speed_mps,anim_state,anim_phase,anim_transition,anim_speed,anim_root_delta_m,foot,ankle_x,ankle_y,ankle_z,sole_x,sole_y,sole_z,sole_clearance_m,controller_grounded,floor_hit,contact,repetition,clip_support,reach_limited,pivot_swing");
             try
             {
@@ -163,6 +166,7 @@ namespace DontFeedTheBeast.Tests
                         return side.Where(index => rest[index].y <= bottom + .025f).ToArray();
                     }).ToArray();
                     var previous = player.transform.position;
+                    float previousYaw = player.transform.eulerAngles.y;
                     float testedWalkSpeed = 0f, steadyWalkMinimum = float.PositiveInfinity;
                     float slowedSpeed = 0f, turnAngle = 0f;
                     var movingContacts = new int[2];
@@ -232,7 +236,11 @@ namespace DontFeedTheBeast.Tests
                             if (dt <= 0f)
                                 return;
                             var root = player.transform.position;
+                            Vector3 velocity = (root - previous) / dt;
                             var planar = Vector3.ProjectOnPlane(root - previous, Vector3.up);
+                            float yaw = player.transform.eulerAngles.y;
+                            float yawRate = Mathf.DeltaAngle(previousYaw, yaw) / dt;
+                            previousYaw = yaw;
                             float speed = planar.magnitude / dt;
                             previous = root;
                             var state = animator.GetCurrentAnimatorStateInfo(0);
@@ -262,9 +270,14 @@ namespace DontFeedTheBeast.Tests
                             if (turns || reverses)
                                 phaseTurnAngle = Mathf.Max(phaseTurnAngle,
                                     Mathf.Abs(Mathf.DeltaAngle(initialYaw, player.transform.eulerAngles.y)));
-                            if (clock.ElapsedTime >= sampleAt)
-                            {
+                            bool tracing = diagnosis != null && footPlacement &&
+                                ((kg == 1000 && phase.Name is "turn_right" or "turn_left" or "reverse_back") ||
+                                 (kg == 2000 && phase.Name is "stop" or "sprint" or "sprint_stop"));
+                            bool sampleGait = clock.ElapsedTime >= sampleAt;
+                            if (sampleGait)
                                 sampleAt = clock.ElapsedTime + 1d / 120d;
+                            if (sampleGait || tracing)
+                            {
                                 RecordFeet();
                             }
                             if (poseCapture != null && clock.ElapsedTime >= nextPose)
@@ -306,8 +319,6 @@ namespace DontFeedTheBeast.Tests
                                     bool controllerGrounded = controller.isGrounded;
                                     bool contact = controllerGrounded && floorHit &&
                                                    Mathf.Abs(clearance) <= ContactHeight;
-                                    if (walking && speed > .3f && contact)
-                                        movingContacts[i]++;
                                     var foot = feet[i].position;
                                     bool leftFoot = feet[i].name == "Foot.L";
                                     bool support = variant == "pivot_ik"
@@ -317,6 +328,17 @@ namespace DontFeedTheBeast.Tests
                                             : ChefFootPlacement.IsSupportPhase(state.normalizedTime, leftFoot));
                                     bool limited = footPlacement && (leftFoot ? footPlacement.LeftReachLimited : footPlacement.RightReachLimited);
                                     bool pivotSwing = footPlacement && footPlacement.IsPivotSwing(leftFoot);
+                                    if (tracing)
+                                    {
+                                        var pose = footPlacement.ReadGaitDiagnostics(leftFoot);
+                                        float distance = Vector3.Distance(pose.Hip, pose.Target);
+                                        diagnosis.WriteLine(FormattableString.Invariant(
+                                            $"{kg},{trial.repetition},{phase.Name},{Time.frameCount},{timestamp:F6},{clock.ElapsedTime:F6},{dt:F6},{root.x:F6},{root.y:F6},{root.z:F6},{velocity.x:F6},{velocity.y:F6},{velocity.z:F6},{yaw:F5},{yawRate:F4},{feet[i].name},{pose.Hip.x:F6},{pose.Hip.y:F6},{pose.Hip.z:F6},{pose.Target.x:F6},{pose.Target.y:F6},{pose.Target.z:F6},{distance:F6},{pose.Reach:F6},{pose.Reach - distance:F6},{pose.PivotSeconds:F6},{pose.SwingSeconds:F6},{clearance:F6},{(floorHit ? 1 : 0)},{(controllerGrounded ? 1 : 0)},{(support ? 1 : 0)},{(pivotSwing ? 1 : 0)},{(running ? "Sprint" : walking ? "Walk" : "Idle")},{(animator.IsInTransition(0) ? 1 : 0)},{pose.HipCorrection.x:F6},{pose.HipCorrection.y:F6},{pose.HipCorrection.z:F6}"));
+                                    }
+                                    if (!sampleGait)
+                                        continue;
+                                    if (walking && speed > .3f && contact)
+                                        movingContacts[i]++;
                                     pivotInProgress |= pivotSwing;
                                     groundedSupport |= !pivotSwing && support && controllerGrounded && floorHit &&
                                                        Mathf.Abs(clearance) <= .03f;

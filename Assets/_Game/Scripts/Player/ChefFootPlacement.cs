@@ -55,6 +55,20 @@ namespace DontFeedTheBeast.Player
             ? (leftFoot ? left : right).Planted
             : Mathf.Repeat(gaitTime + (leftFoot ? 0f : .5f), 1f) < stanceShare;
 
+#if UNITY_EDITOR
+        public (Vector3 Hip, Vector3 Target, float Reach, float PivotSeconds, float SwingSeconds,
+            Vector3 HipCorrection) ReadGaitDiagnostics(bool leftFoot)
+        {
+            Leg leg = leftFoot ? left : right;
+            float phase = Mathf.Repeat(gaitTime + (leftFoot ? 0f : .5f), 1f);
+            return (leg.Thigh.position, leg.Anchor, Reach(leg) * .994f, leg.PivotTime,
+                leg.Planted ? 0f : (1f - phase) / diagnosticFrequency,
+                hipCounter - Vector3.up * (hipDrop + recoveryHipDrop));
+        }
+
+        private float diagnosticFrequency = 1f;
+#endif
+
         private void OnEnable()
         {
             animator = GetComponent<Animator>();
@@ -192,6 +206,9 @@ namespace DontFeedTheBeast.Player
             float frequency = Mathf.Lerp(1.1f, 2.75f, Mathf.InverseLerp(.2f, 6f, speed));
             stanceShare = Mathf.Lerp(.53f, .31f, Mathf.InverseLerp(3.15f, 5.9f, speed));
             frequency = Mathf.Clamp(Mathf.Max(frequency, speed * stanceShare / SupportedTravel), 1.1f, 3f);
+#if UNITY_EDITOR
+            diagnosticFrequency = frequency;
+#endif
             float previousPhase = gaitTime;
             if (supporting && speed > .12f)
                 gaitTime = Mathf.Repeat(gaitTime + frequency * dt, 1f);
