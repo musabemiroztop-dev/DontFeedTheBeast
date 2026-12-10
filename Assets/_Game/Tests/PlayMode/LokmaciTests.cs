@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using DontFeedTheBeast.AI;
@@ -13,6 +14,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 using Random = System.Random;
@@ -162,11 +165,21 @@ namespace DontFeedTheBeast.Tests
             Assert.That(attempt.Action, Is.EqualTo(action));
             Assert.That(enemy.transform.Find(warningName).gameObject.activeInHierarchy, Is.True);
             double startedAt = clock.ElapsedTime;
+            var animator = VisualAnimator(enemy);
+            string pose = action switch
+            {
+                AttackActions.A1 => "Throw",
+                AttackActions.A2 => "Bomb",
+                _ => "ChargeReady"
+            };
+            yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName(pose), pose);
 
             if (action == AttackActions.A1)
             {
                 Transform shot = enemy.transform.Find("A1 Food Projectile");
                 yield return Until(() => shot.gameObject.activeInHierarchy, "waiting for the projectile");
+                Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Throw"), Is.True);
+                Capture("a1-throw");
                 Vector3 initial = shot.position;
                 yield return Until(() => Vector3.Distance(initial, shot.position) > .15f, "checking projectile motion");
             }
@@ -175,6 +188,7 @@ namespace DontFeedTheBeast.Tests
                 yield return new WaitForSeconds(.9f);
                 Assert.That(enemy.CurrentAttack.HasValue, Is.True);
                 Assert.That(player.Current.Health, Is.EqualTo(health));
+                Capture("a2-bomb");
             }
             if (action == AttackActions.A3)
             {
@@ -183,6 +197,8 @@ namespace DontFeedTheBeast.Tests
                 Vector3 before = enemy.transform.position;
                 yield return Until(() => dash.HitboxActive, "waiting for the active dash hitbox");
                 Assert.That(enemy.transform.position.x, Is.GreaterThan(before.x));
+                yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Charge"), "charge pose");
+                Capture("a3-charge");
             }
 
             yield return Until(() => enemy.LastResolution.HasValue, "waiting for the attack result");
@@ -250,13 +266,17 @@ namespace DontFeedTheBeast.Tests
             long count = enemy.TrainingCount;
             yield return Until(() => enemy.CurrentAttack.HasValue, "waiting for bomb");
             AttackID id = enemy.CurrentAttack.Value.ID;
+            var animator = VisualAnimator(enemy);
+            yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Bomb"), "bomb pose");
             double pausedAt = clock.ElapsedTime;
             clock.Pause();
+            float poseTime = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
             yield return new WaitForSecondsRealtime(.18f);
             Assert.That(clock.ElapsedTime, Is.EqualTo(pausedAt));
             Assert.That(enemy.CurrentAttack.Value.ID, Is.EqualTo(id));
             Assert.That(enemy.transform.Find("A2 Blast Warning").gameObject.activeInHierarchy, Is.True);
             Assert.That(enemy.LastResolution, Is.Null);
+            Assert.That(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, Is.EqualTo(poseTime).Within(.01f));
 
             player.ResetForRun();
             Assert.That(enemy.CurrentAttack, Is.Null);
@@ -298,7 +318,9 @@ namespace DontFeedTheBeast.Tests
             Assert.That(projected.x, Is.InRange(.04f, .96f));
             Assert.That(projected.y, Is.InRange(.04f, .96f));
             Assert.That(projected.z, Is.Positive);
-            Assert.That(original.GetComponentsInChildren<MeshRenderer>().Any(r => r.enabled), Is.True);
+            var animator = VisualAnimator(original);
+            Assert.That(animator.GetComponentInChildren<SkinnedMeshRenderer>().enabled, Is.True);
+            Assert.That(original.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
             yield return Until(() => original.CurrentAttack.HasValue, "waiting for enemy attack before defeat");
             long count = original.TrainingCount;
             var food = Find<FoodSpawnDirector>();
@@ -310,6 +332,9 @@ namespace DontFeedTheBeast.Tests
             Assert.That(food.RunScore, Is.EqualTo(score + 20));
             Assert.That(original.LastResolution.Value.Outcome, Is.EqualTo(AttackOutcome.TechnicalCancel));
             Assert.That(original.TrainingCount, Is.EqualTo(count));
+            Assert.That(animator.transform.parent, Is.EqualTo(director.transform));
+            Assert.That(animator.GetComponentsInChildren<Collider>(), Is.Empty);
+            yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Death"), "death pose");
 
             clock.Pause();
             yield return new WaitForSecondsRealtime(.45f);
@@ -318,6 +343,25 @@ namespace DontFeedTheBeast.Tests
             yield return Until(() => director.Active != null, "waiting for respawn");
             Assert.That(director.Active, Is.Not.SameAs(original));
             Assert.That(director.GetComponentsInChildren<LokmaciEnemy>().Length, Is.EqualTo(1));
+            Assert.That(director.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
+            player.ResetForRun();
+            Assert.That(director.Active, Is.Null);
+            Assert.That(director.GetComponentsInChildren<Animator>(), Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator ImportedModelWalksAndPlaysHitFromGameplayDamage()
+        {
+            PlacePlayer(new Vector3(13f, .06f, -9f));
+            var enemy = Spawn(AttackActions.A1);
+            var animator = VisualAnimator(enemy);
+            Vector3 start = enemy.transform.position;
+            yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), "walk pose");
+            Assert.That(Vector3.Distance(start, enemy.transform.position), Is.GreaterThan(.001f));
+            enemy.ReceiveHit(new AttackHit(1, Vector3.zero, .2f));
+            yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Hit"), "hit pose");
+            yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Idle") ||
+                                    animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), "locomotion after hit");
         }
 
         [UnityTest]
@@ -355,6 +399,36 @@ namespace DontFeedTheBeast.Tests
 
         private T Find<T>() where T : Component => scene.GetRootGameObjects()
             .Select(root => root.GetComponentInChildren<T>()).First(component => component != null);
+
+        private static Animator VisualAnimator(LokmaciEnemy enemy) =>
+            enemy.GetComponentInChildren<LokmaciAnimation>().GetComponent<Animator>();
+
+        private void Capture(string name)
+        {
+            string output = Environment.GetEnvironmentVariable("DFTB_LOKMACI_IMAGES");
+            if (string.IsNullOrEmpty(output))
+                return;
+
+            Directory.CreateDirectory(output);
+            var camera = cameraFollow.GetComponent<Camera>();
+            var target = RenderTexture.GetTemporary(960, 540, 24);
+            var texture = new Texture2D(960, 540, TextureFormat.RGB24, false);
+            var previous = RenderTexture.active;
+            try
+            {
+                RenderPipeline.SubmitRenderRequest(camera,
+                    new UniversalRenderPipeline.SingleCameraRequest { destination = target });
+                RenderTexture.active = target;
+                texture.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+                File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.Destroy(texture);
+            }
+        }
 
         private void SetKeys(params Key[] keys) =>
             InputState.Change(keyboard, new KeyboardState(keys), InputUpdateType.Dynamic);

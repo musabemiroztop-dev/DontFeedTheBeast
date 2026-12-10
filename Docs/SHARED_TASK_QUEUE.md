@@ -27,7 +27,7 @@ Bu dosya iki geliştirici ve onların bağımsız yapay zekâ oturumları için 
 | 08 | 5 · Lokmacı ve A1/A2/A3 | COMPLETED | [#20](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/20) | [#21](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/21) | — | Gameplay entegrasyonu, üç saldırı ve öğrenme sonuçları doğrulandı. |
 | 09 | 6 · AI profilleri ve öğrenme kanıtı | COMPLETED | [#22](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/22) | [#23](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/23), [#24](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/24) | — | [Canlı ve otomatik kabul kanıtı](ReviewEvidence/Stage6/Live/Final/README.md) kaydedildi. |
 | 10 | 7 · Ana menü, pause ve sonuç | COMPLETED | [#25](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/25) | [#26](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/26) | — | [Test ve canlı kabul kanıtı](ReviewEvidence/Stage7/README.md) |
-| 11 | 8 · Animasyon, olay sesleri ve müzik | READY | [#27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) | — | — | Aşama 7 tur akışı ve önceki aşamaların oyun olayları hazır. Başlangıç için proje sahibinin ayrı talimatı beklenir. |
+| 11 | 8 · Animasyon, olay sesleri ve müzik | IN_PROGRESS | [#27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) | [#30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30) | huseyinkocakk | 8A Şef birleşti. [8B Lokmacı teknik kabulü](ReviewEvidence/Stage8B/README.md) tamamlandı. Ses ve müzik sonraki alt aşamalarda. |
 | 12 | 9 · Teslim kontrolü ve yayın | BLOCKED | — | — | — | Aşama 0–8 P0 kabulü ve entegrasyonu bekleniyor |
 
 ## Kapsam, kabul ve testler

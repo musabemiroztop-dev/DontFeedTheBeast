@@ -1,5 +1,9 @@
 # İki kişilik ekip iş akışı
 
+## Ders teslimi için genel yetki
+
+Issue #27 kapsamındaki 8A–8E ve 9A–9G için Hüseyin, aşamaları sırayla yürütür. Rutin sahiplik ve aşama geçişleri ekip içinde koordine edilir. Çakışma ve engelleyici inceleme bulguları giderildikten, teknik kabul ve CI geçtikten sonra ayrı merge onayı gerekmez. GitHub'da PR, test ve katkı geçmişi korunur. Kapsamlı tasarım değişiklikleri ve nihai yayın için ayrı onay gerekir. [Genel yetki](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581548290) · [Merge yetkisi](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581574668)
+
 ## Projeyi ilk kez açma
 
 1. Repo sahibi davet gönderdiğinde kendi GitHub hesabınızla kabul edin. Her üye kendi hesabını ve Git commit kimliğini kullanır.

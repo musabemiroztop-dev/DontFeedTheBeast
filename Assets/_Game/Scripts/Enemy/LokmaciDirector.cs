@@ -26,6 +26,8 @@ namespace DontFeedTheBeast.Enemy
         private readonly DodgeReactionHistory reactions = new DodgeReactionHistory();
         private readonly Random random = new Random();
         private double spawnAt;
+        private LokmaciAnimation deathVisual;
+        private double deathVisualEndsAt;
         private string profileStorageDirectory;
         private AIProfileId activeProfile = AIProfileId.UntrainedPersonal;
 
@@ -95,11 +97,14 @@ namespace DontFeedTheBeast.Enemy
             player.RunReset -= ResetRun;
             player.Died -= OnPlayerDied;
             RemoveActive();
+            RemoveDeathVisual();
             SaveProfile();
         }
 
         private void Update()
         {
+            if (deathVisual != null && clock.ElapsedTime >= deathVisualEndsAt)
+                RemoveDeathVisual();
             if (clock.DeltaTime <= 0f || !player.Current.IsAlive || Active != null || clock.ElapsedTime < spawnAt)
                 return;
 
@@ -109,6 +114,7 @@ namespace DontFeedTheBeast.Enemy
             if ((start - player.transform.position).sqrMagnitude < 16f)
                 start = new Vector3(2f * bounds.center.x - start.x, start.y, 2f * bounds.center.y - start.z);
 
+            RemoveDeathVisual();
             Active = Instantiate(prefab, start, Quaternion.identity, transform).GetComponent<LokmaciEnemy>();
             Active.Initialize(player, clock, bounds, policy, random, reactions);
             Active.Defeated += OnDefeated;
@@ -144,6 +150,12 @@ namespace DontFeedTheBeast.Enemy
                 break;
             }
             spawnAt = clock.ElapsedTime + respawnDelay;
+            deathVisual = Active.Presentation;
+            if (deathVisual != null)
+            {
+                deathVisual.transform.SetParent(transform, true);
+                deathVisualEndsAt = clock.ElapsedTime + LokmaciAnimation.DeathSeconds;
+            }
             RemoveActive();
             SaveProfile();
         }
@@ -151,6 +163,7 @@ namespace DontFeedTheBeast.Enemy
         private void ResetRun()
         {
             RemoveActive();
+            RemoveDeathVisual();
             reactions.Clear();
             spawnAt = clock.ElapsedTime + initialDelay;
             SaveProfile();
@@ -166,6 +179,15 @@ namespace DontFeedTheBeast.Enemy
             previous.AttackResolved -= OnAttackResolved;
             previous.gameObject.SetActive(false);
             Destroy(previous.gameObject);
+        }
+
+        private void RemoveDeathVisual()
+        {
+            if (deathVisual == null)
+                return;
+            deathVisual.gameObject.SetActive(false);
+            Destroy(deathVisual.gameObject);
+            deathVisual = null;
         }
     }
 }
