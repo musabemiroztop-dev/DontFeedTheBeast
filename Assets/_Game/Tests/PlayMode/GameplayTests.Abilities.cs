@@ -23,15 +23,21 @@ namespace DontFeedTheBeast.Tests
             float radius = controller.radius;
             float height = controller.height;
             Vector3 center = controller.center;
-            Transform visual = player.Find("Replaceable Player Visual/Chef Prototype");
+            var visual = player.GetComponentInChildren<ChefWeightVisual>();
             Assert.That(visual, Is.Not.Null);
-            Transform belly = visual.Find("Belly");
-            float previousWidth = 0f;
+            var shirt = visual.GetComponentsInChildren<SkinnedMeshRenderer>()
+                .Single(renderer => renderer.name == "Chef Uniform");
+            int loss = shirt.sharedMesh.GetBlendShapeIndex("WeightLoss");
+            int gain = shirt.sharedMesh.GetBlendShapeIndex("WeightGain");
+            int bulk = shirt.sharedMesh.GetBlendShapeIndex("WeightBulk");
+            float previousMorph = float.NegativeInfinity;
             foreach (double weight in new[] { 16d, 26d, 36d, 60d, 80d, 120d, 220d, 320d, 500d, 1000d, 2000d })
             {
                 SetWeight(weight);
-                Assert.That(belly.localScale.x, Is.GreaterThan(previousWidth), $"{weight} kg");
-                previousWidth = belly.localScale.x;
+                float morph = shirt.GetBlendShapeWeight(gain) + shirt.GetBlendShapeWeight(bulk)
+                    - shirt.GetBlendShapeWeight(loss);
+                Assert.That(morph, Is.GreaterThan(previousMorph), $"{weight} kg");
+                previousMorph = morph;
             }
             yield return null;
             Assert.That(visual.GetComponentsInChildren<Collider>(), Is.Empty);

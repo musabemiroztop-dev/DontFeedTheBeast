@@ -129,10 +129,7 @@ namespace DontFeedTheBeast.Tests
                     player.transform.position = new Vector3(-5f, player.transform.position.y, -12f);
                     controller.enabled = true;
                     Physics.SyncTransforms();
-                    if (player.TryGetComponent(out PlayerWeightVisual prototype))
-                        prototype.enabled = false;
-                    foreach (var renderer in player.GetComponentsInChildren<Renderer>())
-                        renderer.enabled = false;
+                    player.GetComponentInChildren<ChefPlayerAnimation>().gameObject.SetActive(false);
                     var chef = Object.Instantiate(prefab, player.transform, false);
                     chef.transform.localRotation = Quaternion.identity;
                     var animator = chef.GetComponent<Animator>();

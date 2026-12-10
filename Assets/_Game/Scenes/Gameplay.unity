@@ -1676,6 +1676,10 @@ PrefabInstance:
       propertyPath: gameClock
       value: 
       objectReference: {fileID: 305313389}
+    - target: {fileID: 9085994975417852846, guid: ec5db4c67692ec646bc7f760757df737, type: 3}
+      propertyPath: food
+      value: 
+      objectReference: {fileID: 1206638884}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

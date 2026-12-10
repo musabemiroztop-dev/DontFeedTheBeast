@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using DontFeedTheBeast.AI;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Enemy;
+using DontFeedTheBeast.Player;
 using DontFeedTheBeast.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -218,6 +219,11 @@ namespace DontFeedTheBeast.Tests
                 var director = FindInScene<LokmaciDirector>(gameplayScene);
                 Assert.That(director.ActiveProfile, Is.EqualTo(expectedProfile));
                 Assert.That(director.Policy.TrainingCount, Is.EqualTo(expectedTraining));
+                var player = FindInScene<PlayerStats>(gameplayScene);
+                var chef = player.GetComponentsInChildren<ChefPlayerAnimation>().Single();
+                Assert.That(chef.GetComponent<Animator>().isInitialized, Is.True);
+                Assert.That(player.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
+                Assert.That(chef.GetComponent<ChefWeightVisual>().WeightKg, Is.EqualTo(60f).Within(.5f));
             }
             finally
             {

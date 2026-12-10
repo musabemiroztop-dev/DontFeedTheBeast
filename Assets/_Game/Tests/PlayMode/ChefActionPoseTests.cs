@@ -15,6 +15,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
@@ -169,17 +171,73 @@ namespace DontFeedTheBeast.Tests
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode =
                     InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
-                Find<IsometricFollowCamera>().SkipIntroduction(includeFutureRuns: true);
+                var follow = Find<IsometricFollowCamera>();
+                follow.SkipIntroduction(includeFutureRuns: true);
                 Find<LokmaciDirector>().enabled = false;
                 var player = Find<PlayerStats>();
                 var food = Find<FoodSpawnDirector>();
-                var chef = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath),
-                    player.transform, false);
-                var driver = chef.AddComponent<ChefPlayerAnimation>();
-                driver.Bind(player, food);
+                var driver = player.GetComponentsInChildren<ChefPlayerAnimation>().Single();
+                var chef = driver.gameObject;
                 var animator = chef.GetComponent<Animator>();
-                yield return null;
+                var visual = chef.GetComponent<ChefWeightVisual>();
+                Assert.That(player.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
+                Assert.That(player.GetComponentsInChildren<MeshRenderer>(), Is.Empty);
+                Assert.That(chef.GetComponent<ChefFootPlacement>().isActiveAndEnabled, Is.True);
+                Assert.That(animator.applyRootMotion, Is.False);
+                yield return WaitForState(animator, "Idle");
+                Assert.That(visual.WeightKg, Is.EqualTo(60f).Within(.5f));
+                var camera = follow.GetComponent<Camera>();
+                Capture(camera, "chef-60kg");
 
+                Vector3 start = player.transform.position;
+                InputState.Change(keyboard, new KeyboardState(Key.W), InputUpdateType.Dynamic);
+                yield return WaitForState(animator, "Walk");
+                InputState.Change(keyboard, new KeyboardState(Key.W, Key.LeftShift), InputUpdateType.Dynamic);
+                yield return WaitForState(animator, ChefPlayerAnimation.Sprint);
+                Assert.That(Vector3.Distance(start, player.transform.position), Is.GreaterThan(.1f));
+                InputState.Change(keyboard, new KeyboardState(), InputUpdateType.Dynamic);
+                yield return WaitForState(animator, "Idle");
+
+                var shirt = chef.GetComponentsInChildren<SkinnedMeshRenderer>()
+                    .Single(renderer => renderer.name == "Chef Uniform");
+                int gain = shirt.sharedMesh.GetBlendShapeIndex("WeightGain");
+                int bulk = shirt.sharedMesh.GetBlendShapeIndex("WeightBulk");
+                Vector3 scale = chef.transform.localScale;
+                float initialGain = shirt.GetBlendShapeWeight(gain);
+                Assert.That(player.ApplyResourceDelta(weightKg: 500d - player.Current.WeightKg), Is.True);
+                Assert.That(shirt.GetBlendShapeWeight(gain), Is.GreaterThan(initialGain));
+                float middleBulk = shirt.GetBlendShapeWeight(bulk);
+                yield return null;
+                Capture(camera, "chef-500kg");
+                Assert.That(player.ApplyResourceDelta(weightKg: 2000d - player.Current.WeightKg), Is.True);
+                Assert.That(shirt.GetBlendShapeWeight(bulk), Is.GreaterThan(middleBulk));
+                Assert.That(chef.transform.localScale, Is.EqualTo(scale));
+                start = player.transform.position;
+                InputState.Change(keyboard, new KeyboardState(Key.W), InputUpdateType.Dynamic);
+                yield return WaitForState(animator, "Walk");
+                Assert.That(Vector3.Distance(start, player.transform.position), Is.GreaterThan(.01f));
+                Capture(camera, "chef-2000kg-walk");
+                InputState.Change(keyboard, new KeyboardState(), InputUpdateType.Dynamic);
+                Assert.That(player.ApplyResourceDelta(weightKg: -5000d), Is.True);
+                Assert.That(visual.WeightKg, Is.EqualTo((float)PlayerStats.MinimumWeightKg));
+
+                player.ResetForRun();
+                yield return null;
+                var salad = food.ActiveFoods.Single(item => item.Definition.Id == "salad");
+                var before = player.Current;
+                player.transform.position = salad.Position;
+                Physics.SyncTransforms();
+                yield return WaitForState(animator, ChefPlayerAnimation.Eat);
+                Assert.That(food.TryCollect(salad), Is.False);
+                Assert.That(food.RunScore, Is.EqualTo(salad.Definition.Points));
+                Assert.That(player.Current.WeightKg, Is.EqualTo(before.WeightKg + salad.Definition.WeightGain).Within(.1));
+
+                player.ResetForRun();
+                yield return null;
+                Assert.That(player.TryTakeDamage(1), Is.True);
+                yield return WaitForState(animator, ChefPlayerAnimation.Hit);
+                player.ResetForRun();
+                yield return null;
                 Assert.That(player.ApplyResourceDelta(weightKg: 120d - player.Current.WeightKg), Is.True);
                 Assert.That(chef.GetComponent<ChefWeightVisual>().WeightKg, Is.EqualTo(120f).Within(.01f));
                 var abilities = player.GetComponent<PlayerAbilities>();
@@ -223,6 +281,40 @@ namespace DontFeedTheBeast.Tests
                 InputSystem.settings.backgroundBehavior = originalBackground;
                 InputSystem.settings.editorInputBehaviorInPlayMode = originalInput;
                 SceneManager.UnloadSceneAsync(scene);
+            }
+        }
+
+        private static IEnumerator WaitForState(Animator animator, string state)
+        {
+            float deadline = Time.realtimeSinceStartup + 3f;
+            while (!animator.GetCurrentAnimatorStateInfo(0).IsName(state) && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName(state), Is.True, state);
+        }
+
+        private static void Capture(Camera camera, string name)
+        {
+            string output = Environment.GetEnvironmentVariable("DFTB_CHEF_ACCEPTANCE_IMAGES");
+            if (string.IsNullOrEmpty(output))
+                return;
+
+            Directory.CreateDirectory(output);
+            var target = RenderTexture.GetTemporary(960, 540, 24);
+            var texture = new Texture2D(960, 540, TextureFormat.RGB24, false);
+            var previous = RenderTexture.active;
+            try
+            {
+                RenderPipeline.SubmitRenderRequest(camera,
+                    new UniversalRenderPipeline.SingleCameraRequest { destination = target });
+                RenderTexture.active = target;
+                texture.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
+                File.WriteAllBytes(Path.Combine(output, name + ".png"), texture.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                RenderTexture.ReleaseTemporary(target);
+                Object.Destroy(texture);
             }
         }
     }

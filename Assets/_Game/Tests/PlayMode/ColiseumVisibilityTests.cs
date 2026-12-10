@@ -50,7 +50,7 @@ namespace DontFeedTheBeast.Tests
             float followHeight = camera.transform.position.y;
 
             CharacterController controller = player.GetComponent<CharacterController>();
-            Renderer[] chef = player.transform.Find("Replaceable Player Visual/Chef Prototype")
+            Renderer[] chef = player.GetComponentInChildren<ChefWeightVisual>()
                 .GetComponentsInChildren<Renderer>();
             Vector2[] locations =
             {

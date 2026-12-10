@@ -191,7 +191,7 @@ namespace DontFeedTheBeast.Tests
 
             stats.ApplyResourceDelta(weightKg: 1940d);
             yield return null;
-            var chef = player.Find("Replaceable Player Visual/Chef Prototype");
+            var chef = player.GetComponentInChildren<ChefWeightVisual>();
             Assert.That(chef, Is.Not.Null);
             float crownHeight = chef.GetComponentsInChildren<Renderer>().Max(renderer => renderer.bounds.max.y);
             Vector3 feet = camera.WorldToViewportPoint(player.position);

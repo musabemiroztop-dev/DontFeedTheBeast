@@ -1,19 +1,17 @@
-# Aşama 8A · Şef teslim hazırlığı
+# Aşama 8A · Şefin Gameplay entegrasyonu
 
-**Durum: BLOCKED.** Issue #27'deki görev devri doğrulandı. Ders teslimi standardı ve kalıcı Gameplay bağlantısı için Musab'ın açık onayı bekleniyor. 100 mm yatay ve 30 mm düşey destek eşikleri yürürlükte. [Ekip kararı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) · [Taslak PR](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)
+**Teknik kabul tamamlandı.** Kalıcı Şef bağlantısı ve ders sürümü kabulü taslak PR'da ekip incelemesine açık.
 
-## Bağlantı hazırlığı
+Musab, mevcut Şef'in kalıcı entegrasyonunu ve ders teslimi kozmetik standardını onayladı. 100 mm yatay ve 30 mm düşey IK eşikleri teknik kayıtlarda duruyor. Ekip, oynanışı engellemeyen ayak kayması, sprint, dönüş, frenleme ve kıyafet kusurlarını ders sürümü için kabul etti. [Issue #27 onayı](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581189628)
 
-- Normal Gameplay sahnesi `Player.prefab` örneğini kullanıyor. `Replaceable Player Visual` ayrı bir görsel dal. Onaydan sonra bu dal devre dışı bırakılıp mevcut ChefPreview tek görsel olarak bağlanabilir. Oyuncu kökündeki kapsül, hareket, yetenekler ve kaynak bileşenleri aynı prefab örneğinden devam eder.
-- ChefPreview'un Animator denetleyicisi ve `ChefWeightVisual` mevcut. `ChefPlayerAnimation` ve 5F ayak yerleşiminin Şef köküne bağlanması bekliyor. `ChefPlayerAnimation.Bind` için sahnenin `PlayerStats` ve `FoodSpawnDirector` örnekleri kullanılabilir. Yemek animasyonu gerçek `FoodCollected` olayına bağlı.
-- Kalıcı değişiklikten sonra MainMenu üzerinden normal tur açılışında tek aktif Animator, kapalı root motion, üç kilo görünümü ve restart doğrulanmalı. Mevcut olay testi Şefi kendi oluşturuyor. Kalıcı prefabı kullanan testte bu geçici bağlantı kaldırılmalı ve Eat, bağımsız Hit ve Sprint durumları açıkça doğrulanmalı.
+- `Player.prefab`, mevcut ChefPreview'u tek aktif görsel olarak iç içe prefab olarak kullanıyor. Eski placeholder görseli devre dışı. `ChefWeightVisual`, `ChefPlayerAnimation` ve 5F `ChefFootPlacement` çalışıyor. Animator root motion kapalı. Şef'in yerel düşey konumu kapsülün mevcut skin width değerine göre ayarlandı.
+- `Gameplay.unity`, Şef animasyon sürücüsünü sahnenin mevcut `FoodSpawnDirector` örneğine bağlıyor. Eat, yemek ödülü kaydedildikten sonra yayımlanan olayı dinliyor. Oyuncu kaynakları, hasar, hareket, yetenekler ve AI mevcut bileşenlerin denetiminde.
+- Görsel kilo başlangıcı 60 kg. Minimum 10 kg. 500 ve 2.000 kg uygulanan oyunda şekil değişimiyle temsil ediliyor. Oyuncu ve görsel kökün ölçeği sabit.
 
-## Görsel kabul
+Unity 6000.3.29f1 hedefli EditMode **9/9** ve PlayMode **53/53** geçti. Başarısız ve atlanan test yok. Menüden her iki AI profiliyle tur açılışında tek aktif Şef doğrulandı. Kalıcı Şef üzerinde Idle, Walk, Sprint, Eat, Dodge, ShoulderBash, BellySlam, Shockwave, Hit ve Death durumları gerçek oyun olaylarıyla çalıştı. Ağır form hareketi, tek yemek ödülü, hasar, ölüm, duraklatma ve turu yeniden başlatma kontrolleri geçti. Üç kişisel AI kaydı ve paketlenmiş temel profil için SHA-256 eşleşti. [EditMode](integration-edit.xml) · [PlayMode](integration-play.xml)
 
-Önceki normal Gameplay kamerası görüntüleri incelemede kullanılabilir. Bunlar geçici ChefPreview ile alınmış ölçüm kanıtlarıdır. 8A için kalıcı bağlantı, yeni kamera kaydı, performans ve fiziksel Escape/Pause doğrulaması bekliyor. Kozmetik kusurlar için yeni kabul kaydı henüz yok. [Mevcut Gameplay kamerası](../Stage8Chef/Revision5L/gameplay.jpg)
+Normal Gameplay kamerası kalıcı oyuncu prefabını üç kiloda gösteriyor. Görüntüler Unity Editor testinden alındı. [60 kg](chef-60kg.png) · [500 kg](chef-500kg.png) · [2.000 kg yürüyüş](chef-2000kg-walk.png)
 
-## Hedefli doğrulama · Unity 6000.3.29f1
+Önceki karşılaştırma düzeneği için ayrı Gameplay gait testi **1/1** geçti. Yerel materyal, URP ve ProjectSettings farkları başlangıç kaydıyla eşleşti. [Gait testi](integration-gait.xml)
 
-- EditMode 3 geçti, 0 başarısız, 0 atlandı. [Test XML'i](edit-unity.xml)
-- PlayMode 44 geçti, 0 başarısız, 0 atlandı. Normal sahnenin hareket, sprint, dodge, yemek ödülü, duraklatma ve yeniden başlatma kontrolleri ile geçici Şef'in klip, kilo ve eylem kontrolleri bu sayıya dahil. [Test XML'i](play-unity.xml)
-- Üç kişisel AI dosyası ve paketlenmiş base profil SHA-256 kontrolünde eşleşti. Takip edilen yerel farklar da başlangıçtaki Git diff ile SHA-256 düzeyinde eşleşti.
+Fiziksel Windows Escape/Pause kontrolü ve ayrıntılı donanım profili nihai yayın doğrulamasında açık. [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)
