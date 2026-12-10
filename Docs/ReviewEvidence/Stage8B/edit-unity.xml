@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0,0607201">
+  <test-suite type="TestSuite" id="1000" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0.060720" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1076" name="DontFeedTheBeast.EditMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8b/Library/ScriptAssemblies/DontFeedTheBeast.EditMode.Tests.dll" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0.053698" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="9672" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1077" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0.052609" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1078" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0.051803" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1050" name="LokmaciPrefabTests" fullname="DontFeedTheBeast.Tests.LokmaciPrefabTests" classname="DontFeedTheBeast.Tests.LokmaciPrefabTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0.049656" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1051" name="PrefabHasVisibleModelAudioDistinctWarningsAndDisabledDashTrigger" fullname="DontFeedTheBeast.Tests.LokmaciPrefabTests.PrefabHasVisibleModelAudioDistinctWarningsAndDisabledDashTrigger" methodname="PrefabHasVisibleModelAudioDistinctWarningsAndDisabledDashTrigger" classname="DontFeedTheBeast.Tests.LokmaciPrefabTests" runstate="Runnable" seed="2084176314" result="Passed" start-time="2026-12-10 09:47:30Z" end-time="2026-12-10 09:47:30Z" duration="0.037377" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

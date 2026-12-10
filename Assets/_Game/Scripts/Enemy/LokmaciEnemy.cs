@@ -35,6 +35,7 @@ namespace DontFeedTheBeast.Enemy
         private Vector3 knockback;
         private AudioSource sound;
         private AudioClip currentSound;
+        private LokmaciAnimation presentation;
 
         public int Health { get; private set; }
         public long TrainingCount => policy?.TrainingCount ?? 0;
@@ -44,6 +45,7 @@ namespace DontFeedTheBeast.Enemy
         internal event Action<AttackResolution> AttackResolved;
         internal bool IsApplyingDamage { get; private set; }
         internal Vector3 PlayerPosition => player.transform.position;
+        internal LokmaciAnimation Presentation => presentation;
 
         public void Initialize(PlayerStats target, GameClock gameClock, Rect arenaBounds,
             QLearningPolicy learning, Random random, DodgeReactionHistory history)
@@ -62,6 +64,8 @@ namespace DontFeedTheBeast.Enemy
             motor = GetComponent<CharacterController>();
             view = Camera.main;
             sound = GetComponent<AudioSource>();
+            presentation = GetComponentInChildren<LokmaciAnimation>();
+            presentation?.Bind(clock);
             healthScale = healthFill.localScale;
             Health = maximumHealth;
             a1 = new FoodProjectileAttack(this, projectile, projectileWarning);
@@ -113,6 +117,7 @@ namespace DontFeedTheBeast.Enemy
                 {
                     launched = true;
                     running.Launch();
+                    presentation?.Launch(attempt.Action);
                     if (currentSound != null)
                         sound.PlayOneShot(currentSound, AudioPreferences.Effects);
                 }
@@ -150,6 +155,7 @@ namespace DontFeedTheBeast.Enemy
                 launched = false;
                 bombBurst.gameObject.SetActive(false);
                 running.Warn(PlayerPosition);
+                presentation?.Warn(attempt.Action, running.WarningSeconds);
                 return;
             }
 
@@ -234,6 +240,7 @@ namespace DontFeedTheBeast.Enemy
                 return;
             running.Clear();
             running = null;
+            presentation?.Finish(outcome);
 
             int? next = null;
             AttackActions mask = AttackActions.None;
@@ -276,12 +283,14 @@ namespace DontFeedTheBeast.Enemy
             if (coordinator == null || Health <= 0 || clock.DeltaTime <= 0f || !player.Current.IsAlive)
                 return;
 
+            int previousHealth = Health;
             Health = Mathf.Max(0, Health - Mathf.Max(0, hit.Damage));
             healthFill.localScale = new Vector3(healthScale.x * Health / maximumHealth, healthScale.y, healthScale.z);
             knockback = Planar(hit.Knockback);
             if (Health == 0)
             {
                 CancelAttack();
+                presentation?.PlayDeath();
                 Defeated?.Invoke();
                 return;
             }
@@ -290,6 +299,8 @@ namespace DontFeedTheBeast.Enemy
                 stunnedUntil = Math.Max(stunnedUntil, clock.ElapsedTime + hit.StunSeconds);
                 FinishAttack(AttackOutcome.Interrupted);
             }
+            if (Health < previousHealth)
+                presentation?.PlayHit();
         }
 
         private void Face(Vector3 direction)

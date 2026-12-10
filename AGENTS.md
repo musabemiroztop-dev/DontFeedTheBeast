@@ -10,6 +10,8 @@
 
 ## Ortak sıra ve görev sahipliği
 
+8A–8E ve 9A–9G ders teslimi işleri için `huseyinkocakk` Issue #27'deki genel yetkiyle sıradaki işi ve teknik kabulü geçen PR'ı yürütebilir. Rutin devir, geçiş ve merge için ayrı onay yorumu gerekmez. Test, CI, çakışma ve inceleme kontrolleri uygulanır. Kapsamlı tasarım değişiklikleri ve nihai yayın için ayrı onay gerekir. [Genel yetki](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581548290) · [Merge yetkisi](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581574668)
+
 1. Her yeni oturum başında güncel `main` dalını, [ortak görev sırasını](Docs/SHARED_TASK_QUEUE.md) ve açık GitHub Issue/PR kayıtlarını kontrol et. Yeni geliştirmeye başlamadan önce yerel `main` dalını uzak `main` ile eşitle.
 2. [Ortak görev sırası](Docs/SHARED_TASK_QUEUE.md) iki geliştirici ve tüm yapay zekâ oturumları için tek resmî sıradır. Güncel GitHub kodu, Issue/PR kayıtları ve ortak sıra dosyası eski sohbetlerdeki planlardan önceliklidir.
 3. Görev sahipliği geçicidir. Müsait geliştirici sıradaki boş görevi üstlenebilir. Aynı anda yalnızca bir sıralı geliştirme işi aktif olur. Görev başkasının üzerindeyken veya PR'ı birleşme beklerken inceleme ve test yapılabilir.

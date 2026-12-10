@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="27" result="Skipped:Ignored" total="27" passed="26" failed="0" inconclusive="0" skipped="1" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:48:44Z" duration="58,3075649">
+  <test-suite type="TestSuite" id="1106" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="85" result="Skipped" label="Ignored" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:48:44Z" duration="58.307565" total="27" passed="26" failed="0" inconclusive="0" skipped="1" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <reason>
+      <message><![CDATA[One or more child tests were ignored]]></message>
+    </reason>
+    <test-suite type="Assembly" id="1100" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8b/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="85" result="Skipped" label="Ignored" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:48:44Z" duration="58.300194" total="27" passed="26" failed="0" inconclusive="0" skipped="1" asserts="0">
+      <properties>
+        <property name="_PID" value="27436" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <reason>
+        <message><![CDATA[One or more child tests were ignored]]></message>
+      </reason>
+      <test-suite type="TestSuite" id="1101" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="85" result="Skipped" label="Ignored" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:48:44Z" duration="58.298831" total="27" passed="26" failed="0" inconclusive="0" skipped="1" asserts="0">
+        <properties />
+        <reason>
+          <message><![CDATA[One or more child tests were ignored]]></message>
+        </reason>
+        <test-suite type="TestSuite" id="1102" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="85" result="Skipped" label="Ignored" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:48:44Z" duration="58.297639" total="27" passed="26" failed="0" inconclusive="0" skipped="1" asserts="0">
+          <properties />
+          <reason>
+            <message><![CDATA[One or more child tests were ignored]]></message>
+          </reason>
+          <test-suite type="TestFixture" id="1006" name="AIProfilePlayModeTests" fullname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" classname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" runstate="Runnable" testcasecount="5" result="Skipped" label="Ignored" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:48:08Z" duration="22.185292" total="5" passed="4" failed="0" inconclusive="0" skipped="1" asserts="0">
+            <properties />
+            <reason>
+              <message><![CDATA[One or more child tests were ignored]]></message>
+            </reason>
+            <test-case id="1011" name="AFailedCheckpointLeavesTheCurrentProfileAndPolicyIntact" fullname="DontFeedTheBeast.Tests.AIProfilePlayModeTests.AFailedCheckpointLeavesTheCurrentProfileAndPolicyIntact" methodname="AFailedCheckpointLeavesTheCurrentProfileAndPolicyIntact" classname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" runstate="Runnable" seed="1719462078" result="Passed" start-time="2026-12-10 09:47:46Z" end-time="2026-12-10 09:47:48Z" duration="1.352267" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[[LokmaciDirector] AI profile save failed: Halen varolan bir dosya oluşturulamaz
+]]></output>
+            </test-case>
+            <test-case id="1008" name="DirectorLoadsPretrainedPersonalAndPersistsUpdatesAcrossRuns" fullname="DontFeedTheBeast.Tests.AIProfilePlayModeTests.DirectorLoadsPretrainedPersonalAndPersistsUpdatesAcrossRuns" methodname="DirectorLoadsPretrainedPersonalAndPersistsUpdatesAcrossRuns" classname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" runstate="Runnable" seed="1474286474" result="Passed" start-time="2026-12-10 09:47:48Z" end-time="2026-12-10 09:47:48Z" duration="0.072982" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="EvidenceFromRealGameplayAttacksOnSeparateRoutes" fullname="DontFeedTheBeast.Tests.AIProfilePlayModeTests.EvidenceFromRealGameplayAttacksOnSeparateRoutes" methodname="EvidenceFromRealGameplayAttacksOnSeparateRoutes" classname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" runstate="Runnable" seed="526016419" result="Skipped" label="Ignored" start-time="2026-12-10 09:47:48Z" end-time="2026-12-10 09:47:48Z" duration="0.037820" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="Timeout" value="240000" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <reason>
+                <message><![CDATA[Set DFTB_STAGE6_LEARNING_EVIDENCE to run the isolated headless experiment.]]></message>
+              </reason>
+            </test-case>
+            <test-case id="1009" name="LethalAttackPersistsItsTerminalUpdateBeforeTheSceneCloses" fullname="DontFeedTheBeast.Tests.AIProfilePlayModeTests.LethalAttackPersistsItsTerminalUpdateBeforeTheSceneCloses" methodname="LethalAttackPersistsItsTerminalUpdateBeforeTheSceneCloses" classname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" runstate="Runnable" seed="444241170" result="Passed" start-time="2026-12-10 09:47:48Z" end-time="2026-12-10 09:47:59Z" duration="11.158905" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1010" name="SwitchingDuringAnAttackSavesTheOldProfileAndCancelsItsPendingAttempt" fullname="DontFeedTheBeast.Tests.AIProfilePlayModeTests.SwitchingDuringAnAttackSavesTheOldProfileAndCancelsItsPendingAttempt" methodname="SwitchingDuringAnAttackSavesTheOldProfileAndCancelsItsPendingAttempt" classname="DontFeedTheBeast.Tests.AIProfilePlayModeTests" runstate="Runnable" seed="54333333" result="Passed" start-time="2026-12-10 09:47:59Z" end-time="2026-12-10 09:48:08Z" duration="9.551032" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1067" name="LokmaciTests" fullname="DontFeedTheBeast.Tests.LokmaciTests" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-10 09:48:08Z" end-time="2026-12-10 09:48:43Z" duration="34.547362" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1077" name="BellySlamInterruptsDashBeforeItsHitboxActivates" fullname="DontFeedTheBeast.Tests.LokmaciTests.BellySlamInterruptsDashBeforeItsHitboxActivates" methodname="BellySlamInterruptsDashBeforeItsHitboxActivates" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1972318755" result="Passed" start-time="2026-12-10 09:48:08Z" end-time="2026-12-10 09:48:10Z" duration="1.589981" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="CombatProtectionProducesNeutralResolution" fullname="DontFeedTheBeast.Tests.LokmaciTests.CombatProtectionProducesNeutralResolution" methodname="CombatProtectionProducesNeutralResolution" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="498435917" result="Passed" start-time="2026-12-10 09:48:10Z" end-time="2026-12-10 09:48:13Z" duration="3.133328" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1073" name="DashSweepsBetweenFrameEndpointsAndHitsOutsideTheBodyPath" fullname="DontFeedTheBeast.Tests.LokmaciTests.DashSweepsBetweenFrameEndpointsAndHitsOutsideTheBodyPath" methodname="DashSweepsBetweenFrameEndpointsAndHitsOutsideTheBodyPath" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1972150724" result="Passed" start-time="2026-12-10 09:48:13Z" end-time="2026-12-10 09:48:15Z" duration="1.543238" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Game object with animator is inactive
+]]></output>
+            </test-case>
+            <test-case id="1071" name="DashWarningCoversTheSweptHitboxAndStopsAtCoverAddedDuringWindup" fullname="DontFeedTheBeast.Tests.LokmaciTests.DashWarningCoversTheSweptHitboxAndStopsAtCoverAddedDuringWindup" methodname="DashWarningCoversTheSweptHitboxAndStopsAtCoverAddedDuringWindup" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="765075696" result="Passed" start-time="2026-12-10 09:48:15Z" end-time="2026-12-10 09:48:17Z" duration="2.504210" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="DirectorSpawnsOneVisibleEnemyAndRespawnClockFreezes" fullname="DontFeedTheBeast.Tests.LokmaciTests.DirectorSpawnsOneVisibleEnemyAndRespawnClockFreezes" methodname="DirectorSpawnsOneVisibleEnemyAndRespawnClockFreezes" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1678548093" result="Passed" start-time="2026-12-10 09:48:17Z" end-time="2026-12-10 09:48:20Z" duration="2.474435" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1074" name="DodgeMovesOffProjectileLineAndHeavyPlayerWalksOutOfBomb" fullname="DontFeedTheBeast.Tests.LokmaciTests.DodgeMovesOffProjectileLineAndHeavyPlayerWalksOutOfBomb" methodname="DodgeMovesOffProjectileLineAndHeavyPlayerWalksOutOfBomb" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1811891126" result="Passed" start-time="2026-12-10 09:48:20Z" end-time="2026-12-10 09:48:26Z" duration="6.621270" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1079" name="ImportedModelWalksAndPlaysHitFromGameplayDamage" fullname="DontFeedTheBeast.Tests.LokmaciTests.ImportedModelWalksAndPlaysHitFromGameplayDamage" methodname="ImportedModelWalksAndPlaysHitFromGameplayDamage" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="20203138" result="Passed" start-time="2026-12-10 09:48:26Z" end-time="2026-12-10 09:48:27Z" duration="0.514080" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="PauseFreezesWindupAndRunResetCancelsWithoutLearning" fullname="DontFeedTheBeast.Tests.LokmaciTests.PauseFreezesWindupAndRunResetCancelsWithoutLearning" methodname="PauseFreezesWindupAndRunResetCancelsWithoutLearning" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="538425491" result="Passed" start-time="2026-12-10 09:48:27Z" end-time="2026-12-10 09:48:29Z" duration="1.729800" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1080" name="PlayerDeathCancelsPendingAttackWithoutReward" fullname="DontFeedTheBeast.Tests.LokmaciTests.PlayerDeathCancelsPendingAttackWithoutReward" methodname="PlayerDeathCancelsPendingAttackWithoutReward" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1422404417" result="Passed" start-time="2026-12-10 09:48:29Z" end-time="2026-12-10 09:48:30Z" duration="1.546197" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1072" name="PolicyMasksDashWhenCoverClipsTheEdgeOfItsHitbox" fullname="DontFeedTheBeast.Tests.LokmaciTests.PolicyMasksDashWhenCoverClipsTheEdgeOfItsHitbox" methodname="PolicyMasksDashWhenCoverClipsTheEdgeOfItsHitbox" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="556070166" result="Passed" start-time="2026-12-10 09:48:30Z" end-time="2026-12-10 09:48:32Z" duration="1.544608" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Game object with animator is inactive
+]]></output>
+            </test-case>
+            <test-case id="1068" name="PolicySelectsA1AndMovingProjectileDamagesOnce" fullname="DontFeedTheBeast.Tests.LokmaciTests.PolicySelectsA1AndMovingProjectileDamagesOnce" methodname="PolicySelectsA1AndMovingProjectileDamagesOnce" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1909025127" result="Passed" start-time="2026-12-10 09:48:32Z" end-time="2026-12-10 09:48:37Z" duration="5.232061" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1069" name="PolicySelectsA2AndBombDamagesOnlyAfterItsWarning" fullname="DontFeedTheBeast.Tests.LokmaciTests.PolicySelectsA2AndBombDamagesOnlyAfterItsWarning" methodname="PolicySelectsA2AndBombDamagesOnlyAfterItsWarning" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="815225965" result="Passed" start-time="2026-12-10 09:48:37Z" end-time="2026-12-10 09:48:40Z" duration="3.336024" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1070" name="PolicySelectsA3AndItsActiveHitboxDamagesOnce" fullname="DontFeedTheBeast.Tests.LokmaciTests.PolicySelectsA3AndItsActiveHitboxDamagesOnce" methodname="PolicySelectsA3AndItsActiveHitboxDamagesOnce" classname="DontFeedTheBeast.Tests.LokmaciTests" runstate="Runnable" seed="1720426912" result="Passed" start-time="2026-12-10 09:48:40Z" end-time="2026-12-10 09:48:43Z" duration="2.774626" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1083" name="StageSevenFlowTests" fullname="DontFeedTheBeast.Tests.StageSevenFlowTests" classname="DontFeedTheBeast.Tests.StageSevenFlowTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 09:48:43Z" end-time="2026-12-10 09:48:44Z" duration="0.956566" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1085" name="DeathCapturesRunResultAndHighScoreThenRetryAndReturnToMenu" fullname="DontFeedTheBeast.Tests.StageSevenFlowTests.DeathCapturesRunResultAndHighScoreThenRetryAndReturnToMenu" methodname="DeathCapturesRunResultAndHighScoreThenRetryAndReturnToMenu" classname="DontFeedTheBeast.Tests.StageSevenFlowTests" runstate="Runnable" seed="202608092" result="Passed" start-time="2026-12-10 09:48:43Z" end-time="2026-12-10 09:48:43Z" duration="0.550309" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="EscapePausesGameplayAndResumesTheSameRun" fullname="DontFeedTheBeast.Tests.StageSevenFlowTests.EscapePausesGameplayAndResumesTheSameRun" methodname="EscapePausesGameplayAndResumesTheSameRun" classname="DontFeedTheBeast.Tests.StageSevenFlowTests" runstate="Runnable" seed="232881168" result="Passed" start-time="2026-12-10 09:48:43Z" end-time="2026-12-10 09:48:44Z" duration="0.405201" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1086" name="StageSevenMenuTests" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.604354" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1087" name="BuildStartsWithMainMenuAndGameplayIsEnabled" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.BuildStartsWithMainMenuAndGameplayIsEnabled" methodname="BuildStartsWithMainMenuAndGameplayIsEnabled" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="1425908014" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.016649" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="ControlsPanelListsGameplayKeysAndCanReturnToTheMenu" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.ControlsPanelListsGameplayKeysAndCanReturnToTheMenu" methodname="ControlsPanelListsGameplayKeysAndCanReturnToTheMenu" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="1259926119" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.014500" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="PretrainedMenuSelectionStartsGameplayFromThePackagedPolicy" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.PretrainedMenuSelectionStartsGameplayFromThePackagedPolicy" methodname="PretrainedMenuSelectionStartsGameplayFromThePackagedPolicy" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="1558835776" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.258279" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="QuitButtonIsSafeWhenTheMenuRunsInsideTheEditor" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.QuitButtonIsSafeWhenTheMenuRunsInsideTheEditor" methodname="QuitButtonIsSafeWhenTheMenuRunsInsideTheEditor" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="91679671" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.014974" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="SavedTrainingCountsAppearForEachProfileIndependently" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.SavedTrainingCountsAppearForEachProfileIndependently" methodname="SavedTrainingCountsAppearForEachProfileIndependently" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="1405620798" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.028881" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1091" name="SettingsSlidersSaveTheirVolumesAndPreferencesClampOutOfRangeValues" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.SettingsSlidersSaveTheirVolumesAndPreferencesClampOutOfRangeValues" methodname="SettingsSlidersSaveTheirVolumesAndPreferencesClampOutOfRangeValues" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="438053479" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.024337" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1089" name="UntrainedMenuSelectionStartsFreshAndOnlyLoadsGameplayOnce" fullname="DontFeedTheBeast.Tests.StageSevenMenuTests.UntrainedMenuSelectionStartsFreshAndOnlyLoadsGameplayOnce" methodname="UntrainedMenuSelectionStartsFreshAndOnlyLoadsGameplayOnce" classname="DontFeedTheBeast.Tests.StageSevenMenuTests" runstate="Runnable" seed="1000657959" result="Passed" start-time="2026-12-10 09:48:44Z" end-time="2026-12-10 09:48:44Z" duration="0.243660" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
