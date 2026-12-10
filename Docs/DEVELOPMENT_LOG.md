@@ -239,3 +239,7 @@
 - Erişime bağlı sprint ve dönüş adımları, fiziksel taban ölçümüyle dört kiloda üçer rotada değerlendirildi. Sprint destek yüksekliği dört kiloda 30 mm altında kaldı. 500 kg sprint 116,4 mm yatay kayma, 60 kg frenleme 34,1 ms çift taban yükselişi ve 2.000 kg ters dönüş 624,9 mm yatay kayma verdi. Hareket kabulü açık.
 - Düz yürüyüşe bağlı önlük karşı biçimi ve 500–1.000 kg arasında kademeli açılan omuz–dirsek telafisi ayrı kıyafet koşusunda değerlendirildi. Musab'ın incelemesi için normal Gameplay kamerası, yakın plan, animasyon kareleri ve BVH bulguları birlikte kaydedildi. [5L kabul raporu](ReviewEvidence/Stage8Chef/Revision5L/README.md)
 - 5L adayları arşivlendi. Korunan sürümde .NET 82/82, Python 15/15, EditMode 60/60 ve PlayMode 82 geçti, 0 başarısız, 2 koşullu atlama. Üç kişisel AI kayıt dosyası ve paketlenmiş base profil SHA-256 kontrolünden geçti. Kalıcı entegrasyon ve Windows Player kabulü açık.
+
+## Aşama 8A · Şef teslim hazırlığı
+
+- Ders teslimi kapsamı ve kalıcı Şef entegrasyonu için Musab'ın açık kararı Issue #27'de istendi. Bağlantı noktaları belirlendi. Hedefli Unity EditMode 3/3 ve PlayMode 44/44 geçti. Kalıcı entegrasyon onay bekliyor. [8A kabul ve devir notu](ReviewEvidence/Stage8A/README.md)
