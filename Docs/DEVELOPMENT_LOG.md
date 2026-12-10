@@ -233,3 +233,9 @@
 - Özel sprint, frenleme ve 90°/180° dönüş klipleri dört kiloda üçer gerçek Gameplay rotasında ayrı denendi. 60 kg minimum sprint diz açısı 51,4° → 80,1° oldu. Sprintte 60 ve 1.000 kg destek yüksekliği 30 mm'yi aştı. Frenlemede 500 kg çift taban yükselişi 26,8 ms sürdü. Dönüş adayında 60 kg yatay kayması 768,7 mm'ye ulaştı.
 - Yerel önlük karşı biçimi 60 kg kesişimli pozları 11/104'ten 4–5/104'e düşürdü. Geri dönüşte penetrasyon derinleşti. Kilo ve poza duyarlı omuz–dirsek adayı 1.000 ve 2.000 kg'da kol–karın kesişimini azalttı. 500 kg'da 100/104 poz çakıştı.
 - Aday klipler ve kıyafet düzeltmeleri arşivlendi. 5F ayak yerleşimi, 5G kol düzeltmesi, 5J önlük Shape Key'i ve asenkron kamera kaydı teslimde korundu. Kalıcı Gameplay bağlantısı ve Windows Player kabulü açık. [5K rotaları, animasyonlar, BVH taramaları ve test raporları](ReviewEvidence/Stage8Chef/Revision5K/README.md)
+
+## 10 Aralık 2026 · Aşama 8 · Şef Revizyon 5L
+
+- Erişime bağlı sprint ve dönüş adımları, fiziksel taban ölçümüyle dört kiloda üçer rotada değerlendirildi. Sprint destek yüksekliği dört kiloda 30 mm altında kaldı. 500 kg sprint 116,4 mm yatay kayma, 60 kg frenleme 34,1 ms çift taban yükselişi ve 2.000 kg ters dönüş 624,9 mm yatay kayma verdi. Hareket kabulü açık.
+- Düz yürüyüşe bağlı önlük karşı biçimi ve 500–1.000 kg arasında kademeli açılan omuz–dirsek telafisi ayrı kıyafet koşusunda değerlendirildi. Musab'ın incelemesi için normal Gameplay kamerası, yakın plan, animasyon kareleri ve BVH bulguları birlikte kaydedildi. [5L kabul raporu](ReviewEvidence/Stage8Chef/Revision5L/README.md)
+- 5L adayları arşivlendi. Korunan sürümde .NET 82/82, Python 15/15, EditMode 60/60 ve PlayMode 82 geçti, 0 başarısız, 2 koşullu atlama. Üç kişisel AI kayıt dosyası ve paketlenmiş base profil SHA-256 kontrolünden geçti. Kalıcı entegrasyon ve Windows Player kabulü açık.

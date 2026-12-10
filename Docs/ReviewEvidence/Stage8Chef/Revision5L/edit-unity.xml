@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="60" result="Passed" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0,6184662">
+  <test-suite type="TestSuite" id="1000" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.618466" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1076" name="DontFeedTheBeast.EditMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.EditMode.Tests.dll" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.608297" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16700" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1077" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.606872" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1078" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.605506" total="60" passed="60" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="AIProfileTests" fullname="DontFeedTheBeast.Tests.AIProfileTests" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.354050" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1017" name="AbandonedStagingFileIsNeverReadAndIsCleanedAfterAValidSave" fullname="DontFeedTheBeast.Tests.AIProfileTests.AbandonedStagingFileIsNeverReadAndIsCleanedAfterAValidSave" methodname="AbandonedStagingFileIsNeverReadAndIsCleanedAfterAValidSave" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1708582663" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.039285" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1007" name="CorruptOrInvalidFilesFallBackSafelyWithWarning" fullname="DontFeedTheBeast.Tests.AIProfileTests.CorruptOrInvalidFilesFallBackSafelyWithWarning" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.042242" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;&quot;)" fullname="DontFeedTheBeast.Tests.AIProfileTests.CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;&quot;)" methodname="CorruptOrInvalidFilesFallBackSafelyWithWarning" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="815683062" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.007116" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1004" name="CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;{not valid json&quot;)" fullname="DontFeedTheBeast.Tests.AIProfileTests.CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;{not valid json&quot;)" methodname="CorruptOrInvalidFilesFallBackSafelyWithWarning" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1285496059" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.010039" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1005" name="CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;{\&quot;schemaVersion\&quot;:99,\&quot;modelVersion\&quot;:\&quot;54x3-v1\&quot;,\&quot;profileId\&quot;:\&quot;untrained_personal\&quot;,\&quot;trainingCount\&quot;:1,\&quot;epsilon\&quot;:0.5,\&quot;qValues\&quot;:[],\&quot;visitCounts\&quot;:[]}&quot;)" fullname="DontFeedTheBeast.Tests.AIProfileTests.CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;{\&quot;schemaVersion\&quot;:99,\&quot;modelVersion\&quot;:\&quot;54x3-v1\&quot;,\&quot;profileId\&quot;:\&quot;untrained_personal\&quot;,\&quot;trainingCount\&quot;:1,\&quot;epsilon\&quot;:0.5,\&quot;qValues\&quot;:[],\&quot;visitCounts\&quot;:[]}&quot;)" methodname="CorruptOrInvalidFilesFallBackSafelyWithWarning" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1068877691" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.008217" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1006" name="CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;{\&quot;schemaVersion\&quot;:1,\&quot;modelVersion\&quot;:\&quot;54x3-v1\&quot;,\&quot;profileId\&quot;:\&quot;untrained_personal\&quot;,\&quot;trainingCount\&quot;:-5,\&quot;epsilon\&quot;:0.5,\&quot;qValues\&quot;:[0],\&quot;visitCounts\&quot;:[0]}&quot;)" fullname="DontFeedTheBeast.Tests.AIProfileTests.CorruptOrInvalidFilesFallBackSafelyWithWarning(&quot;{\&quot;schemaVersion\&quot;:1,\&quot;modelVersion\&quot;:\&quot;54x3-v1\&quot;,\&quot;profileId\&quot;:\&quot;untrained_personal\&quot;,\&quot;trainingCount\&quot;:-5,\&quot;epsilon\&quot;:0.5,\&quot;qValues\&quot;:[0],\&quot;visitCounts\&quot;:[0]}&quot;)" methodname="CorruptOrInvalidFilesFallBackSafelyWithWarning" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1384468224" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.010051" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1008" name="DimensionMismatchAndNonFiniteValuesAreRejected" fullname="DontFeedTheBeast.Tests.AIProfileTests.DimensionMismatchAndNonFiniteValuesAreRejected" methodname="DimensionMismatchAndNonFiniteValuesAreRejected" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1015654752" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.003080" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="FailedReplacementPreservesTheLastPrimaryAndCleansItsStagedFile" fullname="DontFeedTheBeast.Tests.AIProfileTests.FailedReplacementPreservesTheLastPrimaryAndCleansItsStagedFile" methodname="FailedReplacementPreservesTheLastPrimaryAndCleansItsStagedFile" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="2019856308" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.026113" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="IndependentEvaluationDemonstratesPretrainedLearningBenefitAndValidDistribution" fullname="DontFeedTheBeast.Tests.AIProfileTests.IndependentEvaluationDemonstratesPretrainedLearningBenefitAndValidDistribution" methodname="IndependentEvaluationDemonstratesPretrainedLearningBenefitAndValidDistribution" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="478429802" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.010631" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1016" name="IndependentRepositoryWritersLeaveCompletePrimaryAndBackupSnapshots" fullname="DontFeedTheBeast.Tests.AIProfileTests.IndependentRepositoryWritersLeaveCompletePrimaryAndBackupSnapshots" methodname="IndependentRepositoryWritersLeaveCompletePrimaryAndBackupSnapshots" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="77866329" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.127932" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="MissingFilesInitializeUntrainedToZeroAndPretrainedFromBase" fullname="DontFeedTheBeast.Tests.AIProfileTests.MissingFilesInitializeUntrainedToZeroAndPretrainedFromBase" methodname="MissingFilesInitializeUntrainedToZeroAndPretrainedFromBase" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="187015948" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.004646" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1019" name="PersonalProfilesAreIsolatedAndResettingOneDoesNotAffectOthers" fullname="DontFeedTheBeast.Tests.AIProfileTests.PersonalProfilesAreIsolatedAndResettingOneDoesNotAffectOthers" methodname="PersonalProfilesAreIsolatedAndResettingOneDoesNotAffectOthers" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1483445632" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.026937" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="PretrainedBaseIsReadOnlyAndCannotBeOverwrittenOrReset" fullname="DontFeedTheBeast.Tests.AIProfileTests.PretrainedBaseIsReadOnlyAndCannotBeOverwrittenOrReset" methodname="PretrainedBaseIsReadOnlyAndCannotBeOverwrittenOrReset" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1806853375" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001911" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="SaveAndReloadPreservesStateAndContinuesLearning" fullname="DontFeedTheBeast.Tests.AIProfileTests.SaveAndReloadPreservesStateAndContinuesLearning" methodname="SaveAndReloadPreservesStateAndContinuesLearning" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1417124855" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.016817" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="ValidBackupRecoversWhenPrimaryFileBecomesCorrupt" fullname="DontFeedTheBeast.Tests.AIProfileTests.ValidBackupRecoversWhenPrimaryFileBecomesCorrupt" methodname="ValidBackupRecoversWhenPrimaryFileBecomesCorrupt" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1503763904" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.017833" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1011" name="WrongIdentityBackupCannotSupplyAnUntrainedProfile" fullname="DontFeedTheBeast.Tests.AIProfileTests.WrongIdentityBackupCannotSupplyAnUntrainedProfile" methodname="WrongIdentityBackupCannotSupplyAnUntrainedProfile" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="2124562086" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.006565" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1014" name="WrongIdentityPackagedAssetCannotSeedAPolicy" fullname="DontFeedTheBeast.Tests.AIProfileTests.WrongIdentityPackagedAssetCannotSeedAPolicy" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.003214" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1012" name="WrongIdentityPackagedAssetCannotSeedAPolicy(PretrainedBase)" fullname="DontFeedTheBeast.Tests.AIProfileTests.WrongIdentityPackagedAssetCannotSeedAPolicy(PretrainedBase)" methodname="WrongIdentityPackagedAssetCannotSeedAPolicy" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="122923924" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001464" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1013" name="WrongIdentityPackagedAssetCannotSeedAPolicy(PretrainedPersonal)" fullname="DontFeedTheBeast.Tests.AIProfileTests.WrongIdentityPackagedAssetCannotSeedAPolicy(PretrainedPersonal)" methodname="WrongIdentityPackagedAssetCannotSeedAPolicy" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="1568565920" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001171" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1010" name="WrongIdentityPrimaryUsesMatchingBackupAndNeverReplacesIt" fullname="DontFeedTheBeast.Tests.AIProfileTests.WrongIdentityPrimaryUsesMatchingBackupAndNeverReplacesIt" methodname="WrongIdentityPrimaryUsesMatchingBackupAndNeverReplacesIt" classname="DontFeedTheBeast.Tests.AIProfileTests" runstate="Runnable" seed="902266619" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.008373" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1022" name="AttackLearningTests" fullname="DontFeedTheBeast.Tests.AttackLearningTests" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.007913" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1035" name="CoordinatorSelectsUsingThePolicyAndExplorationHasAFloor" fullname="DontFeedTheBeast.Tests.AttackLearningTests.CoordinatorSelectsUsingThePolicyAndExplorationHasAFloor" methodname="CoordinatorSelectsUsingThePolicyAndExplorationHasAFloor" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1300908520" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001301" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="DodgeBandUsesRecentValidWarningsAndRequiresAMajority" fullname="DontFeedTheBeast.Tests.AttackLearningTests.DodgeBandUsesRecentValidWarningsAndRequiresAMajority" methodname="DodgeBandUsesRecentValidWarningsAndRequiresAMajority" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1276525685" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000646" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1033" name="EachGameplayOutcomeProducesOneResolutionAndOneUpdate" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EachGameplayOutcomeProducesOneResolutionAndOneUpdate" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.002182" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1028" name="EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Hit,10)" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Hit,10)" methodname="EachGameplayOutcomeProducesOneResolutionAndOneUpdate" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="38365662" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001187" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1029" name="EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Displaced,1)" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Displaced,1)" methodname="EachGameplayOutcomeProducesOneResolutionAndOneUpdate" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1351126265" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000125" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1030" name="EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Missed,-3)" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Missed,-3)" methodname="EachGameplayOutcomeProducesOneResolutionAndOneUpdate" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1122177771" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000087" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1031" name="EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Interrupted,-4)" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Interrupted,-4)" methodname="EachGameplayOutcomeProducesOneResolutionAndOneUpdate" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="516715237" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000072" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1032" name="EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Invulnerable,0)" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EachGameplayOutcomeProducesOneResolutionAndOneUpdate(Invulnerable,0)" methodname="EachGameplayOutcomeProducesOneResolutionAndOneUpdate" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="941877475" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000066" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1023" name="EncoderEnumeratesEveryStateInOrder" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EncoderEnumeratesEveryStateInOrder" methodname="EncoderEnumeratesEveryStateInOrder" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1542317506" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000545" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="EpsilonExplorationAndTiesSampleOnlyEligibleActions" fullname="DontFeedTheBeast.Tests.AttackLearningTests.EpsilonExplorationAndTiesSampleOnlyEligibleActions" methodname="EpsilonExplorationAndTiesSampleOnlyEligibleActions" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="57127269" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000264" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1034" name="MissingOpportunityAndTechnicalCancellationDoNotTrain" fullname="DontFeedTheBeast.Tests.AttackLearningTests.MissingOpportunityAndTechnicalCancellationDoNotTrain" methodname="MissingOpportunityAndTechnicalCancellationDoNotTrain" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1413522973" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000623" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1025" name="PolicyStartsWith162ZeroValuesAndChoosesLearnedActionPerState" fullname="DontFeedTheBeast.Tests.AttackLearningTests.PolicyStartsWith162ZeroValuesAndChoosesLearnedActionPerState" methodname="PolicyStartsWith162ZeroValuesAndChoosesLearnedActionPerState" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1989551380" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000687" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1027" name="UpdateUsesOnlyValidNextValuesAndDoesNotBootstrapTerminalOrEmptyState" fullname="DontFeedTheBeast.Tests.AttackLearningTests.UpdateUsesOnlyValidNextValuesAndDoesNotBootstrapTerminalOrEmptyState" methodname="UpdateUsesOnlyValidNextValuesAndDoesNotBootstrapTerminalOrEmptyState" classname="DontFeedTheBeast.Tests.AttackLearningTests" runstate="Runnable" seed="1295211958" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000327" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1036" name="ChefArtPreviewTests" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.095222" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1039" name="ChefModelImportsASharedRigWithMorphTargetsAndTwoClips" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests.ChefModelImportsASharedRigWithMorphTargetsAndTwoClips" methodname="ChefModelImportsASharedRigWithMorphTargetsAndTwoClips" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" seed="631462414" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.012963" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests.ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight" methodname="ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" seed="771615704" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.037777" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests.ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints" methodname="ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" seed="1983378663" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.043685" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1040" name="GameplaySceneTests" fullname="DontFeedTheBeast.Tests.GameplaySceneTests" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.114425" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1048" name="GameplayAbilitiesInheritPlayerPrefabAndReferenceSceneClock" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.GameplayAbilitiesInheritPlayerPrefabAndReferenceSceneClock" methodname="GameplayAbilitiesInheritPlayerPrefabAndReferenceSceneClock" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="242508898" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.105931" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="MainMenuStartsTheBuildAndGameplayIsTheSecondEnabledScene" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.MainMenuStartsTheBuildAndGameplayIsTheSecondEnabledScene" methodname="MainMenuStartsTheBuildAndGameplayIsTheSecondEnabledScene" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="126234793" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001291" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="PlayerPrefabHasACharacterController" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabHasACharacterController" methodname="PlayerPrefabHasACharacterController" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="817521238" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000448" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="PlayerPrefabIncludesDodge" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabIncludesDodge" methodname="PlayerPrefabIncludesDodge" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="1143279292" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000348" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="PlayerPrefabReferencesTheSharedStatsBalanceAsset" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabReferencesTheSharedStatsBalanceAsset" methodname="PlayerPrefabReferencesTheSharedStatsBalanceAsset" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="1579489290" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000444" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1047" name="PlayerPrefabSerializesEachAttackWithOriginalDefaults" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabSerializesEachAttackWithOriginalDefaults" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.004100" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1044" name="PlayerPrefabSerializesEachAttackWithOriginalDefaults(&quot;shoulderBash&quot;,6.0f,1.2f,1,1.85f,2.5f,0.0f)" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabSerializesEachAttackWithOriginalDefaults(&quot;shoulderBash&quot;,6.0f,1.2f,1,1.85f,2.5f,0.0f)" methodname="PlayerPrefabSerializesEachAttackWithOriginalDefaults" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="722589108" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.002082" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1045" name="PlayerPrefabSerializesEachAttackWithOriginalDefaults(&quot;bellySlam&quot;,24.0f,5.0f,3,2.45f,0.0f,0.8f)" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabSerializesEachAttackWithOriginalDefaults(&quot;bellySlam&quot;,24.0f,5.0f,3,2.45f,0.0f,0.8f)" methodname="PlayerPrefabSerializesEachAttackWithOriginalDefaults" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="479209928" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000455" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1046" name="PlayerPrefabSerializesEachAttackWithOriginalDefaults(&quot;shockwave&quot;,36.0f,9.0f,2,3.65f,5.0f,0.0f)" fullname="DontFeedTheBeast.Tests.GameplaySceneTests.PlayerPrefabSerializesEachAttackWithOriginalDefaults(&quot;shockwave&quot;,36.0f,9.0f,2,3.65f,5.0f,0.0f)" methodname="PlayerPrefabSerializesEachAttackWithOriginalDefaults" classname="DontFeedTheBeast.Tests.GameplaySceneTests" runstate="Runnable" seed="1503493528" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000265" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+          </test-suite>
+          <test-suite type="TestFixture" id="1050" name="LokmaciPrefabTests" fullname="DontFeedTheBeast.Tests.LokmaciPrefabTests" classname="DontFeedTheBeast.Tests.LokmaciPrefabTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.002737" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1051" name="PrefabHasVisibleModelAudioDistinctWarningsAndDisabledDashTrigger" fullname="DontFeedTheBeast.Tests.LokmaciPrefabTests.PrefabHasVisibleModelAudioDistinctWarningsAndDisabledDashTrigger" methodname="PrefabHasVisibleModelAudioDistinctWarningsAndDisabledDashTrigger" classname="DontFeedTheBeast.Tests.LokmaciPrefabTests" runstate="Runnable" seed="1033006694" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.002263" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1052" name="PlayerAttackStateSourceTests" fullname="DontFeedTheBeast.Tests.PlayerAttackStateSourceTests" classname="DontFeedTheBeast.Tests.PlayerAttackStateSourceTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.003051" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1053" name="ReadsPlayerStatsAndPlanarDistanceAndHonorsGameClockPause" fullname="DontFeedTheBeast.Tests.PlayerAttackStateSourceTests.ReadsPlayerStatsAndPlanarDistanceAndHonorsGameClockPause" methodname="ReadsPlayerStatsAndPlanarDistanceAndHonorsGameClockPause" classname="DontFeedTheBeast.Tests.PlayerAttackStateSourceTests" runstate="Runnable" seed="264774297" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.002609" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1054" name="PlayerWeightVisualTests" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.004585" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1059" name="FormThresholdsHaveNoSizeJump" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.FormThresholdsHaveNoSizeJump" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001058" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1056" name="FormThresholdsHaveNoSizeJump(40.0d)" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.FormThresholdsHaveNoSizeJump(40.0d)" methodname="FormThresholdsHaveNoSizeJump" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" seed="2131261614" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000512" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1057" name="FormThresholdsHaveNoSizeJump(80.0d)" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.FormThresholdsHaveNoSizeJump(80.0d)" methodname="FormThresholdsHaveNoSizeJump" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" seed="82673726" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000105" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1058" name="FormThresholdsHaveNoSizeJump(320.0d)" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.FormThresholdsHaveNoSizeJump(320.0d)" methodname="FormThresholdsHaveNoSizeJump" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" seed="186747475" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000069" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1060" name="GrowthTapersAtHighWeightAndStaysBounded" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.GrowthTapersAtHighWeightAndStaysBounded" methodname="GrowthTapersAtHighWeightAndStaysBounded" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" seed="1726499223" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000353" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1055" name="IncreasesWithinEveryWeightBandAndBeyondTheLargestSample" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.IncreasesWithinEveryWeightBandAndBeyondTheLargestSample" methodname="IncreasesWithinEveryWeightBandAndBeyondTheLargestSample" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" seed="94400646" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000739" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1061" name="PlayerPrefabKeepsVisualAndCollisionOnSeparateObjects" fullname="DontFeedTheBeast.Tests.PlayerWeightVisualTests.PlayerPrefabKeepsVisualAndCollisionOnSeparateObjects" methodname="PlayerPrefabKeepsVisualAndCollisionOnSeparateObjects" classname="DontFeedTheBeast.Tests.PlayerWeightVisualTests" runstate="Runnable" seed="948965677" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001372" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1062" name="ProjectSettingsTests" fullname="DontFeedTheBeast.Tests.ProjectSettingsTests" classname="DontFeedTheBeast.Tests.ProjectSettingsTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001186" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1064" name="DefaultRenderPipelineIsUniversal" fullname="DontFeedTheBeast.Tests.ProjectSettingsTests.DefaultRenderPipelineIsUniversal" methodname="DefaultRenderPipelineIsUniversal" classname="DontFeedTheBeast.Tests.ProjectSettingsTests" runstate="Runnable" seed="1949832631" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000383" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1063" name="SharedAssetsAreSerializedAsText" fullname="DontFeedTheBeast.Tests.ProjectSettingsTests.SharedAssetsAreSerializedAsText" methodname="SharedAssetsAreSerializedAsText" classname="DontFeedTheBeast.Tests.ProjectSettingsTests" runstate="Runnable" seed="2065129984" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000252" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1065" name="StageThreeSceneTests" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.020238" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1074" name="ExpandedArenaBindsRandomSpawningToTheActualWallsAndFloor" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.ExpandedArenaBindsRandomSpawningToTheActualWallsAndFloor" methodname="ExpandedArenaBindsRandomSpawningToTheActualWallsAndFloor" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="1031122936" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.007835" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1073" name="FoodAssetContainsThePublishedGddValues" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.003736" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1066" name="FoodAssetContainsThePublishedGddValues(&quot;bread&quot;,&quot;Ekmek&quot;,10,1.8f,11,0,32)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;bread&quot;,&quot;Ekmek&quot;,10,1.8f,11,0,32)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="830399662" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.001460" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1067" name="FoodAssetContainsThePublishedGddValues(&quot;salad&quot;,&quot;Salata&quot;,20,0.4f,22,3,32)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;salad&quot;,&quot;Salata&quot;,20,0.4f,22,3,32)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="1988794785" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000180" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1068" name="FoodAssetContainsThePublishedGddValues(&quot;lentil-soup&quot;,&quot;Mercimek Çorbası&quot;,40,1.2f,26,2,30)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;lentil-soup&quot;,&quot;Mercimek Çorbası&quot;,40,1.2f,26,2,30)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="1688834989" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000133" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1069" name="FoodAssetContainsThePublishedGddValues(&quot;hamburger&quot;,&quot;Hamburger&quot;,65,5.5f,27,0,28)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;hamburger&quot;,&quot;Hamburger&quot;,65,5.5f,27,0,28)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="2143683996" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000115" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="FoodAssetContainsThePublishedGddValues(&quot;pizza&quot;,&quot;Pizza&quot;,75,7.0f,31,-2,30)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;pizza&quot;,&quot;Pizza&quot;,75,7.0f,31,-2,30)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="1117552807" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000133" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="FoodAssetContainsThePublishedGddValues(&quot;adana&quot;,&quot;Adana Kebap&quot;,75,5.0f,32,6,24)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;adana&quot;,&quot;Adana Kebap&quot;,75,5.0f,32,6,24)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="2059173490" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000113" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1072" name="FoodAssetContainsThePublishedGddValues(&quot;iskender&quot;,&quot;İskender Kebap&quot;,95,7.0f,38,3,24)" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.FoodAssetContainsThePublishedGddValues(&quot;iskender&quot;,&quot;İskender Kebap&quot;,95,7.0f,38,3,24)" methodname="FoodAssetContainsThePublishedGddValues" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="1862771074" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.000117" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1075" name="GameplayBindsStadiumAndFoodToItsOriginalSystems" fullname="DontFeedTheBeast.Tests.StageThreeSceneTests.GameplayBindsStadiumAndFoodToItsOriginalSystems" methodname="GameplayBindsStadiumAndFoodToItsOriginalSystems" classname="DontFeedTheBeast.Tests.StageThreeSceneTests" runstate="Runnable" seed="396017065" result="Passed" start-time="2026-12-10 08:47:45Z" end-time="2026-12-10 08:47:45Z" duration="0.007966" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
