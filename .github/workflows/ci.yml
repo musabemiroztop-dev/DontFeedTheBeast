@@ -22,3 +22,20 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: dotnet test Tests/Repository.Tests/Repository.Tests.csproj --configuration Release
+
+  gait-analysis:
+    name: Chef gait analysis tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run gait analysis regression tests
+        run: |
+          for revision in Revision5C Revision5H Revision5I Revision5J Revision5K; do
+            python -m unittest discover -s "Docs/ReviewEvidence/Stage8Chef/$revision" -p 'test_*.py' -v || exit 1
+          done

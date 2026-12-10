@@ -157,3 +157,90 @@
 
 - Kullanıcının onayladığı FINAL v3 görselleri, sanat ve ses rehberi, arayüz ve performans eki, yemek değerleri, performans hedefleri ve lisans şablonu [Stage8_Final](VisualReferences/Stage8_Final/README_FIRST.md) altında toplandı. [Görsel yön](VisualReferences/VISUAL_DIRECTION.md) bu klasörü Aşama 8 ve sonrası için yetkili kaynak olarak belirler. Önceki sekiz konsept Git geçmişinde tarihsel kayıt olarak erişilebilir.
 - Yemek görseli yalnız stil referansıdır. Sayısal değerler Ders GDD v1.0 §7.1’e, oyun içi gösterim FoodDefinition verisine dayanır. Performans değerleri ölçüm öncesi hedeflerdir. Dokümantasyon aktarımı Aşama 8 geliştirmesinden ayrı yürütülür. [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27)
+
+## 5 Aralık 2026 · Aşama 8 · İlk Şef görsel kabulü
+
+- Onaylı ikinci Şef konseptine göre Blender kaynağı, 60 kg nötr model, tek rig, WeightLoss/WeightGain ve Idle/Walk hazırlandı. Unity’de ayrı ChefPreview prefabi ile ChefArtPreview sahnesi kuruldu. [İlk görsel kabul kanıtları](ReviewEvidence/Stage8Chef/README.md)
+- Ölçek, sekiz kilo kontrolü, 1000 kg üzerindeki büyüme, hedefli EditMode ve izole PlayMode doğrulandı. Oynanış sahnelerine entegrasyon, Run, yüksek kilo animasyon taraması ve donanım performans ölçümü sonraki incelemeye bırakıldı. Şefin görsel onayı bekleniyor. [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27)
+
+### Aynı gün · Şef görsel düzeltmesi
+
+- İlk görsel incelemedeki omuz, şapka, yüz geçişleri, kumaş ve önlük geri bildirimleri taslak PR #30 üzerinde uygulandı. 20–2.000 kg on kontrol noktası, aynı rig ve Idle/Walk klipleriyle ölçüldü. [Karşılaştırmalar ve test kanıtları](ReviewEvidence/Stage8Chef/Revision2/README.md)
+- Şef FBX’i içe aktarılırken animasyondaki sabit kilo eğrileri ayıklandı. Unity EditMode 2/2 ve PlayMode 1/1 geçti. İlk görsel onay bekleniyor.
+
+### Aynı gün · Şef Revizyon 3
+
+- Onaylı Şef çizimine göre ağır formun gövde kesitleri, sırt, bel, kalça, kol ve önlük uyumu yeniden düzenlendi. 60 kg detayları ve 120–2.000 kg yan silueti karşılaştırıldı. Aynı rig ve Idle/Walk klipleri korundu. [Revizyon 3 görselleri ve ölçümleri](ReviewEvidence/Stage8Chef/Revision3/README.md)
+- Blender on ağırlığı ölçtü. Unity EditMode 2/2 ve PlayMode 1/1 geçti. İlk görsel kabul bekleniyor. [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)
+
+### Aynı gün · Şef Revizyon 4
+
+- Sürekli görsel kilo deformasyonu, 120–2.000 kg aralığında göğüs, sırt, bel, kalça, kol ve bacakların hacmini birlikte artırıyor. Önlük eteği ve bel bağı yeniden şekillendirildi, beyaz ceket paneli ceketin yüzeyine alındı ve altı altın düğme şekil hedefleri boyunca yüzeye yerleştirildi.
+- Tek rig ve Idle/Walk klipleriyle 60 ve 500 kg hareket kayıtları, beş kilo için hareket kontrolleri ve aynı ölçekli 500/1.000/2.000 kg ön ve yan panoları alındı. Gerçek oyun hızındaki ayak kayması ölçümü ve görsel kabul açık. [Revizyon 4 kanıtları](ReviewEvidence/Stage8Chef/Revision4/README.md) · [Taslak PR #30](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/30)
+
+## 6 Aralık 2026 · Aşama 8 · Şef Revizyon 5A
+
+- Önlüğün üst yan bağlantısı ağır kilo hedeflerinde bel bağına uyarlandı. 2.000 kg örnek ölçümü 139,73 mm'den 52,79 mm'ye düştü. Kök hızının oyun formülünden alındığı Blender ölçümünde destek ayağı kayması sürdü. Şefin nihai görsel kabulü ve donanım performans doğrulaması açık. [Revizyon 5A kanıtları](ReviewEvidence/Stage8Chef/Revision5/README.md)
+
+### Aynı gün · Şef Revizyon 5B
+
+- Rig'li Şef, yalnızca test sırasında gerçek Gameplay oyuncusuna bağlandı. Dört kiloda ayak konumları, oyun zamanlaması ve destek pencereleri kaydedildi. 1,35× kadans düz yürümede kaymayı azalttı, kök hareketi ile adım mesafesi uyuşmazlığı sürdü. Kadans değişikliği test içinde kaldı. EditMode 60/60 ve iki hedefli PlayMode koşusunda ayrı ayrı 3/3 geçti. [Ölçüm ve Gameplay görüntüleri](ReviewEvidence/Stage8Chef/Revision5B/README.md)
+
+### Şef Revizyon 5D
+
+- 5C Unity Gameplay kayıtları iki ayak, dört ağırlık ve hareket fazlarına göre analiz edildi. 1,35× kadans düz yürüyüşte tepe kaymasını yaklaşık %28–30 azalttı, dönüş girişinde dört ağırlıkta da artırdı. Kök ilerlemesi, gövde dönüşü ve yerel adım katkıları ayrı ölçüldü. [Analiz, grafikler ve Revizyon 5E planı](ReviewEvidence/Stage8Chef/Revision5D/README.md)
+
+## 7 Aralık 2026 · Aşama 8 · Şef Revizyon 5E
+
+- Şef alt görevi proje sahibine [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) üzerinden devredildi. Mevcut PR dalı 5D commit’inden sürdürüldü.
+- Eşleştirilmiş gerçek Gameplay koşularında dünya ankrajı, hıza bağlı adım ve Generic rig IK ile düz yürüyüş p95’i dört kiloda 0,6 mm veya altına indi. Keskin dönüşte ölçülen destek ayağı yüksekliği üretim bağlantısını engelliyor. [5E ölçümleri ve hareket kayıtları](ReviewEvidence/Stage8Chef/Revision5E/README.md)
+
+## 8 Aralık 2026 · Aşama 8 · Şef Revizyon 5F
+
+- İş, Issue #27 üzerinden `f2fe567` WIP aktarımından sürdürüldü. Sabit boy için üst `WeightBulk` düzeltildi. Sekiz Unity eylem klibi kaydedildi. İkinci poz taramasında kliplerin en derin taban penetrasyonu 273,28 mm'den 8,09 mm'ye indi.
+- Dört kiloda Gameplay düz yürüyüşü, hız değişimi, dönüş, 180° yön değişimi, sprint ve duruş ölçüldü. 5E'nin milimetre düzeyindeki performansı, 30 mm dönüş sınırı ve gerçek karşı ayak desteği birlikte kabul ölçütü olarak tutuldu. Kumaş taramasındaki açık kesişimler kalıcı sahne entegrasyonunu bekletiyor. [Ölçümler, testler ve görseller](ReviewEvidence/Stage8Chef/Revision5F/README.md)
+
+### 9 Aralık 2026 · Şef Revizyon 5F devamı
+
+- 520 yeni klip örneğinde ölüm ve omuz atışındaki önlük kesişimleri giderildi. Poz zamanları kaynak klip süresiyle kaydedildi. Kol–karın kesişimleri ayrı açık madde. Hedefli PlayMode 5/5.
+- Aktif pivot sırasında karşı ayağın dünya ankrajı kısa Idle geçişinde korundu. 12 rotada 30 mm dönüş yüksekliği ve karşı ayak desteği doğrulandı. Düz yürüyüş tepe kayması 2,92 mm ölçüldü. Yatay dönüş kayması ve sprint destek yüksekliği nedeniyle kalıcı Gameplay entegrasyonu bekliyor. [5F kanıtları](ReviewEvidence/Stage8Chef/Revision5F/README.md)
+- Ayrı 240 mm yatay kalça telafisi denemesi 12 rotayı tamamladı. 1.000 kg sola dönüşte iyileşme görülürken 2.000 kg sola dönüşte ve 60 kg sprint duruş geçişinde yer değiştirme arttı. Deneme üretim dalına alınmadı.
+- Dönüşteki zemin düzlemi düzeltmesi sprintte de denendi. Taban yükselmesi giderildi, ancak sprint yatay tepe kayması 91,56 mm'den 330,57 mm'ye çıktı. Deneme korunmadı. Sonraki düzeltmede destek devrinin zamanlaması ve gerçek taban teması birlikte doğrulanmalı.
+
+## 9 Aralık 2026 · Aşama 8 · Şef Revizyon 5G
+
+- Dört kiloda üçer tekrarla, üç farklı öngörülü destek devri adayı ölçüldü. Adayların hepsi en az bir dönüş veya fiziksel destek kontrolünde başarısız oldu. 5F IK kodu korundu.
+- Walk ve Sprint için sınırlı kol açısı düzeltmesi eklendi. 60 kg kol–karın kesişimi kamera okuması kapalı taramada önceki 89/94'ten 31/103'e geriledi. 60 kg önlük–pantolon kesişimi ve ağır formlardaki kol–karın kesişimleri sürüyor. Kamera okuması kapalı 12 rotanın dönüş testi geçti. Kalıcı Gameplay bağlantısı ve Windows performans kabulü açık. [5G ölçümleri, oynanış kaydı ve testler](ReviewEvidence/Stage8Chef/Revision5G/README.md)
+
+## Aşama 8 · Şef Revizyon 5H
+
+- Unity Gameplay'de kare başına kök, ayak, IK hedefi ve fiziksel taban teması kaydedildi. 1.000 kg sola dönüşte erişim sorunu önceki sağ dönüşün basışında başlıyor. 2.000 kg sprintte sağ ayağın hedefi, tabanın 30 mm'yi aşmasından 74–79 ms önce erişim dışına çıkıyor.
+- Öngörülü pivot süresi sola dönüşü kısmen iyileştirdi, ancak ağır sprinti kötüleştirdi. Kıyafet adayı 60 kg önlük–pantolon kesişimini artırdı. İki aday üretime alınmadı. Köşe kamera testi, konum örneğini ilgili kare süresiyle karşılaştırıyor. [5H ham kayıtları ve testler](ReviewEvidence/Stage8Chef/Revision5H/README.md)
+
+## Aşama 8 · Şef Revizyon 5I
+
+- Dört ağırlığın eşleştirilmiş Gameplay rotasında fiziksel erişim bütçesi çıkarıldı. 60 kg sprintin medyan koşulunda 95 ms boyunca gereken kök ilerlemesi 538 mm, en elverişli yatay erişim çapı yaklaşık 516 mm.
+- Güncel girdi ve kök hızına bakan iki adım planlama denemesi, kabul eşiklerini birlikte sağlamadı. 5F IK ve 5G kol düzeltmesi korundu. Ayrı Blender poz tekrarında önlük yan açıklığı 60 kg önlük–pantolon kesişimini 25/104'ten 11/104'e indirdi. Unity'de giydirilmiş üretim düzeltmesi ve performans kabulü açık. [5I ölçümleri](ReviewEvidence/Stage8Chef/Revision5I/README.md)
+
+## Aşama 8 · Şef Revizyon 5J
+
+- Önlük yan açıklığı Blender ve FBX'e yerel Shape Key olarak işlendi. Unity'de 60 kg gerçek Gameplay taramasında 11/104 kesişimli poz kaldı. 520 klip pozunda önlük ile ceket, pantolon veya diz arasında kesişim bulunmadı.
+- Sprint döngüsü ve görsel pelvis dönüşü ayrı koşularda ölçüldü. Sprintte destek kayması düştü, ancak diz pozu ve frenleme kabulü açık. Pelvis denemesi dönüş eşiklerini sağlamadı. Hareket adayları üretime alınmadı.
+- Gameplay kayıt aracı GPU okumasını asenkron yapıyor ve PNG kodlamasını rotadan sonraya erteliyor. Görüntülü rota aynı eşikle geçti. [5J hareket, kıyafet ve test kanıtları](ReviewEvidence/Stage8Chef/Revision5J/README.md)
+
+## Aşama 8 · Şef Revizyon 5K
+
+- Özel sprint, frenleme ve 90°/180° dönüş klipleri dört kiloda üçer gerçek Gameplay rotasında ayrı denendi. 60 kg minimum sprint diz açısı 51,4° → 80,1° oldu. Sprintte 60 ve 1.000 kg destek yüksekliği 30 mm'yi aştı. Frenlemede 500 kg çift taban yükselişi 26,8 ms sürdü. Dönüş adayında 60 kg yatay kayması 768,7 mm'ye ulaştı.
+- Yerel önlük karşı biçimi 60 kg kesişimli pozları 11/104'ten 4–5/104'e düşürdü. Geri dönüşte penetrasyon derinleşti. Kilo ve poza duyarlı omuz–dirsek adayı 1.000 ve 2.000 kg'da kol–karın kesişimini azalttı. 500 kg'da 100/104 poz çakıştı.
+- Aday klipler ve kıyafet düzeltmeleri arşivlendi. 5F ayak yerleşimi, 5G kol düzeltmesi, 5J önlük Shape Key'i ve asenkron kamera kaydı teslimde korundu. Kalıcı Gameplay bağlantısı ve Windows Player kabulü açık. [5K rotaları, animasyonlar, BVH taramaları ve test raporları](ReviewEvidence/Stage8Chef/Revision5K/README.md)
+
+## 10 Aralık 2026 · Aşama 8 · Şef Revizyon 5L
+
+- Erişime bağlı sprint ve dönüş adımları, fiziksel taban ölçümüyle dört kiloda üçer rotada değerlendirildi. Sprint destek yüksekliği dört kiloda 30 mm altında kaldı. 500 kg sprint 116,4 mm yatay kayma, 60 kg frenleme 34,1 ms çift taban yükselişi ve 2.000 kg ters dönüş 624,9 mm yatay kayma verdi. Hareket kabulü açık.
+- Düz yürüyüşe bağlı önlük karşı biçimi ve 500–1.000 kg arasında kademeli açılan omuz–dirsek telafisi ayrı kıyafet koşusunda değerlendirildi. Musab'ın incelemesi için normal Gameplay kamerası, yakın plan, animasyon kareleri ve BVH bulguları birlikte kaydedildi. [5L kabul raporu](ReviewEvidence/Stage8Chef/Revision5L/README.md)
+- 5L adayları arşivlendi. Korunan sürümde .NET 82/82, Python 15/15, EditMode 60/60 ve PlayMode 82 geçti, 0 başarısız, 2 koşullu atlama. Üç kişisel AI kayıt dosyası ve paketlenmiş base profil SHA-256 kontrolünden geçti. Kalıcı entegrasyon ve Windows Player kabulü açık.
+
+## Aşama 8A · Şef teslim hazırlığı
+
+- Ders teslimi kapsamı ve kalıcı Şef entegrasyonu için Musab'ın açık kararı Issue #27'de istendi. Bağlantı noktaları belirlendi. Hedefli Unity EditMode 3/3 ve PlayMode 44/44 geçti. Kalıcı entegrasyon onay bekliyor. [8A kabul ve devir notu](ReviewEvidence/Stage8A/README.md)
+- Musab, Şef entegrasyonunu ve ders teslimi kozmetik standardını onayladı. Mevcut Şef normal Player ve Gameplay sahnesine bağlandı. Menü başlangıcı, on animasyon ve kritik oynanış kontrolleri hedefli koşuda geçti. Unity EditMode 9/9, PlayMode 53/53 ve AI SHA-256 4/4. [Onay](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581189628) · [Kabul ve kamera görüntüleri](ReviewEvidence/Stage8A/README.md)

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0,4394154">
+  <test-suite type="TestSuite" id="1000" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.439415" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1076" name="DontFeedTheBeast.EditMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.EditMode.Tests.dll" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.426845" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25900" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1077" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.424415" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1078" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="60" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.420549" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1036" name="ChefArtPreviewTests" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.412831" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1039" name="ChefModelImportsASharedRigWithMorphTargetsAndTwoClips" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests.ChefModelImportsASharedRigWithMorphTargetsAndTwoClips" methodname="ChefModelImportsASharedRigWithMorphTargetsAndTwoClips" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" seed="1343185549" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.064484" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests.ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight" methodname="ChefPrefabDeformsContinuouslyAndKeepsTheFootHeight" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" seed="185363086" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.204996" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints" fullname="DontFeedTheBeast.Tests.ChefArtPreviewTests.ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints" methodname="ChefUniformBoundsRemainContinuousAtVisualAndAbilityCheckpoints" classname="DontFeedTheBeast.Tests.ChefArtPreviewTests" runstate="Runnable" seed="262389416" result="Passed" start-time="2026-12-10 09:10:48Z" end-time="2026-12-10 09:10:48Z" duration="0.119216" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

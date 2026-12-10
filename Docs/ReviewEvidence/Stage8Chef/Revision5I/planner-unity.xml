@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95,5317075">
+  <test-suite type="TestSuite" id="1104" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.531708" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1098" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.524225" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="23656" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1099" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.523240" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1100" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.522333" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1018" name="ChefGameplayGaitTests" fullname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" classname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.520688" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1019" name="RecordsTheImportedChefOverRealGameplayMovement" fullname="DontFeedTheBeast.Tests.ChefGameplayGaitTests.RecordsTheImportedChefOverRealGameplayMovement" methodname="RecordsTheImportedChefOverRealGameplayMovement" classname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" runstate="Runnable" seed="603124493" result="Failed" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.509777" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  turn_right at 60 kg, repeat 1: 142,9 mm
+turn_left at 60 kg, repeat 1: 388,2 mm
+turn_left at 60 kg, repeat 1: 13 pivot samples without a grounded opposite foot
+reverse_back at 60 kg, repeat 1: 392,7 mm
+reverse_back at 60 kg, repeat 1: 6 pivot samples without a grounded opposite foot
+reverse_forward at 60 kg, repeat 1: 287,2 mm
+reverse_forward at 60 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+quick_right at 60 kg, repeat 1: 341,1 mm
+quick_right at 60 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+quick_left at 60 kg, repeat 1: 345,7 mm
+quick_left at 60 kg, repeat 1: 3 pivot samples without a grounded opposite foot
+quick_right_again at 60 kg, repeat 1: 152,5 mm
+quick_right_again at 60 kg, repeat 1: 1 pivot samples without a grounded opposite foot
+turn_right at 500 kg, repeat 1: 306,2 mm
+turn_right at 500 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+turn_left at 500 kg, repeat 1: 345,3 mm
+turn_left at 500 kg, repeat 1: 10 pivot samples without a grounded opposite foot
+reverse_back at 500 kg, repeat 1: 347,9 mm
+reverse_back at 500 kg, repeat 1: 6 pivot samples without a grounded opposite foot
+reverse_forward at 500 kg, repeat 1: 274,4 mm
+quick_right at 500 kg, repeat 1: 85,4 mm
+quick_left at 500 kg, repeat 1: 185,0 mm
+quick_left at 500 kg, repeat 1: 1 pivot samples without a grounded opposite foot
+quick_right_again at 500 kg, repeat 1: 49,4 mm
+quick_right_again at 500 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+turn_right at 1000 kg, repeat 1: 68,6 mm
+turn_left at 1000 kg, repeat 1: 274,6 mm
+turn_left at 1000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+reverse_back at 1000 kg, repeat 1: 202,7 mm
+reverse_back at 1000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+reverse_forward at 1000 kg, repeat 1: 214,3 mm
+quick_right at 1000 kg, repeat 1: 247,7 mm
+quick_left at 1000 kg, repeat 1: 250,5 mm
+quick_left at 1000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+quick_right_again at 1000 kg, repeat 1: 153,5 mm
+quick_right_again at 1000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+turn_right at 2000 kg, repeat 1: 321,2 mm
+turn_right at 2000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+turn_left at 2000 kg, repeat 1: 374,7 mm
+turn_left at 2000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+reverse_back at 2000 kg, repeat 1: 319,2 mm
+reverse_back at 2000 kg, repeat 1: 9 pivot samples without a grounded opposite foot
+reverse_forward at 2000 kg, repeat 1: 124,9 mm
+quick_right at 2000 kg, repeat 1: 150,0 mm
+quick_left at 2000 kg, repeat 1: 153,2 mm
+quick_left at 2000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+quick_right_again at 2000 kg, repeat 1: 123,2 mm
+quick_right_again at 2000 kg, repeat 1: 5 pivot samples without a grounded opposite foot
+turn_right at 60 kg, repeat 2: 140,4 mm
+turn_left at 60 kg, repeat 2: 384,8 mm
+turn_left at 60 kg, repeat 2: 12 pivot samples without a grounded opposite foot
+reverse_back at 60 kg, repeat 2: 391,3 mm
+reverse_back at 60 kg, repeat 2: 6 pivot samples without a grounded opposite foot
+reverse_forward at 60 kg, repeat 2: 284,6 mm
+reverse_forward at 60 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+quick_right at 60 kg, repeat 2: 340,5 mm
+quick_right at 60 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+quick_left at 60 kg, repeat 2: 344,9 mm
+quick_left at 60 kg, repeat 2: 3 pivot samples without a grounded opposite foot
+quick_right_again at 60 kg, repeat 2: 152,8 mm
+quick_right_again at 60 kg, repeat 2: 2 pivot samples without a grounded opposite foot
+turn_right at 500 kg, repeat 2: 307,0 mm
+turn_right at 500 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+turn_left at 500 kg, repeat 2: 343,6 mm
+turn_left at 500 kg, repeat 2: 10 pivot samples without a grounded opposite foot
+reverse_back at 500 kg, repeat 2: 349,8 mm
+reverse_back at 500 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+reverse_forward at 500 kg, repeat 2: 273,6 mm
+quick_right at 500 kg, repeat 2: 92,2 mm
+quick_left at 500 kg, repeat 2: 185,2 mm
+quick_left at 500 kg, repeat 2: 2 pivot samples without a grounded opposite foot
+quick_right_again at 500 kg, repeat 2: 49,4 mm
+quick_right_again at 500 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+turn_right at 1000 kg, repeat 2: 71,1 mm
+turn_left at 1000 kg, repeat 2: 271,7 mm
+turn_left at 1000 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+reverse_back at 1000 kg, repeat 2: 203,1 mm
+reverse_back at 1000 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+reverse_forward at 1000 kg, repeat 2: 216,0 mm
+quick_right at 1000 kg, repeat 2: 247,0 mm
+quick_left at 1000 kg, repeat 2: 249,8 mm
+quick_left at 1000 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+quick_right_again at 1000 kg, repeat 2: 154,3 mm
+quick_right_again at 1000 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+turn_right at 2000 kg, repeat 2: 320,9 mm
+turn_right at 2000 kg, repeat 2: 6 pivot samples without a grounded opposite foot
+turn_left at 2000 kg, repeat 2: 373,2 mm
+turn_left at 2000 kg, repeat 2: 6 pivot samples without a grounded opposite foot
+reverse_back at 2000 kg, repeat 2: 318,5 mm
+reverse_back at 2000 kg, repeat 2: 8 pivot samples without a grounded opposite foot
+reverse_forward at 2000 kg, repeat 2: 123,6 mm
+quick_right at 2000 kg, repeat 2: 150,9 mm
+quick_left at 2000 kg, repeat 2: 152,9 mm
+quick_left at 2000 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+quick_right_again at 2000 kg, repeat 2: 123,2 mm
+quick_right_again at 2000 kg, repeat 2: 5 pivot samples without a grounded opposite foot
+turn_right at 60 kg, repeat 3: 140,1 mm
+turn_left at 60 kg, repeat 3: 384,9 mm
+turn_left at 60 kg, repeat 3: 13 pivot samples without a grounded opposite foot
+reverse_back at 60 kg, repeat 3: 390,4 mm
+reverse_back at 60 kg, repeat 3: 6 pivot samples without a grounded opposite foot
+reverse_forward at 60 kg, repeat 3: 284,7 mm
+reverse_forward at 60 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+quick_right at 60 kg, repeat 3: 340,2 mm
+quick_right at 60 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+quick_left at 60 kg, repeat 3: 344,8 mm
+quick_left at 60 kg, repeat 3: 4 pivot samples without a grounded opposite foot
+quick_right_again at 60 kg, repeat 3: 153,9 mm
+quick_right_again at 60 kg, repeat 3: 1 pivot samples without a grounded opposite foot
+turn_right at 500 kg, repeat 3: 310,0 mm
+turn_right at 500 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+turn_left at 500 kg, repeat 3: 340,1 mm
+turn_left at 500 kg, repeat 3: 11 pivot samples without a grounded opposite foot
+reverse_back at 500 kg, repeat 3: 348,1 mm
+reverse_back at 500 kg, repeat 3: 6 pivot samples without a grounded opposite foot
+reverse_forward at 500 kg, repeat 3: 274,7 mm
+quick_right at 500 kg, repeat 3: 85,0 mm
+quick_left at 500 kg, repeat 3: 184,7 mm
+quick_left at 500 kg, repeat 3: 2 pivot samples without a grounded opposite foot
+quick_right_again at 500 kg, repeat 3: 51,2 mm
+quick_right_again at 500 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+turn_right at 1000 kg, repeat 3: 66,1 mm
+turn_left at 1000 kg, repeat 3: 271,8 mm
+turn_left at 1000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+reverse_back at 1000 kg, repeat 3: 203,7 mm
+reverse_back at 1000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+reverse_forward at 1000 kg, repeat 3: 217,2 mm
+quick_right at 1000 kg, repeat 3: 247,5 mm
+quick_left at 1000 kg, repeat 3: 250,2 mm
+quick_left at 1000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+quick_right_again at 1000 kg, repeat 3: 152,9 mm
+quick_right_again at 1000 kg, repeat 3: 6 pivot samples without a grounded opposite foot
+turn_right at 2000 kg, repeat 3: 323,6 mm
+turn_right at 2000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+turn_left at 2000 kg, repeat 3: 374,6 mm
+turn_left at 2000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+reverse_back at 2000 kg, repeat 3: 320,3 mm
+reverse_back at 2000 kg, repeat 3: 8 pivot samples without a grounded opposite foot
+reverse_forward at 2000 kg, repeat 3: 126,4 mm
+quick_right at 2000 kg, repeat 3: 152,1 mm
+quick_left at 2000 kg, repeat 3: 154,0 mm
+quick_left at 2000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+quick_right_again at 2000 kg, repeat 3: 122,5 mm
+quick_right_again at 2000 kg, repeat 3: 5 pivot samples without a grounded opposite foot
+  Expected: <empty>
+  But was:  < "turn_right at 60 kg, repeat 1: 142,9 mm", "turn_left at 60 kg, repeat 1: 388,2 mm", "turn_left at 60 kg, repeat 1: 13 pivot samples without a grounded opposite foot", "reverse_back at 60 kg, repeat 1: 392,7 mm", "reverse_back at 60 kg, repeat 1: 6 pivot samples without a grounded opposite foot", "reverse_forward at 60 kg, repeat 1: 287,2 mm", "reverse_forward at 60 kg, repeat 1: 5 pivot samples without a grounded opposite foot", "quick_right at 60 kg, repeat 1: 341,1 mm", "quick_right at 60 kg, repeat 1: 5 pivot samples without a grounded opposite foot", "quick_left at 60 kg, repeat 1: 345,7 mm"... >
+]]></message>
+                <stack-trace><![CDATA[at DontFeedTheBeast.Tests.ChefGameplayGaitTests+<RecordsTheImportedChefOverRealGameplayMovement>d__6.MoveNext () [0x016cf] in C:\Users\husey\Documents\Codex\2026-11-22\bursa-tekni-k-ni-versi-tesi\work\DontFeedTheBeast-stage8\Assets\_Game\Tests\PlayMode\ChefGameplayGaitTests.cs:404
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Chef gait preview_plan 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving contacts=275/251
+Chef gait preview_plan 500 kg: walk=3,328, slowed=2,163 m/s, turn=180,0°, moving contacts=328/321
+Chef gait preview_plan 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=332/309
+Chef gait preview_plan 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=337/292
+Chef gait preview_plan 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving contacts=276/255
+Chef gait preview_plan 500 kg: walk=3,328, slowed=2,163 m/s, turn=180,0°, moving contacts=332/322
+Chef gait preview_plan 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=337/317
+Chef gait preview_plan 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=341/296
+Chef gait preview_plan 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving contacts=278/256
+Chef gait preview_plan 500 kg: walk=3,328, slowed=2,163 m/s, turn=180,0°, moving contacts=328/323
+Chef gait preview_plan 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=334/311
+Chef gait preview_plan 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=340/298
+Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

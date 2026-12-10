@@ -191,7 +191,7 @@ namespace DontFeedTheBeast.Tests
 
             stats.ApplyResourceDelta(weightKg: 1940d);
             yield return null;
-            var chef = player.Find("Replaceable Player Visual/Chef Prototype");
+            var chef = player.GetComponentInChildren<ChefWeightVisual>();
             Assert.That(chef, Is.Not.Null);
             float crownHeight = chef.GetComponentsInChildren<Renderer>().Max(renderer => renderer.bounds.max.y);
             Vector3 feet = camera.WorldToViewportPoint(player.position);
@@ -223,10 +223,13 @@ namespace DontFeedTheBeast.Tests
                 float end = Time.time + (leg == 0 ? 1.6f : 1.45f);
                 while (Time.time < end)
                 {
+                    // The coroutine resumes before the next LateUpdate. The
+                    // measured camera step belongs to the frame being yielded.
+                    float cameraDeltaTime = Time.deltaTime;
                     yield return null;
                     Vector3 chef = camera.WorldToViewportPoint(player.position + Vector3.up);
                     float cameraStep = Vector3.Distance(previousCameraPosition, camera.transform.position);
-                    Assert.That(cameraStep, Is.LessThan(14f * Time.deltaTime + .02f));
+                    Assert.That(cameraStep, Is.LessThan(14f * cameraDeltaTime + .02f));
                     previousCameraPosition = camera.transform.position;
                     Assert.That(Quaternion.Angle(camera.transform.rotation, Quaternion.Euler(50f, 45f, 0f)), Is.LessThan(.1f));
                     Assert.That(Mathf.Abs(camera.transform.position.x), Is.LessThan(22.5f));

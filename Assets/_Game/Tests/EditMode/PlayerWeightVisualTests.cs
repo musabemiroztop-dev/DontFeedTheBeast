@@ -45,9 +45,11 @@ namespace DontFeedTheBeast.Tests
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/Player.prefab");
             Assert.That(prefab, Is.Not.Null);
-            var visual = prefab.transform.Find("Replaceable Player Visual");
+            Assert.That(prefab.transform.Find("Replaceable Player Visual").gameObject.activeSelf, Is.False);
+            var visual = prefab.transform.Find("Chef");
             Assert.That(visual, Is.Not.Null);
-            Assert.That(visual.GetComponent("PlayerWeightVisual"), Is.Not.Null);
+            Assert.That(visual.GetComponent("ChefWeightVisual"), Is.Not.Null);
+            Assert.That(prefab.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
             Assert.That(visual.GetComponentsInChildren<Collider>(true), Is.Empty);
             Assert.That(prefab.GetComponent<CharacterController>(), Is.Not.Null);
         }

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Failed(Child)" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33,586191">
+  <test-suite type="TestSuite" id="1104" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.586191" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1098" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.574793" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="11744" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1099" name="DontFeedTheBeast" fullname="DontFeedTheBeast" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.572911" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1100" name="Tests" fullname="DontFeedTheBeast.Tests" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.571301" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1018" name="ChefGameplayGaitTests" fullname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" classname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" runstate="Runnable" testcasecount="1" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.568259" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1019" name="RecordsTheImportedChefOverRealGameplayMovement" fullname="DontFeedTheBeast.Tests.ChefGameplayGaitTests.RecordsTheImportedChefOverRealGameplayMovement" methodname="RecordsTheImportedChefOverRealGameplayMovement" classname="DontFeedTheBeast.Tests.ChefGameplayGaitTests" runstate="Runnable" seed="1639948644" result="Failed" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.549046" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  turn_right at 60 kg, repeat 1: only 3 grounded support samples
+  Expected: <empty>
+  But was:  < "turn_right at 60 kg, repeat 1: only 3 grounded support samples" >
+]]></message>
+                <stack-trace><![CDATA[at DontFeedTheBeast.Tests.ChefGameplayGaitTests+<RecordsTheImportedChefOverRealGameplayMovement>d__6.MoveNext () [0x015e8] in C:\Users\husey\Documents\Codex\2026-11-22\bursa-tekni-k-ni-versi-tesi\work\DontFeedTheBeast-stage8\Assets\_Game\Tests\PlayMode\ChefGameplayGaitTests.cs:369
+at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
+]]></stack-trace>
+              </failure>
+              <output><![CDATA[Chef gait pivot_ik 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving contacts=99/104
+Chef gait pivot_ik 500 kg: walk=3,328, slowed=2,163 m/s, turn=180,0°, moving contacts=302/334
+Chef gait pivot_ik 1000 kg: walk=3,029, slowed=1,969 m/s, turn=180,0°, moving contacts=305/303
+Chef gait pivot_ik 2000 kg: walk=2,896, slowed=1,882 m/s, turn=180,0°, moving contacts=104/120
+Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

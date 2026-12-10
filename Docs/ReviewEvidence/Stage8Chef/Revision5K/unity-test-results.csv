@@ -1,0 +1,12 @@
+run,routes,result,total,passed,failed,skipped,xml
+sprint,12,Passed,1,1,0,0,sprint-unity.xml
+brake,12,Passed,1,1,0,0,brake-unity.xml
+pivot,12,Passed,1,1,0,0,pivot-unity.xml
+apron_fixed,12,Passed,1,1,0,0,apron_fixed-unity.xml
+apron_knee,12,Passed,1,1,0,0,apron_knee-unity.xml
+arms,12,Passed,1,1,0,0,arms-unity.xml
+apron_travel,12,Passed,1,1,0,0,apron_travel-unity.xml
+gallery,4,Passed,1,1,0,0,gallery-unity.xml
+actions,,Passed,4,4,0,0,actions-unity.xml
+edit,,Passed,60,60,0,0,edit-unity.xml
+play,12,Skipped:Ignored,84,82,0,2,play-unity.xml

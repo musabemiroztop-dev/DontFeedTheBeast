@@ -20,6 +20,7 @@ namespace DontFeedTheBeast.Player
         public const int MaximumHealth = PlayerResources.MaximumHealth;
 
         public PlayerResourceSnapshot Current => Resources.Current;
+        public PlayerActivity LastActivity { get; private set; }
         public double CombatProtectionRemaining => Resources.GetCombatProtectionRemaining(SimulationTime);
 
         public event Action<PlayerResourceSnapshot> ResourcesChanged;
@@ -38,6 +39,7 @@ namespace DontFeedTheBeast.Player
             PlayerResourceSnapshot before = Current;
             Resources.Reset();
             activity = PlayerActivity.Resting;
+            LastActivity = PlayerActivity.Resting;
             gameClock?.MarkRunStart();
             PublishChanges(before);
             RunReset?.Invoke();
@@ -84,6 +86,7 @@ namespace DontFeedTheBeast.Player
         internal void ReportActivity(PlayerActivity performed)
         {
             activity = performed;
+            LastActivity = performed;
         }
 
         private void Update()
