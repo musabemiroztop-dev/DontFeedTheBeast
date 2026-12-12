@@ -75,7 +75,11 @@ namespace DontFeedTheBeast.AI
             TrainingCount = trainingCount;
         }
 
-        public AttackActions SelectAction(int state, AttackActions validActions, double epsilon, Random random)
+        public AttackActions SelectAction(int state, AttackActions validActions, double epsilon, Random random) =>
+            SelectAction(state, validActions, epsilon, random, out _, out _);
+
+        internal AttackActions SelectAction(int state, AttackActions validActions, double epsilon, Random random,
+            out bool explore, out int candidateCount)
         {
             ValidateState(state);
             ValidateMask(validActions);
@@ -83,10 +87,12 @@ namespace DontFeedTheBeast.AI
                 throw new ArgumentOutOfRangeException(nameof(epsilon));
             if (random == null)
                 throw new ArgumentNullException(nameof(random));
+            explore = false;
+            candidateCount = 0;
             if (validActions == AttackActions.None)
                 return AttackActions.None;
 
-            bool explore = random.NextDouble() < epsilon;
+            explore = random.NextDouble() < epsilon;
             double bestValue = double.NegativeInfinity;
             AttackActions candidates = AttackActions.None;
             int count = 0;
@@ -109,6 +115,7 @@ namespace DontFeedTheBeast.AI
                 count++;
             }
 
+            candidateCount = count;
             int choice = random.Next(count);
             for (int index = 0; index < ActionCount; index++)
             {

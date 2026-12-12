@@ -37,12 +37,17 @@ namespace DontFeedTheBeast.AI
         public AttackAttempt Attempt { get; }
         public AttackOutcome Outcome { get; }
         public double? Reward { get; }
+        public double QBefore { get; }
+        public double QAfter { get; }
 
-        internal AttackResolution(AttackAttempt attempt, AttackOutcome outcome, double? reward)
+        internal AttackResolution(AttackAttempt attempt, AttackOutcome outcome, double? reward,
+            double qBefore, double qAfter)
         {
             Attempt = attempt;
             Outcome = outcome;
             Reward = reward;
+            QBefore = qBefore;
+            QAfter = qAfter;
         }
     }
 
@@ -74,11 +79,12 @@ namespace DontFeedTheBeast.AI
                 AttackOutcome.TechnicalCancel => null,
                 _ => throw new ArgumentOutOfRangeException(nameof(outcome))
             };
+            double before = policy.GetValue(attempt.State, attempt.Action);
             if (reward is double trainingReward)
                 policy.Update(attempt.State, attempt.Action, trainingReward, nextState, nextValidActions);
 
             pending.Remove(id);
-            resolution = new AttackResolution(attempt, outcome, reward);
+            resolution = new AttackResolution(attempt, outcome, reward, before, policy.GetValue(attempt.State, attempt.Action));
             return true;
         }
     }

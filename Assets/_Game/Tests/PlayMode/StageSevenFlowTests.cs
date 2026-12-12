@@ -144,6 +144,10 @@ namespace DontFeedTheBeast.Tests
             var enemyDirector = Require<LokmaciDirector>(GameplayPath);
             var flow = Require<GameplayFlow>(GameplayPath);
             yield return Until(() => foodDirector.ActiveFoods.Count > 0, "Waiting for the first food.");
+            var firstPanel = Require<AIDiagnosticsPanel>(GameplayPath).transform.Find("AI Telemetry");
+            QueueKeys(Key.F3);
+            yield return Until(() => firstPanel.gameObject.activeSelf, "F3 should show the Gameplay AI panel.");
+            QueueKeys();
 
             FoodInstance food = foodDirector.ActiveFoods[0];
             PlacePlayer(player, food.Position);
@@ -185,6 +189,7 @@ namespace DontFeedTheBeast.Tests
             Require<IsometricFollowCamera>(GameplayPath).SkipIntroduction(includeFutureRuns: true);
             flow = Require<GameplayFlow>(GameplayPath);
             player = Require<PlayerStats>(GameplayPath);
+            Assert.That(Require<AIDiagnosticsPanel>(GameplayPath).transform.Find("AI Telemetry").gameObject.activeSelf, Is.False);
             Assert.That(player.GetComponentsInChildren<ChefPlayerAnimation>(), Has.Length.EqualTo(1));
             Assert.That(player.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
             Assert.That(UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None),
@@ -210,6 +215,7 @@ namespace DontFeedTheBeast.Tests
             yield return Until(() => SceneManager.GetSceneByPath(MainMenuPath).isLoaded &&
                                      !SceneManager.GetSceneByPath(GameplayPath).isLoaded,
                 "Returning to the menu should replace Gameplay.");
+            Assert.That(Find<AIDiagnosticsPanel>(MainMenuPath), Is.Null);
             Assert.That(UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single(), Is.SameAs(audio));
             Assert.That(audio.GetComponents<AudioSource>().Single(source => source.loop), Is.SameAs(music));
             Assert.That(UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None),

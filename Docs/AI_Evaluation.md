@@ -60,3 +60,11 @@ Bu bölüm PR #23'ün birleşmiş ilk uygulamasını belgeler. Aşağıdaki mode
 ## 2 Aralık 2026 · Canlı Editor ve Windows Player ek ölçümü
 
 İzole Unity 6000.3.29f1 Editor turlarında model A1, A2 ve A3'ün her birini seçti ve fiziksel temasla sonuçlandırdı. Eğitimsiz kişisel profil 0 → 5, ön eğitimli kişisel profil 108 → 113 oldu. On benzersiz AttackID için ödül +10, ziyaret artışı 1 ve eğitim sayacı artışı 1 olarak ölçüldü. İki profilin ölüm checkpoint'i ayrı yazıldı. Eğitimsiz profil Editor tekrarında 5'ten yüklendi ve ayrı Windows Player çalıştırmasından sonra 10'a ulaştı. Eğitimli dosya Windows koşusunda 113'te kaldı. On canlı örnek durağan hedefe isabet içeriyor. Farklı savunma rotaları ve model başarımı için önceki 180 saldırılık deney ayrı kanıt olarak tutuluyor. [Canlı saldırı CSV'si](ReviewEvidence/Stage6/Live/live-attacks.csv)
+
+## Aşama 9A · Canlı karar ve profil karşılaştırması
+
+F3, Gameplay'de varsayılan olarak kapalı gözlem panelini açar. Panel canlı duruma ait üç Q değerini ve son saldırı kararının ayrı durum numarasını gösterir. Seçim yolu, eşit Q değerleri, karar anındaki epsilon ve sonuçta yazılan Q değişimi mevcut AI olaylarından gelir. Öğrenme toplamı profile, isabet ve ıska sayaçları açık turun etkin profiline aittir.
+
+Güncel iki profil karşılaştırması aynı başlangıç uzaklıklarını, ağırlıkları, rotaları ve tohumları kullanır. Lokmacı saldırıyı kendi politikasıyla seçer. Ölçüm otomatik oyuncu girdileri ve gerçek Gameplay çarpışmalarıyla yapılır. Yöntem ve sonuçlar [9A kabul raporunda](ReviewEvidence/Stage9A/README.md) yer alır.
+
+48 doğal seçimde 48 benzersiz AttackID, 22 isabet ve 26 ıska kaydedildi. Eğitimsiz kişisel profil 0 → 24, ön eğitimli kişisel profil 108 → 132 oldu. Her sonuç ilgili hücreyi ve sayacı bir kez güncelledi. F3 doğrulaması paneli gerçek karar ve Q değişimiyle karşılaştırdı. [Ham saldırı kaydı](ReviewEvidence/Stage9A/stage9a-attacks.csv)

@@ -44,8 +44,10 @@ namespace DontFeedTheBeast.Enemy
         public AttackResolution? LastResolution { get; private set; }
         public event Action Defeated;
         internal event Action<AttackResolution> AttackResolved;
+        internal event Action<AttackDecision> AttackSelected;
         internal bool IsApplyingDamage { get; private set; }
         internal Vector3 PlayerPosition => player.transform.position;
+        internal bool TryReadCurrentState(out int state) => stateSource.TryRead(transform.position, out state);
         internal LokmaciAnimation Presentation => presentation;
 
         public void Initialize(PlayerStats target, GameClock gameClock, Rect arenaBounds,
@@ -161,6 +163,7 @@ namespace DontFeedTheBeast.Enemy
                 launched = false;
                 bombBurst.gameObject.SetActive(false);
                 running.Warn(PlayerPosition);
+                AttackSelected?.Invoke(coordinator.LastDecision);
                 presentation?.Warn(attempt.Action, running.WarningSeconds);
                 if (attempt.Action == AttackActions.A2)
                     AudioDirector.Play(SoundCue.BombWarning);
