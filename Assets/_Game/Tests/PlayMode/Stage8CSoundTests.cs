@@ -54,7 +54,9 @@ namespace DontFeedTheBeast.Tests
             try
             {
                 AudioListener.pause = false;
-                foreach (SoundCue cue in Enum.GetValues(typeof(SoundCue)))
+                var cues = (SoundCue[])Enum.GetValues(typeof(SoundCue));
+                Assert.That(cues, Has.Length.EqualTo(20));
+                foreach (SoundCue cue in cues)
                 {
                     var clip = Resources.Load<AudioClip>("Stage8C/" + cue);
                     Assert.That(clip, Is.Not.Null, cue.ToString());

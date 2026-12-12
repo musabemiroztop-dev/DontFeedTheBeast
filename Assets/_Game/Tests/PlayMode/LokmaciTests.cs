@@ -178,28 +178,35 @@ namespace DontFeedTheBeast.Tests
 
             if (action == AttackActions.A1)
             {
+                Assert.That(sound.Cues.Contains(SoundCue.ProjectileThrow), Is.False);
                 Transform shot = enemy.transform.Find("A1 Food Projectile");
                 yield return Until(() => shot.gameObject.activeInHierarchy, "waiting for the projectile");
                 Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Throw"), Is.True);
+                Assert.That(sound.Cues, Does.Contain(SoundCue.ProjectileThrow));
                 Capture("a1-throw");
                 Vector3 initial = shot.position;
                 yield return Until(() => Vector3.Distance(initial, shot.position) > .15f, "checking projectile motion");
             }
             if (action == AttackActions.A2)
             {
+                Assert.That(sound.Cues, Does.Contain(SoundCue.BombWarning));
                 yield return new WaitForSeconds(.9f);
                 Assert.That(enemy.CurrentAttack.HasValue, Is.True);
                 Assert.That(player.Current.Health, Is.EqualTo(health));
+                Assert.That(sound.Cues.Contains(SoundCue.BombBurst), Is.False);
                 Capture("a2-bomb");
             }
             if (action == AttackActions.A3)
             {
+                Assert.That(sound.Cues, Does.Contain(SoundCue.DashWarning));
+                Assert.That(sound.Cues.Contains(SoundCue.DashRush), Is.False);
                 var dash = enemy.GetComponent<DashAttack>();
                 Assert.That(dash.HitboxActive, Is.False);
                 Vector3 before = enemy.transform.position;
                 yield return Until(() => dash.HitboxActive, "waiting for the active dash hitbox");
                 Assert.That(enemy.transform.position.x, Is.GreaterThan(before.x));
                 yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Charge"), "charge pose");
+                Assert.That(sound.Cues, Does.Contain(SoundCue.DashRush));
                 Capture("a3-charge");
             }
 

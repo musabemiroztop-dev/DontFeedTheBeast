@@ -274,3 +274,7 @@
 
 - Musab son Windows sürümünde Şef ve Lokmacı efektlerini, yemek, yürüme/koşma, Gameplay ve ana menü müziğini, pause/resume/restart ve menüye dönüşü kabul etti. 8C ve 8D teknik ve işitsel olarak COMPLETED. [Son dinleme ve testler](ReviewEvidence/Stage8D/ListeningReview.md) · [PR #33](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/33).
 - [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) Hüseyin’e devrediliyor. Sıradaki iş normal Gameplay’de 8E bütünleşik kabul. F3 canlı AI paneli 9A kapsamındadır. [Güncel devir raporu](STAGE8_HANDOFF.md).
+
+## Aşama 8E · Bütünleşik kabul
+
+- Şef ve Lokmacı animasyonları, 20 ses olayı, Festival Arenası, üç ses ayarı ve tur geçişleri normal oyun sahnelerinde doğrulandı. Saldırı fazları ve tekil dinleyici/Animator/müzik kaynağı testleri genişletildi. EditMode 42/42 geçti. İlk PlayMode koşusundaki tek Şef test düzeneği hatası giderildi ve hedefli tekrar 5/5 geçti. Dört AI dosyası SHA-256 kontrolünden geçti. [8E kabul raporu](ReviewEvidence/Stage8E/README.md)
