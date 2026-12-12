@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using DontFeedTheBeast.AI;
 using DontFeedTheBeast.Core;
@@ -30,10 +31,15 @@ namespace DontFeedTheBeast.Enemy
         private double deathVisualEndsAt;
         private string profileStorageDirectory;
         private AIProfileId activeProfile = AIProfileId.UntrainedPersonal;
+        private readonly Queue<AttackResolution> history = new(5);
 
         public LokmaciEnemy Active { get; private set; }
         public AIProfileId ActiveProfile => activeProfile;
         public QLearningPolicy Policy => policy;
+        internal AttackDecision? LastDecision { get; private set; }
+        internal int HitCount { get; private set; }
+        internal int MissCount { get; private set; }
+        internal IReadOnlyCollection<AttackResolution> RecentAttacks => history;
 
         public bool SetProfile(AIProfileId profileId)
         {
@@ -53,6 +59,7 @@ namespace DontFeedTheBeast.Enemy
             reactions.Clear();
             QProfileSnapshot.FromPolicy(profileId, loaded).ApplyTo(policy);
             activeProfile = profileId;
+            ResetTrace();
             if (useSessionProfile)
                 AIProfileSession.SelectProfile(profileId);
             return true;
@@ -78,6 +85,7 @@ namespace DontFeedTheBeast.Enemy
 
         private void OnEnable()
         {
+            ResetTrace();
             if (persistProfile)
             {
                 // Keep reads and writes on the path selected for this activation.
@@ -119,6 +127,7 @@ namespace DontFeedTheBeast.Enemy
             Active.Initialize(player, clock, bounds, policy, random, reactions);
             Active.Defeated += OnDefeated;
             Active.AttackResolved += OnAttackResolved;
+            Active.AttackSelected += OnAttackSelected;
         }
 
         private void OnPlayerDied()
@@ -133,8 +142,24 @@ namespace DontFeedTheBeast.Enemy
 
         private void OnAttackResolved(AttackResolution resolution)
         {
+            if (history.Count == 5)
+                history.Dequeue();
+            history.Enqueue(resolution);
+            if (resolution.Outcome == AttackOutcome.Hit)
+                HitCount++;
+            if (resolution.Outcome == AttackOutcome.Missed)
+                MissCount++;
             if (resolution.Outcome == AttackOutcome.Hit && !player.Current.IsAlive)
                 SaveProfile();
+        }
+
+        private void OnAttackSelected(AttackDecision decision) => LastDecision = decision;
+
+        private void ResetTrace()
+        {
+            LastDecision = null;
+            history.Clear();
+            HitCount = MissCount = 0;
         }
 
         private void OnDefeated()
@@ -163,6 +188,7 @@ namespace DontFeedTheBeast.Enemy
         private void ResetRun()
         {
             RemoveActive();
+            ResetTrace();
             RemoveDeathVisual();
             reactions.Clear();
             spawnAt = clock.ElapsedTime + initialDelay;
@@ -177,6 +203,7 @@ namespace DontFeedTheBeast.Enemy
             Active = null;
             previous.Defeated -= OnDefeated;
             previous.AttackResolved -= OnAttackResolved;
+            previous.AttackSelected -= OnAttackSelected;
             previous.gameObject.SetActive(false);
             Destroy(previous.gameObject);
         }

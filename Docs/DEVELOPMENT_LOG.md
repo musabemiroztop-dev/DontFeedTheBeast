@@ -278,3 +278,8 @@
 ## Aşama 8E · Bütünleşik kabul
 
 - Şef ve Lokmacı animasyonları, 20 ses olayı, Festival Arenası, üç ses ayarı ve tur geçişleri normal oyun sahnelerinde doğrulandı. Saldırı fazları ve tekil dinleyici/Animator/müzik kaynağı testleri genişletildi. EditMode 42/42 geçti. İlk PlayMode koşusundaki tek Şef test düzeneği hatası giderildi ve hedefli tekrar 5/5 geçti. Dört AI dosyası SHA-256 kontrolünden geçti. [8E kabul raporu](ReviewEvidence/Stage8E/README.md)
+
+## Aşama 9A · AI nihai doğrulama ve F3
+
+- Gameplay HUD'a varsayılan kapalı, salt okunur F3 paneli eklendi. 48 gerçek saldırı sonucu tekil öğrenme güncellemeleriyle kaydedildi. İki kişisel başlangıç profili aynı rotalarda karşılaştırıldı.
+- .NET Release 82/82 ve EditMode 31/31. İlk PlayMode koşusunda 30 başarılı, 1 test düzeneği zaman aşımı ve 2 koşullu atlama vardı. Zaman aşımı hedefli F3 tekrarında giderildi. Dört AI dosyası SHA-256 kontrolünden geçti. [9A kanıtları](ReviewEvidence/Stage9A/README.md)

@@ -72,6 +72,7 @@ namespace DontFeedTheBeast.UI
         {
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             Build();
+            gameObject.AddComponent<AIDiagnosticsPanel>().Build(font);
         }
 
         private void LateUpdate()

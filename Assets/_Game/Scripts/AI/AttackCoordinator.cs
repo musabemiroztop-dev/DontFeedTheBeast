@@ -2,12 +2,31 @@ using System;
 
 namespace DontFeedTheBeast.AI
 {
+    internal readonly struct AttackDecision
+    {
+        internal AttackDecision(AttackAttempt attempt, AttackActions available, double epsilon, bool explored, int candidates)
+        {
+            Attempt = attempt;
+            Available = available;
+            Epsilon = epsilon;
+            Explored = explored;
+            CandidateCount = candidates;
+        }
+
+        internal AttackAttempt Attempt { get; }
+        internal AttackActions Available { get; }
+        internal double Epsilon { get; }
+        internal bool Explored { get; }
+        internal int CandidateCount { get; }
+    }
+
     // Game loop entry point. The caller supplies an opportunity and the physically available actions.
     public sealed class AttackCoordinator
     {
         private readonly QLearningPolicy policy;
         private readonly AttackAttemptTracker attempts = new AttackAttemptTracker();
         private readonly Random random;
+        internal AttackDecision LastDecision { get; private set; }
 
         public AttackCoordinator(QLearningPolicy policy, Random random)
         {
@@ -17,7 +36,9 @@ namespace DontFeedTheBeast.AI
 
         public bool TryBeginAttack(int state, AttackActions validActions, out AttackAttempt attempt)
         {
-            AttackActions selected = policy.SelectAction(state, validActions, policy.Epsilon, random);
+            double epsilon = policy.Epsilon;
+            AttackActions selected = policy.SelectAction(state, validActions, epsilon, random,
+                out bool explored, out int candidates);
             if (selected == AttackActions.None)
             {
                 attempt = default;
@@ -25,6 +46,7 @@ namespace DontFeedTheBeast.AI
             }
 
             attempt = attempts.Begin(state, selected);
+            LastDecision = new AttackDecision(attempt, validActions, epsilon, explored, candidates);
             return true;
         }
 
