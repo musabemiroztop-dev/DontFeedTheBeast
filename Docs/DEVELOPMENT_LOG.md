@@ -269,3 +269,8 @@
 
 - Musab yenilenen efektleri, yürüyüş/koşu seslerini ve Gameplay müziğini kabul etti. MainMenu kamerasına eksik AudioListener eklendi. Festival Arenası aynı AudioDirector kaynağından menü için %16 ve Gameplay için %24 temel kazançla çalıyor.
 - Eksik dinleyici hedefli testte yeniden üretildi. Düzeltmeden sonra efektler kapalıyken menü çıkışında ses örnekleri ölçüldü ve ilgili PlayMode kontrolleri 4/4 geçti. Yeni Windows sürümü kullanıcı dinlemesini bekliyor.
+
+## 12 Aralık 2026 · 8C ve 8D kabulü ve ekip devri
+
+- Musab son Windows sürümünde Şef ve Lokmacı efektlerini, yemek, yürüme/koşma, Gameplay ve ana menü müziğini, pause/resume/restart ve menüye dönüşü kabul etti. 8C ve 8D teknik ve işitsel olarak COMPLETED. [Son dinleme ve testler](ReviewEvidence/Stage8D/ListeningReview.md) · [PR #33](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/33).
+- [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) Hüseyin’e devrediliyor. Sıradaki iş normal Gameplay’de 8E bütünleşik kabul. F3 canlı AI paneli 9A kapsamındadır. [Güncel devir raporu](STAGE8_HANDOFF.md).
