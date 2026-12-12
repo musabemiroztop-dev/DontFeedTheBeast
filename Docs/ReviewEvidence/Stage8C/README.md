@@ -22,5 +22,5 @@ Dört kaynak tek bir kalıcı ses yöneticisinde tutulur. Sahne değişikliğind
 
 - Unity 6000.3.29f1 PlayMode 18/18, atlama yok. Gerçek Gameplay'de Şef eylemleri, Lokmacı A1/A2/A3 evreleri ve seslerinin sırası, tek hasar ve AttackID başına tek öğrenme, arayüz, duraklatma/sürdürme, yeniden başlatma ve ana menüye dönüş kontrol edildi. Genel/Efekt sıfır, dört kaynak ve duraklamadan bağımsız arayüz kanalı ayrı test edildi.
 - Unity hedefli EditMode 4/4. .NET Release 82/82. Python gait 7/7.
-- İşitsel durum. Klip biçimi, sinyal seviyesi ve tetiklenme ölçüldü. Windows donanımında insan dinleme onayı henüz kaydedilmedi.
+- İşitsel durum **COMPLETED**. Musab son Windows denemesinde Şef ve Lokmacı efektlerini, yemek, yürüme ve koşma seslerini kabul etti. [Son kullanıcı dinleme kaydı](../Stage8D/ListeningReview.md).
 - Kişisel AI profillerinin, yedeklerinin ve kilit dosyalarının altı SHA-256 değeri testlerden önce ve sonra eşleşti. Paketli Q modeli değişiklik kapsamı dışında kaldı.

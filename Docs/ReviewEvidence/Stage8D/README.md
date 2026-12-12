@@ -21,3 +21,7 @@ Unity 6000.3.29f1 PlayMode 5/5, EditMode 1/1, .NET Release 82/82. PlayMode norma
 ## Kullanıcı dinlemesi sonrası
 
 [Ayarlanan efektler ve ana menü müziği](ListeningReview.md). MainMenu aynı Festival Arenası kaynağını daha düşük kazançta çalar. Gameplay kaynağı ve klibi aynıdır.
+
+## Nihai işitsel kabul · 12 Aralık 2026
+
+**8D COMPLETED.** Musab final Windows deneme sürümünde Gameplay ve ana menü müziğini, pause/resume/restart ve ana menüye dönüşü kabul etti. [Son menü düzeltmesi ve dinleme kaydı](ListeningReview.md) · [Birleştirilen PR #33](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/33).
