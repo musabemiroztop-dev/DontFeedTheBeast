@@ -8,6 +8,7 @@ using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Enemy;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.UI;
+using DontFeedTheBeast.Audio;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -155,7 +156,9 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator ControlsPanelListsGameplayKeysAndCanReturnToTheMenu()
         {
+            using var sound = new SoundCapture();
             Click("ControlsButton");
+            Assert.That(sound.Cues, Does.Contain(SoundCue.MenuClick));
             var panel = FindMenuObject<RectTransform>("ControlsPanel").gameObject;
             Assert.That(panel.activeInHierarchy, Is.True);
             string[] labels = panel.GetComponentsInChildren<Text>()

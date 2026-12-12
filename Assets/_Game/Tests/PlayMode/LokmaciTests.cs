@@ -9,6 +9,7 @@ using DontFeedTheBeast.Enemy;
 using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.World;
+using DontFeedTheBeast.Audio;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -157,6 +158,7 @@ namespace DontFeedTheBeast.Tests
 
         private IEnumerator VerifyHit(AttackActions action, string warningName)
         {
+            using var sound = new SoundCapture();
             LokmaciEnemy enemy = Spawn(action);
             long count = enemy.TrainingCount;
             int health = player.Current.Health;
@@ -203,6 +205,13 @@ namespace DontFeedTheBeast.Tests
 
             yield return Until(() => enemy.LastResolution.HasValue, "waiting for the attack result");
             Assert.That(enemy.LastResolution.Value.Attempt.ID, Is.EqualTo(attempt.ID));
+            var cues = action switch
+            {
+                AttackActions.A1 => new[] { SoundCue.ProjectileThrow, SoundCue.ProjectileImpact },
+                AttackActions.A2 => new[] { SoundCue.BombWarning, SoundCue.BombBurst },
+                _ => new[] { SoundCue.DashWarning, SoundCue.DashRush, SoundCue.DashImpact }
+            };
+            CollectionAssert.AreEqual(cues, sound.Cues.Where(cue => cues.Contains(cue)));
             Assert.That(enemy.LastResolution.Value.Outcome, Is.EqualTo(AttackOutcome.Hit));
             if (action == AttackActions.A2)
                 Assert.That(clock.ElapsedTime - startedAt, Is.InRange(1.55d, 1.75d));
@@ -306,6 +315,7 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator DirectorSpawnsOneVisibleEnemyAndRespawnClockFreezes()
         {
+            using var sound = new SoundCapture();
             director.transform.position = new Vector3(6.1f, .05f, -9f);
             Field("initialDelay").SetValue(director, .12f);
             Field("respawnDelay").SetValue(director, .35f);
@@ -327,6 +337,7 @@ namespace DontFeedTheBeast.Tests
             int score = food.RunScore;
             original.ReceiveHit(new AttackHit(50, Vector3.zero, 0));
             Assert.That(director.Active, Is.Null);
+            Assert.That(sound.Cues, Does.Contain(SoundCue.LokmaciDeath));
             Assert.That(food.RunScore, Is.EqualTo(score + 20));
             original.ReceiveHit(new AttackHit(50, Vector3.zero, 0));
             Assert.That(food.RunScore, Is.EqualTo(score + 20));
@@ -352,6 +363,7 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator ImportedModelWalksAndPlaysHitFromGameplayDamage()
         {
+            using var sound = new SoundCapture();
             PlacePlayer(new Vector3(13f, .06f, -9f));
             var enemy = Spawn(AttackActions.A1);
             var animator = VisualAnimator(enemy);
@@ -359,6 +371,7 @@ namespace DontFeedTheBeast.Tests
             yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), "walk pose");
             Assert.That(Vector3.Distance(start, enemy.transform.position), Is.GreaterThan(.001f));
             enemy.ReceiveHit(new AttackHit(1, Vector3.zero, .2f));
+            Assert.That(sound.Cues, Does.Contain(SoundCue.LokmaciHit));
             yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Hit"), "hit pose");
             yield return Until(() => animator.GetCurrentAnimatorStateInfo(0).IsName("Idle") ||
                                     animator.GetCurrentAnimatorStateInfo(0).IsName("Walk"), "locomotion after hit");

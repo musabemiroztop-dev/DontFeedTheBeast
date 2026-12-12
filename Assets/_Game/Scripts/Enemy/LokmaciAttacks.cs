@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using DontFeedTheBeast.AI;
 using UnityEngine;
 
@@ -57,7 +58,10 @@ namespace DontFeedTheBeast.Enemy
                          Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 if (owner.IsPlayer(other))
+                {
+                    AudioDirector.Play(SoundCue.ProjectileImpact);
                     return owner.ContactPlayer();
+                }
             }
 
             Collider contact = null;
@@ -72,7 +76,10 @@ namespace DontFeedTheBeast.Enemy
             }
             projectile.position += direction * nearest;
             if (contact != null)
+            {
+                AudioDirector.Play(SoundCue.ProjectileImpact);
                 return owner.IsPlayer(contact) ? owner.ContactPlayer() : AttackOutcome.Missed;
+            }
 
             distanceRemaining -= step;
             return distanceRemaining <= 0f ? AttackOutcome.Missed : null;

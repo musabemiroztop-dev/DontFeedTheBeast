@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using DontFeedTheBeast.Core;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -130,6 +131,7 @@ namespace DontFeedTheBeast.Player
                 planarVelocity = Vector3.zero;
                 verticalSpeed = 0f;
                 sprintRequiresRelease = false;
+                AudioDirector.TrackSteps(false, false, 0f, 0f);
                 return;
             }
 
@@ -187,6 +189,8 @@ namespace DontFeedTheBeast.Player
                 else if (traveled)
                     activity = sprinting ? PlayerActivity.Sprinting : PlayerActivity.Walking;
                 stats.ReportActivity(activity);
+                AudioDirector.TrackSteps(traveled && !dodging && controller.isGrounded,
+                    sprinting, displacement.magnitude, deltaTime);
             }
         }
 

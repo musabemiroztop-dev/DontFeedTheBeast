@@ -249,3 +249,8 @@
 
 - 8A PR #30 ana dala birleşti. Issue #27, rutin aşama geçişi ve teknik kabul sonrası merge yetkisini kaydetti. Kapsamlı tasarım değişikliği ve nihai yayın için ayrı onay gerekiyor.
 - Onaylı Lokmacı referansından özgün Blender modeli, 10 kemikli rig ve sekiz animasyon üretildi. Mevcut düşman prefabı yeni görünümü kullanıyor. Oyun olayları Animator'ı sürüyor. Unity EditMode 1/1, PlayMode 26 geçti, 0 başarısız, 1 koşullu atlama ve AI SHA-256 4/4. [8B kabul ve üç saldırı görüntüsü](ReviewEvidence/Stage8B/README.md)
+
+## 12 Aralık 2026 · Aşama 8C · Oyun ses efektleri
+
+- Şef, Lokmacı ve menü olaylarına 20 özgün kısa efekt eklendi. Ayak adımları gerçek kapsül hareketinden, saldırı sesleri mevcut uyarı, fırlatma, patlama ve isabet evrelerinden geliyor.
+- Genel/Efekt ayarları ile pause, sonuç, tekrar ve menü akışı hedefli PlayMode 18/18 ile doğrulandı. EditMode 4/4, .NET Release 82/82, Python 7/7. [8C kabul ve lisans kaydı](ReviewEvidence/Stage8C/README.md)

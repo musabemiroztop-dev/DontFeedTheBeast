@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Enemy;
 using DontFeedTheBeast.Food;
@@ -87,6 +88,7 @@ namespace DontFeedTheBeast.UI
             HoldAudio();
             screen = Screen.Results;
             overlay.ShowResults(Result, enemy.ActiveProfile);
+            AudioDirector.Play(SoundCue.Results);
         }
 
         public bool TogglePause()
