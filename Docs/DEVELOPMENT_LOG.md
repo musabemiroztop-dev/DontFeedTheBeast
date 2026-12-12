@@ -259,3 +259,8 @@
 
 - Festival Arenası 120 BPM'de 32 ölçülük, 64 saniyelik özgün bir döngüdür. Gameplay mevcut AudioDirector üzerinden tek müzik kaynağını kullanıyor. Music ve Efekt ayarları ayrı uygulanıyor.
 - Hedefli PlayMode 5/5, EditMode 1/1 ve .NET Release 82/82. Döngü sınırı, duraklama, yeniden başlatma ve ana menü Music davranışı doğrulandı. [8D kabul ve lisans kaydı](ReviewEvidence/Stage8D/README.md)
+
+## 8C ve 8D · Kullanıcı dinlemesi sonrası
+
+- Festival Arenası, Walk ve Sprint dosyaları korundu. 16 efekt için gerçek CC0 Foley, darbe rezonansları, yaylı fırlatma, bronz uyarı ve sürekli hücum hazırlığı katmanları uygulandı.
+- Ana menü aynı müziği daha düşük ses seviyesinde tek kaynakla çalıyor. [Yeni dinleme incelemesi](ReviewEvidence/Stage8D/ListeningReview.md) PR #33 üzerinde bekliyor.

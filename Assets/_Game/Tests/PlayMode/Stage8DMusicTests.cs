@@ -13,6 +13,7 @@ namespace DontFeedTheBeast.Tests
     public sealed class Stage8DMusicTests
     {
         private const string Gameplay = "Assets/_Game/Scenes/Gameplay.unity";
+        private const string MainMenu = "Assets/_Game/Scenes/MainMenu.unity";
 
         [UnityTest]
         public IEnumerator GameplayMusicLoopsPausesAndRestartsWithIndependentVolumes()
@@ -28,13 +29,28 @@ namespace DontFeedTheBeast.Tests
                 AudioPreferences.Master = 1f;
                 AudioPreferences.Music = 1f;
                 AudioPreferences.Effects = 1f;
-                yield return SceneManager.LoadSceneAsync(Gameplay, LoadSceneMode.Additive);
-                scene = SceneManager.GetSceneByPath(Gameplay);
+                yield return SceneManager.LoadSceneAsync(MainMenu, LoadSceneMode.Additive);
+                scene = SceneManager.GetSceneByPath(MainMenu);
                 var director = Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).SingleOrDefault();
-                Assert.That(director, Is.Not.Null, "Gameplay load creates the shared audio director.");
+                Assert.That(director, Is.Not.Null, "MainMenu starts the shared audio director.");
                 var sources = director.GetComponents<AudioSource>();
                 var music = sources.SingleOrDefault(source => source.loop);
-                Assert.That(music, Is.Not.Null, "Normal Gameplay starts a dedicated looping source.");
+                Assert.That(music, Is.Not.Null, "The menu starts a dedicated looping source.");
+                Assert.That(music.isPlaying, Is.True);
+                float fullMenuGain = music.volume;
+                AudioPreferences.Music = .5f;
+                Assert.That(music.volume, Is.EqualTo(fullMenuGain * .5f).Within(.0001f));
+                AudioPreferences.Master = 0f;
+                Assert.That(AudioListener.volume, Is.Zero);
+                Assert.That(music.isPlaying, Is.True);
+                AudioPreferences.Master = 1f;
+                AudioPreferences.Music = 1f;
+                var menuClip = music.clip;
+                yield return SceneManager.UnloadSceneAsync(scene);
+                yield return SceneManager.LoadSceneAsync(Gameplay, LoadSceneMode.Additive);
+                scene = SceneManager.GetSceneByPath(Gameplay);
+                Assert.That(Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single(), Is.SameAs(director));
+                Assert.That(music.clip, Is.SameAs(menuClip));
                 Assert.That(sources.Count(source => !source.loop), Is.EqualTo(4));
                 Assert.That(music.clip.length, Is.EqualTo(64f).Within(.05f));
                 Assert.That(music.ignoreListenerPause, Is.False);
@@ -42,6 +58,7 @@ namespace DontFeedTheBeast.Tests
 
                 float fullMusicGain = music.volume;
                 Assert.That(fullMusicGain, Is.InRange(.05f, .35f));
+                Assert.That(fullMenuGain, Is.GreaterThan(0f).And.LessThan(fullMusicGain));
                 AudioPreferences.Effects = 0f;
                 Assert.That(music.volume, Is.EqualTo(fullMusicGain));
                 Assert.That(sources.Where(source => source != music).All(source => source.volume == 0f));

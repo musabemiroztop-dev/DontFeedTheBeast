@@ -171,6 +171,8 @@ namespace DontFeedTheBeast.Tests
 
             var audio = UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single();
             var music = audio.GetComponents<AudioSource>().Single(source => source.loop);
+            var arenaClip = music.clip;
+            float arenaGain = music.volume;
             FindButton(flow, "Tekrar Oyna").onClick.Invoke();
             Assert.That(sound.Cues, Does.Contain(SoundCue.Results));
             yield return Until(() => Find<PlayerStats>(GameplayPath)?.Current.IsAlive == true &&
@@ -201,7 +203,11 @@ namespace DontFeedTheBeast.Tests
             yield return Until(() => SceneManager.GetSceneByPath(MainMenuPath).isLoaded &&
                                      !SceneManager.GetSceneByPath(GameplayPath).isLoaded,
                 "Returning to the menu should replace Gameplay.");
-            Assert.That(music.isPlaying, Is.False);
+            Assert.That(UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single(), Is.SameAs(audio));
+            Assert.That(audio.GetComponents<AudioSource>().Single(source => source.loop), Is.SameAs(music));
+            Assert.That(music.clip, Is.SameAs(arenaClip));
+            Assert.That(music.isPlaying, Is.True);
+            Assert.That(music.volume, Is.GreaterThanOrEqualTo(0f).And.LessThanOrEqualTo(arenaGain));
             Assert.That(Time.timeScale, Is.EqualTo(originalTimeScale));
             Assert.That(AudioListener.pause, Is.EqualTo(originalAudioPause));
         }

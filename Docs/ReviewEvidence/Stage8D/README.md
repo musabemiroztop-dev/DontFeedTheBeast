@@ -17,3 +17,7 @@ Gameplay yüklenince mevcut AudioDirector içindeki beşinci AudioSource başlar
 ## Teknik doğrulama
 
 Unity 6000.3.29f1 PlayMode 5/5, EditMode 1/1, .NET Release 82/82. PlayMode normal Gameplay'de başlama, döngü konumu, Music/SFX/Master ayrımı, ayar ekranının yeniden açılması, pause ve resume, gerçek tekrar ve menüye dönüş düğmelerini kapsadı. 8C dört SFX kanalı ve örnek olay yönlendirmesi geçti. EditMode stereo PCM ve döngüde ilk/son örnekleri kontrol etti. Son hedefli koşularda atlama veya başarısızlık yok.
+
+## Kullanıcı dinlemesi sonrası
+
+[Ayarlanan efektler ve ana menü müziği](ListeningReview.md). MainMenu aynı Festival Arenası kaynağını daha düşük kazançta çalar. Gameplay kaynağı ve klibi aynıdır.

@@ -25,7 +25,10 @@ namespace DontFeedTheBeast.Audio
         private int? musicSceneHandle;
         private const string GameplayScenePath = "Assets/_Game/Scenes/Gameplay.unity";
         private const string MusicResource = "Stage8D/FestivalArena";
-        private const float MusicGain = .24f;
+        private const string MainMenuScenePath = "Assets/_Game/Scenes/MainMenu.unity";
+        private const float GameplayMusicGain = .24f;
+        private const float MenuMusicGain = .105f;
+        private float musicGain;
         private float stepDistance;
         private float stepCooldown;
         private bool stepping;
@@ -35,18 +38,20 @@ namespace DontFeedTheBeast.Audio
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
-            SceneManager.sceneLoaded -= OnGameplayLoaded;
+            SceneManager.sceneLoaded -= OnMusicSceneLoaded;
             instance = null;
             Played = null;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-        private static void RegisterGameplayMusic() => SceneManager.sceneLoaded += OnGameplayLoaded;
+        private static void RegisterMusicScenes() => SceneManager.sceneLoaded += OnMusicSceneLoaded;
 
-        private static void OnGameplayLoaded(Scene scene, LoadSceneMode mode)
+        private static void OnMusicSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             if (scene.path == GameplayScenePath)
-                Get().StartMusic(scene);
+                Get().StartMusic(scene, GameplayMusicGain);
+            else if (scene.path == MainMenuScenePath)
+                Get().StartMusic(scene, MenuMusicGain);
         }
 
         private static AudioDirector Get()
@@ -109,7 +114,7 @@ namespace DontFeedTheBeast.Audio
             instance = null;
         }
 
-        private void StartMusic(Scene scene)
+        private void StartMusic(Scene scene, float gain)
         {
             if (musicSceneHandle == scene.handle)
                 return;
@@ -122,6 +127,8 @@ namespace DontFeedTheBeast.Audio
 
             // Unloading the previous run must not stop a newly loaded run.
             musicSceneHandle = scene.handle;
+            musicGain = gain;
+            ApplyMusicVolume(AudioPreferences.Music);
             music.Play();
         }
 
@@ -134,7 +141,7 @@ namespace DontFeedTheBeast.Audio
             musicSceneHandle = null;
         }
 
-        private void ApplyMusicVolume(float gain) => music.volume = MusicGain * gain;
+        private void ApplyMusicVolume(float gain) => music.volume = musicGain * gain;
 
         private void ApplyEffectsVolume(float gain)
         {
