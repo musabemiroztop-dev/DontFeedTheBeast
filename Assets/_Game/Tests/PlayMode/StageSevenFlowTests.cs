@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections;
 using DontFeedTheBeast.AI;
@@ -168,11 +169,15 @@ namespace DontFeedTheBeast.Tests
             Assert.That(result.HighScore, Is.EqualTo(result.Score));
             Assert.That(RunRecord.HighScore, Is.EqualTo(result.Score));
 
+            var audio = UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single();
+            var music = audio.GetComponents<AudioSource>().Single(source => source.loop);
             FindButton(flow, "Tekrar Oyna").onClick.Invoke();
             Assert.That(sound.Cues, Does.Contain(SoundCue.Results));
             yield return Until(() => Find<PlayerStats>(GameplayPath)?.Current.IsAlive == true &&
                                      Find<GameplayFlow>(GameplayPath)?.IsShowingResults == false,
                 "Retry should start a fresh Gameplay run.");
+            Assert.That(UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single(), Is.SameAs(audio));
+            Assert.That(music.isPlaying, Is.True);
             Require<IsometricFollowCamera>(GameplayPath).SkipIntroduction(includeFutureRuns: true);
             flow = Require<GameplayFlow>(GameplayPath);
             player = Require<PlayerStats>(GameplayPath);
@@ -196,6 +201,7 @@ namespace DontFeedTheBeast.Tests
             yield return Until(() => SceneManager.GetSceneByPath(MainMenuPath).isLoaded &&
                                      !SceneManager.GetSceneByPath(GameplayPath).isLoaded,
                 "Returning to the menu should replace Gameplay.");
+            Assert.That(music.isPlaying, Is.False);
             Assert.That(Time.timeScale, Is.EqualTo(originalTimeScale));
             Assert.That(AudioListener.pause, Is.EqualTo(originalAudioPause));
         }

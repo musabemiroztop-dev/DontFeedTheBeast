@@ -13,6 +13,7 @@ namespace DontFeedTheBeast.Core
         public static float Music { get => Read(MusicKey); set => Write(MusicKey, value); }
         public static float Effects { get => Read(EffectsKey); set => Write(EffectsKey, value); }
         internal static event Action<float> EffectsChanged;
+        internal static event Action<float> MusicChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void ApplyMaster() => AudioListener.volume = Master;
@@ -27,6 +28,8 @@ namespace DontFeedTheBeast.Core
                 ApplyMaster();
             else if (key == EffectsKey)
                 EffectsChanged?.Invoke(Effects);
+            else if (key == MusicKey)
+                MusicChanged?.Invoke(Music);
         }
     }
 }
