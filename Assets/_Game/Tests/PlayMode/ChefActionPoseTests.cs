@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using DontFeedTheBeast.Audio;
 using DontFeedTheBeast.Core;
 using DontFeedTheBeast.Enemy;
 using DontFeedTheBeast.Food;
@@ -156,6 +157,7 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator GameplayEventsDriveActionsAndDeathHasPriority()
         {
+            using var sound = new SoundCapture();
             const string path = "Assets/_Game/Scenes/Gameplay.unity";
             PlayModeAIProfileIsolation.UseFreshDirectory();
             yield return SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
@@ -194,6 +196,7 @@ namespace DontFeedTheBeast.Tests
                 yield return WaitForState(animator, "Walk");
                 InputState.Change(keyboard, new KeyboardState(Key.W, Key.LeftShift), InputUpdateType.Dynamic);
                 yield return WaitForState(animator, ChefPlayerAnimation.Sprint);
+                yield return new WaitForSeconds(.32f);
                 Assert.That(Vector3.Distance(start, player.transform.position), Is.GreaterThan(.1f));
                 InputState.Change(keyboard, new KeyboardState(), InputUpdateType.Dynamic);
                 yield return WaitForState(animator, "Idle");
@@ -225,10 +228,12 @@ namespace DontFeedTheBeast.Tests
                 yield return null;
                 var salad = food.ActiveFoods.Single(item => item.Definition.Id == "salad");
                 var before = player.Current;
+                int eatsBefore = sound.Cues.Count(cue => cue == SoundCue.Eat);
                 player.transform.position = salad.Position;
                 Physics.SyncTransforms();
                 yield return WaitForState(animator, ChefPlayerAnimation.Eat);
                 Assert.That(food.TryCollect(salad), Is.False);
+                Assert.That(sound.Cues.Count(cue => cue == SoundCue.Eat), Is.EqualTo(eatsBefore + 1));
                 Assert.That(food.RunScore, Is.EqualTo(salad.Definition.Points));
                 Assert.That(player.Current.WeightKg, Is.EqualTo(before.WeightKg + salad.Definition.WeightGain).Within(.1));
 
@@ -273,6 +278,10 @@ namespace DontFeedTheBeast.Tests
                 float phase = animator.GetCurrentAnimatorStateInfo(0).normalizedTime;
                 yield return new WaitForSecondsRealtime(.2f);
                 Assert.That(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, Is.GreaterThan(phase));
+                CollectionAssert.IsSubsetOf(new[] { SoundCue.Walk, SoundCue.Sprint, SoundCue.Eat, SoundCue.Dodge,
+                    SoundCue.ShoulderBash, SoundCue.BellySlam, SoundCue.Shockwave, SoundCue.ChefHit,
+                    SoundCue.ChefDeath, SoundCue.Results }, sound.Cues);
+                Assert.That(sound.Cues.Count(cue => cue == SoundCue.ChefDeath), Is.EqualTo(1));
             }
             finally
             {

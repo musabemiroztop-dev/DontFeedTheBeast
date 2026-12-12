@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace DontFeedTheBeast.Core
@@ -11,6 +12,7 @@ namespace DontFeedTheBeast.Core
         public static float Master { get => Read(MasterKey); set => Write(MasterKey, value); }
         public static float Music { get => Read(MusicKey); set => Write(MusicKey, value); }
         public static float Effects { get => Read(EffectsKey); set => Write(EffectsKey, value); }
+        internal static event Action<float> EffectsChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void ApplyMaster() => AudioListener.volume = Master;
@@ -23,6 +25,8 @@ namespace DontFeedTheBeast.Core
             PlayerPrefs.Save();
             if (key == MasterKey)
                 ApplyMaster();
+            else if (key == EffectsKey)
+                EffectsChanged?.Invoke(Effects);
         }
     }
 }

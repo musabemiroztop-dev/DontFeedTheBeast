@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using DontFeedTheBeast.Food;
 using UnityEngine;
 
@@ -136,7 +137,10 @@ namespace DontFeedTheBeast.Player
             if (visual.WeightKg != kilograms)
                 visual.SetWeight(kilograms);
             if (snapshot.IsAlive && snapshot.Health < previousHealth)
+            {
+                AudioDirector.Play(SoundCue.ChefHit);
                 Play(HitState, 2, .04f);
+            }
             previousHealth = snapshot.Health;
         }
 
@@ -152,15 +156,33 @@ namespace DontFeedTheBeast.Player
                 _ => 0
             };
             if (state != 0)
+            {
+                AudioDirector.Play(attack switch
+                {
+                    PlayerAttack.ShoulderBash => SoundCue.ShoulderBash,
+                    PlayerAttack.BellySlam => SoundCue.BellySlam,
+                    _ => SoundCue.Shockwave
+                });
                 Play(state, 3, 0f);
+            }
         }
 
-        private void PlayDodge(double simulationTime, Vector3 direction) => Play(DodgeState, 4, 0f);
-        private void PlayEat() => Play(EatState, 1, .06f);
+        private void PlayDodge(double simulationTime, Vector3 direction)
+        {
+            AudioDirector.Play(SoundCue.Dodge);
+            Play(DodgeState, 4, 0f);
+        }
+
+        private void PlayEat()
+        {
+            AudioDirector.Play(SoundCue.Eat);
+            Play(EatState, 1, .06f);
+        }
 
         private void PlayDeath()
         {
             deathStarted = true;
+            AudioDirector.Play(SoundCue.ChefDeath);
             // Results pause freezes simulation in the death frame. This terminal
             // visual alone can finish beneath the overlay.
             animator.updateMode = AnimatorUpdateMode.UnscaledTime;

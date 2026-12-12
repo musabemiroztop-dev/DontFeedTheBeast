@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using System;
 using System.Globalization;
 using DontFeedTheBeast.AI;
@@ -179,7 +180,11 @@ namespace DontFeedTheBeast.UI
             colors.fadeDuration = .12f;
             button.colors = colors;
             Label(rect, value, new Rect(.05f, .06f, .90f, .88f), 27, primary ? Ink : Cream, true);
-            button.onClick.AddListener(() => click());
+            button.onClick.AddListener(() =>
+            {
+                AudioDirector.Play(SoundCue.MenuClick);
+                click();
+            });
             return button;
         }
 

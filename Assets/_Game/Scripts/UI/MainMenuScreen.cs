@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using System;
 using System.Globalization;
 using DontFeedTheBeast.AI;
@@ -291,7 +292,11 @@ namespace DontFeedTheBeast.UI
             count = TextAt(root, countName, "", new Vector2(-4f, -31f), new Vector2(574f, 30f),
                 19, Gold, TextAnchor.MiddleLeft, FontStyle.Bold);
             button.targetGraphic = outline;
-            button.onClick.AddListener(() => action());
+            button.onClick.AddListener(() =>
+            {
+                AudioDirector.Play(SoundCue.MenuClick);
+                action();
+            });
             SetSelectableColors(button);
             return button;
         }
@@ -304,7 +309,11 @@ namespace DontFeedTheBeast.UI
             AddShape(Stretch(root, "Border"), Copper, 16f);
             button.targetGraphic = AddShape(Inset(root, "Face", 2f), surface, 14f, interactive: true);
             AddText(Inset(root, "Label", 5f), label, fontSize, textColor, TextAnchor.MiddleCenter, FontStyle.Bold);
-            button.onClick.AddListener(() => action());
+            button.onClick.AddListener(() =>
+            {
+                AudioDirector.Play(SoundCue.MenuClick);
+                action();
+            });
             SetSelectableColors(button);
             return button;
         }

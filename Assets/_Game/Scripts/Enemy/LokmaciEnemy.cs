@@ -1,3 +1,4 @@
+using DontFeedTheBeast.Audio;
 using System;
 using DontFeedTheBeast.AI;
 using DontFeedTheBeast.Core;
@@ -33,7 +34,7 @@ namespace DontFeedTheBeast.Enemy
         private double? dodgeAt;
         private bool launched;
         private Vector3 knockback;
-        private AudioSource sound;
+
         private AudioClip currentSound;
         private LokmaciAnimation presentation;
 
@@ -63,7 +64,7 @@ namespace DontFeedTheBeast.Enemy
             stateSource = new PlayerAttackStateSource(player, player.GetComponent<CharacterController>(), clock, reactions);
             motor = GetComponent<CharacterController>();
             view = Camera.main;
-            sound = GetComponent<AudioSource>();
+
             presentation = GetComponentInChildren<LokmaciAnimation>();
             presentation?.Bind(clock);
             healthScale = healthFill.localScale;
@@ -116,10 +117,15 @@ namespace DontFeedTheBeast.Enemy
                 if (!launched)
                 {
                     launched = true;
+                    AudioDirector.EndWarning();
                     running.Launch();
                     presentation?.Launch(attempt.Action);
-                    if (currentSound != null)
-                        sound.PlayOneShot(currentSound, AudioPreferences.Effects);
+                    AudioDirector.Play(attempt.Action switch
+                    {
+                        AttackActions.A1 => SoundCue.ProjectileThrow,
+                        AttackActions.A2 => SoundCue.BombBurst,
+                        _ => SoundCue.DashRush
+                    }, currentSound);
                 }
 
                 if (running.Step(delta) is AttackOutcome outcome)
@@ -156,6 +162,10 @@ namespace DontFeedTheBeast.Enemy
                 bombBurst.gameObject.SetActive(false);
                 running.Warn(PlayerPosition);
                 presentation?.Warn(attempt.Action, running.WarningSeconds);
+                if (attempt.Action == AttackActions.A2)
+                    AudioDirector.Play(SoundCue.BombWarning);
+                else if (attempt.Action == AttackActions.A3)
+                    AudioDirector.Play(SoundCue.DashWarning);
                 return;
             }
 
@@ -240,6 +250,7 @@ namespace DontFeedTheBeast.Enemy
                 return;
             running.Clear();
             running = null;
+            AudioDirector.EndWarning();
             presentation?.Finish(outcome);
 
             int? next = null;
@@ -259,6 +270,8 @@ namespace DontFeedTheBeast.Enemy
             if (coordinator.TryResolve(attempt.ID, outcome, out AttackResolution resolution, next, mask))
             {
                 LastResolution = resolution;
+                if (attempt.Action == AttackActions.A3 && outcome == AttackOutcome.Hit)
+                    AudioDirector.Play(SoundCue.DashImpact);
                 AttackResolved?.Invoke(resolution);
             }
         }
@@ -268,8 +281,7 @@ namespace DontFeedTheBeast.Enemy
             FinishAttack(AttackOutcome.TechnicalCancel);
             if (bombBurst != null)
                 bombBurst.gameObject.SetActive(false);
-            if (sound != null)
-                sound.Stop();
+
         }
 
         private void OnDodge(double time, Vector3 _)
@@ -291,6 +303,7 @@ namespace DontFeedTheBeast.Enemy
             {
                 CancelAttack();
                 presentation?.PlayDeath();
+                AudioDirector.Play(SoundCue.LokmaciDeath);
                 Defeated?.Invoke();
                 return;
             }
@@ -300,7 +313,10 @@ namespace DontFeedTheBeast.Enemy
                 FinishAttack(AttackOutcome.Interrupted);
             }
             if (Health < previousHealth)
+            {
                 presentation?.PlayHit();
+                AudioDirector.Play(SoundCue.LokmaciHit);
+            }
         }
 
         private void Face(Vector3 direction)

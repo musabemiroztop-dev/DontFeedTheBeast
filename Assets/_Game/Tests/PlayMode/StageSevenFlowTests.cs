@@ -7,6 +7,7 @@ using DontFeedTheBeast.Food;
 using DontFeedTheBeast.Player;
 using DontFeedTheBeast.UI;
 using DontFeedTheBeast.World;
+using DontFeedTheBeast.Audio;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -134,6 +135,7 @@ namespace DontFeedTheBeast.Tests
         [UnityTest]
         public IEnumerator DeathCapturesRunResultAndHighScoreThenRetryAndReturnToMenu()
         {
+            using var sound = new SoundCapture();
             PlayerPrefs.SetInt(RunRecord.HighScoreKey, 0);
             var clock = Require<GameClock>(GameplayPath);
             var player = Require<PlayerStats>(GameplayPath);
@@ -167,6 +169,7 @@ namespace DontFeedTheBeast.Tests
             Assert.That(RunRecord.HighScore, Is.EqualTo(result.Score));
 
             FindButton(flow, "Tekrar Oyna").onClick.Invoke();
+            Assert.That(sound.Cues, Does.Contain(SoundCue.Results));
             yield return Until(() => Find<PlayerStats>(GameplayPath)?.Current.IsAlive == true &&
                                      Find<GameplayFlow>(GameplayPath)?.IsShowingResults == false,
                 "Retry should start a fresh Gameplay run.");
@@ -184,6 +187,7 @@ namespace DontFeedTheBeast.Tests
             Assert.That(flow.TogglePause(), Is.True);
             yield return null;
             FindButton(flow, "Devam Et").onClick.Invoke();
+            Assert.That(sound.Cues, Does.Contain(SoundCue.MenuClick));
             Assert.That(clock.IsPaused, Is.False);
             yield return null;
             Assert.That(flow.TogglePause(), Is.True);
