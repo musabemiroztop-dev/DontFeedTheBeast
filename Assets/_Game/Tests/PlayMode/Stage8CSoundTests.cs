@@ -88,7 +88,7 @@ namespace DontFeedTheBeast.Tests
                 var directors = Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None);
                 Assert.That(directors, Has.Length.EqualTo(1));
                 var sources = directors[0].GetComponents<AudioSource>();
-                Assert.That(sources, Has.Length.EqualTo(4));
+                Assert.That(Array.FindAll(sources, source => !source.loop), Has.Length.EqualTo(4));
                 Assert.That(Array.FindAll(sources, source => source.ignoreListenerPause), Has.Length.EqualTo(1));
             }
             finally

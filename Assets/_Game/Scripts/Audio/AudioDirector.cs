@@ -21,6 +21,14 @@ namespace DontFeedTheBeast.Audio
         private AudioSource steps;
         private AudioSource warning;
         private AudioSource interfaceAudio;
+        private AudioSource music;
+        private int? musicSceneHandle;
+        private const string GameplayScenePath = "Assets/_Game/Scenes/Gameplay.unity";
+        private const string MusicResource = "Stage8D/FestivalArena";
+        private const string MainMenuScenePath = "Assets/_Game/Scenes/MainMenu.unity";
+        private const float GameplayMusicGain = .24f;
+        private const float MenuMusicGain = .16f;
+        private float musicGain;
         private float stepDistance;
         private float stepCooldown;
         private bool stepping;
@@ -30,8 +38,20 @@ namespace DontFeedTheBeast.Audio
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
+            SceneManager.sceneLoaded -= OnMusicSceneLoaded;
             instance = null;
             Played = null;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RegisterMusicScenes() => SceneManager.sceneLoaded += OnMusicSceneLoaded;
+
+        private static void OnMusicSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.path == GameplayScenePath)
+                Get().StartMusic(scene, GameplayMusicGain);
+            else if (scene.path == MainMenuScenePath)
+                Get().StartMusic(scene, MenuMusicGain);
         }
 
         private static AudioDirector Get()
@@ -59,13 +79,18 @@ namespace DontFeedTheBeast.Audio
             steps = CreateSource(false, 160);
             warning = CreateSource(false, 72);
             interfaceAudio = CreateSource(true, 64);
+            music = CreateSource(false, 128);
+            music.loop = true;
+            ApplyMusicVolume(AudioPreferences.Music);
             var cues = (SoundCue[])Enum.GetValues(typeof(SoundCue));
             clips = new AudioClip[cues.Length];
             foreach (SoundCue cue in cues)
                 clips[(int)cue] = Resources.Load<AudioClip>("Stage8C/" + cue);
             ApplyEffectsVolume(AudioPreferences.Effects);
             AudioPreferences.EffectsChanged += ApplyEffectsVolume;
+            AudioPreferences.MusicChanged += ApplyMusicVolume;
             SceneManager.activeSceneChanged += OnSceneChanged;
+            SceneManager.sceneUnloaded += OnSceneUnloaded;
         }
 
         private AudioSource CreateSource(bool ignorePause, int priority)
@@ -83,9 +108,40 @@ namespace DontFeedTheBeast.Audio
             if (instance != this)
                 return;
             AudioPreferences.EffectsChanged -= ApplyEffectsVolume;
+            AudioPreferences.MusicChanged -= ApplyMusicVolume;
             SceneManager.activeSceneChanged -= OnSceneChanged;
+            SceneManager.sceneUnloaded -= OnSceneUnloaded;
             instance = null;
         }
+
+        private void StartMusic(Scene scene, float gain)
+        {
+            if (musicSceneHandle == scene.handle)
+                return;
+
+            music.Stop();
+            if (!music.clip)
+                music.clip = Resources.Load<AudioClip>(MusicResource);
+            if (!music.clip)
+                return;
+
+            // Unloading the previous run must not stop a newly loaded run.
+            musicSceneHandle = scene.handle;
+            musicGain = gain;
+            ApplyMusicVolume(AudioPreferences.Music);
+            music.Play();
+        }
+
+        private void OnSceneUnloaded(Scene scene)
+        {
+            if (musicSceneHandle != scene.handle)
+                return;
+
+            music.Stop();
+            musicSceneHandle = null;
+        }
+
+        private void ApplyMusicVolume(float gain) => music.volume = musicGain * gain;
 
         private void ApplyEffectsVolume(float gain)
         {

@@ -254,3 +254,18 @@
 
 - Şef, Lokmacı ve menü olaylarına 20 özgün kısa efekt eklendi. Ayak adımları gerçek kapsül hareketinden, saldırı sesleri mevcut uyarı, fırlatma, patlama ve isabet evrelerinden geliyor.
 - Genel/Efekt ayarları ile pause, sonuç, tekrar ve menü akışı hedefli PlayMode 18/18 ile doğrulandı. EditMode 4/4, .NET Release 82/82, Python 7/7. [8C kabul ve lisans kaydı](ReviewEvidence/Stage8C/README.md)
+
+## 12 Aralık 2026 · Aşama 8D · Arka plan müziği
+
+- Festival Arenası 120 BPM'de 32 ölçülük, 64 saniyelik özgün bir döngüdür. Gameplay mevcut AudioDirector üzerinden tek müzik kaynağını kullanıyor. Music ve Efekt ayarları ayrı uygulanıyor.
+- Hedefli PlayMode 5/5, EditMode 1/1 ve .NET Release 82/82. Döngü sınırı, duraklama, yeniden başlatma ve ana menü Music davranışı doğrulandı. [8D kabul ve lisans kaydı](ReviewEvidence/Stage8D/README.md)
+
+## 8C ve 8D · Kullanıcı dinlemesi sonrası
+
+- Festival Arenası, Walk ve Sprint dosyaları korundu. 16 efekt için gerçek CC0 Foley, darbe rezonansları, yaylı fırlatma, bronz uyarı ve sürekli hücum hazırlığı katmanları uygulandı.
+- Ana menü aynı müziği daha düşük ses seviyesinde tek kaynakla çalıyor. [Yeni dinleme incelemesi](ReviewEvidence/Stage8D/ListeningReview.md) PR #33 üzerinde bekliyor.
+
+## 12 Aralık 2026 · Aşama 8D · Ana menü ses çıkışı
+
+- Musab yenilenen efektleri, yürüyüş/koşu seslerini ve Gameplay müziğini kabul etti. MainMenu kamerasına eksik AudioListener eklendi. Festival Arenası aynı AudioDirector kaynağından menü için %16 ve Gameplay için %24 temel kazançla çalıyor.
+- Eksik dinleyici hedefli testte yeniden üretildi. Düzeltmeden sonra efektler kapalıyken menü çıkışında ses örnekleri ölçüldü ve ilgili PlayMode kontrolleri 4/4 geçti. Yeni Windows sürümü kullanıcı dinlemesini bekliyor.
