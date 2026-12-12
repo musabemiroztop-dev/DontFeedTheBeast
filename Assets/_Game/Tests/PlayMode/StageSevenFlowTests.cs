@@ -171,6 +171,8 @@ namespace DontFeedTheBeast.Tests
 
             var audio = UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single();
             var music = audio.GetComponents<AudioSource>().Single(source => source.loop);
+            Assert.That(UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None),
+                Has.Length.EqualTo(1), "Gameplay audio listener");
             var arenaClip = music.clip;
             float arenaGain = music.volume;
             FindButton(flow, "Tekrar Oyna").onClick.Invoke();
@@ -183,6 +185,11 @@ namespace DontFeedTheBeast.Tests
             Require<IsometricFollowCamera>(GameplayPath).SkipIntroduction(includeFutureRuns: true);
             flow = Require<GameplayFlow>(GameplayPath);
             player = Require<PlayerStats>(GameplayPath);
+            Assert.That(player.GetComponentsInChildren<ChefPlayerAnimation>(), Has.Length.EqualTo(1));
+            Assert.That(player.GetComponentsInChildren<Animator>(), Has.Length.EqualTo(1));
+            Assert.That(UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None),
+                Has.Length.EqualTo(1), "Retry audio listener");
+            Assert.That(audio.GetComponents<AudioSource>().Single(source => source.loop), Is.SameAs(music));
             clock = Require<GameClock>(GameplayPath);
             Assert.That(clock.IsPaused, Is.False);
             Assert.That(player.Current.Health, Is.EqualTo(PlayerStats.MaximumHealth));
@@ -205,6 +212,8 @@ namespace DontFeedTheBeast.Tests
                 "Returning to the menu should replace Gameplay.");
             Assert.That(UnityEngine.Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).Single(), Is.SameAs(audio));
             Assert.That(audio.GetComponents<AudioSource>().Single(source => source.loop), Is.SameAs(music));
+            Assert.That(UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None),
+                Has.Length.EqualTo(1), "MainMenu audio listener");
             Assert.That(music.clip, Is.SameAs(arenaClip));
             Assert.That(music.isPlaying, Is.True);
             Assert.That(music.volume, Is.GreaterThanOrEqualTo(0f).And.LessThanOrEqualTo(arenaGain));
