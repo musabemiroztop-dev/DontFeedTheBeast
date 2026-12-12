@@ -286,4 +286,4 @@
 
 ## Aşama 9B · Menü ve pause nihai kabulü
 
-- Windows x64 kabul derlemesinde Çıkış ve uygulama yeniden açılışında üç ses ayarı doğrulandı. Hedefli Unity PlayMode 12/12 geçti ve dört AI dosyasının SHA-256 değeri eşleşti. Fiziksel ESC kabulü bekliyor. [9B kabul raporu](ReviewEvidence/Stage9B/README.md) · [Issue #37](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/37)
+- Windows x64 kabul derlemesinde Çıkış ve uygulama yeniden açılışında üç ses ayarı doğrulandı. Hedefli Unity PlayMode 12/12 geçti ve dört AI dosyasının SHA-256 değeri eşleşti. Fiziksel ESC ile duraklatma menüsünün açılması 13 Aralık 2026 [9B kabul raporu](ReviewEvidence/Stage9B/README.md) · [Issue #37](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/37)

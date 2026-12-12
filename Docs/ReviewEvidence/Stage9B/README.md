@@ -6,11 +6,11 @@ Windows x64 kabul derlemesi başarıyla üretildi. Yerel kullanıcı ayarların�
 
 | Kontrol | Gözlem |
 | --- | --- |
-| Ana menü ve AI profilleri | Oyna, eğitimsiz ve ön eğitimli seçim ile Gameplay geçişi Unity PlayMode'da geçti. Windows menüsünde iki profil ve 0/108 başlangıç güncellemesi görüldü. |
+| Ana menü ve AI profilleri | Oyna, eğitimsiz ve ön eğitimli seçim ile Gameplay geçişi Unity PlayMode'da geçti. Windows menüsünde iki profil ve 0/108 başlangıç güncellemesi görüldü. Oyna düğmesi gerçek Windows Player'da arenayı açtı. |
 | Çıkış ve ses kalıcılığı | Windows Player'da Çıkış uygulamayı kapattı. Tekrar açılan uygulamada Genel %42, Müzik %57, Efekt %71 olarak yüklendi. |
 | Simülasyon, Resume ve Restart | Simüle ESC ile süre, oyuncu konumu, kaynaklar ve Lokmacı saldırı hazırlığı durdu. Resume, restart, sonuç ekranı ve menüye dönüş geçti. |
 | F3 ve ses bileşenleri | Pause ve profil geçişi, restart'ta kapalı başlama, ana menüde panelin kaldırılması ile tek AudioListener ve tek döngülü müzik kaynağı doğrulandı. |
 | AI kayıt güvenliği | Geçici profil dizinine yazma test edildi. Üç kişisel AI dosyası ile paketli temel profilin SHA-256 değerleri 4/4 eşleşti. |
-| Windows Player ve fiziksel ESC | Kullanıcının fiziksel klavye kontrolü bekleniyor. Yukarıdaki simüle ESC PlayMode sonucudur. |
+| Windows Player ve fiziksel ESC | 13 Aralık 2026'da kullanıcı Windows kabul derlemesinde fiziksel ESC'ye basınca duraklatma menüsünün açıldığını doğruladı. Bu sonuç kullanıcı gözlemidir. Simüle ESC ve simülasyonun durması ayrı PlayMode kontrolleridir. |
 
 Hedefli Unity PlayMode 12/12 başarılı, 0 başarısız ve 0 atlanan. [Test listesi](playmode-results.tsv) gerçek Unity NUnit XML çıktısından çıkarıldı. İşlevsel kaynak kodu değişmedi. Unity'nin derleme sırasında yenilediği yerel URP serileştirme farkları teslimin dışında tutuldu.
