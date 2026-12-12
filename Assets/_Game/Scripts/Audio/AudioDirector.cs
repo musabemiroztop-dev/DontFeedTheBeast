@@ -27,7 +27,7 @@ namespace DontFeedTheBeast.Audio
         private const string MusicResource = "Stage8D/FestivalArena";
         private const string MainMenuScenePath = "Assets/_Game/Scenes/MainMenu.unity";
         private const float GameplayMusicGain = .24f;
-        private const float MenuMusicGain = .105f;
+        private const float MenuMusicGain = .16f;
         private float musicGain;
         private float stepDistance;
         private float stepCooldown;

@@ -31,6 +31,11 @@ namespace DontFeedTheBeast.Tests
                 AudioPreferences.Effects = 1f;
                 yield return SceneManager.LoadSceneAsync(MainMenu, LoadSceneMode.Additive);
                 scene = SceneManager.GetSceneByPath(MainMenu);
+                var listeners = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<AudioListener>())
+                    .Where(listener => listener.isActiveAndEnabled)
+                    .ToArray();
+                Assert.That(listeners, Has.Length.EqualTo(1), "MainMenu needs one active audio listener.");
                 var director = Object.FindObjectsByType<AudioDirector>(FindObjectsSortMode.None).SingleOrDefault();
                 Assert.That(director, Is.Not.Null, "MainMenu starts the shared audio director.");
                 var sources = director.GetComponents<AudioSource>();
@@ -38,6 +43,14 @@ namespace DontFeedTheBeast.Tests
                 Assert.That(music, Is.Not.Null, "The menu starts a dedicated looping source.");
                 Assert.That(music.isPlaying, Is.True);
                 float fullMenuGain = music.volume;
+                AudioPreferences.Effects = 0f;
+                var menuOutput = new float[1024];
+                yield return Until(() =>
+                {
+                    AudioListener.GetOutputData(menuOutput, 0);
+                    return menuOutput.Any(sample => Mathf.Abs(sample) > .003f);
+                }, "main menu music reaches the audio listener with effects muted");
+                AudioPreferences.Effects = 1f;
                 AudioPreferences.Music = .5f;
                 Assert.That(music.volume, Is.EqualTo(fullMenuGain * .5f).Within(.0001f));
                 AudioPreferences.Master = 0f;

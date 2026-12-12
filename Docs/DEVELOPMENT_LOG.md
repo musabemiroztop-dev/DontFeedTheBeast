@@ -264,3 +264,8 @@
 
 - Festival Arenası, Walk ve Sprint dosyaları korundu. 16 efekt için gerçek CC0 Foley, darbe rezonansları, yaylı fırlatma, bronz uyarı ve sürekli hücum hazırlığı katmanları uygulandı.
 - Ana menü aynı müziği daha düşük ses seviyesinde tek kaynakla çalıyor. [Yeni dinleme incelemesi](ReviewEvidence/Stage8D/ListeningReview.md) PR #33 üzerinde bekliyor.
+
+## 12 Aralık 2026 · Aşama 8D · Ana menü ses çıkışı
+
+- Musab yenilenen efektleri, yürüyüş/koşu seslerini ve Gameplay müziğini kabul etti. MainMenu kamerasına eksik AudioListener eklendi. Festival Arenası aynı AudioDirector kaynağından menü için %16 ve Gameplay için %24 temel kazançla çalıyor.
+- Eksik dinleyici hedefli testte yeniden üretildi. Düzeltmeden sonra efektler kapalıyken menü çıkışında ses örnekleri ölçüldü ve ilgili PlayMode kontrolleri 4/4 geçti. Yeni Windows sürümü kullanıcı dinlemesini bekliyor.
