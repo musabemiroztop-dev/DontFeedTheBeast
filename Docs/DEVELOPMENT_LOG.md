@@ -283,3 +283,7 @@
 
 - Gameplay HUD'a varsayılan kapalı, salt okunur F3 paneli eklendi. 48 gerçek saldırı sonucu tekil öğrenme güncellemeleriyle kaydedildi. İki kişisel başlangıç profili aynı rotalarda karşılaştırıldı.
 - .NET Release 82/82 ve EditMode 31/31. İlk PlayMode koşusunda 30 başarılı, 1 test düzeneği zaman aşımı ve 2 koşullu atlama vardı. Zaman aşımı hedefli F3 tekrarında giderildi. Dört AI dosyası SHA-256 kontrolünden geçti. [9A kanıtları](ReviewEvidence/Stage9A/README.md)
+
+## Aşama 9B · Menü ve pause nihai kabulü
+
+- Windows x64 kabul derlemesinde Çıkış ve uygulama yeniden açılışında üç ses ayarı doğrulandı. Hedefli Unity PlayMode 12/12 geçti ve dört AI dosyasının SHA-256 değeri eşleşti. Fiziksel ESC kabulü bekliyor. [9B kabul raporu](ReviewEvidence/Stage9B/README.md) · [Issue #37](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/37)
