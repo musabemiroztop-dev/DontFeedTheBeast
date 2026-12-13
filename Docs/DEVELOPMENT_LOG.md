@@ -287,3 +287,8 @@
 ## Aşama 9B · Menü ve pause nihai kabulü
 
 - Windows x64 kabul derlemesinde Çıkış ve uygulama yeniden açılışında üç ses ayarı doğrulandı. Hedefli Unity PlayMode 12/12 geçti ve dört AI dosyasının SHA-256 değeri eşleşti. Fiziksel ESC ile duraklatma menüsünün açılması 13 Aralık 2026 [9B kabul raporu](ReviewEvidence/Stage9B/README.md) · [Issue #37](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/37)
+
+## Aşama 9C · Nihai regresyon
+
+- Gameplay test tahtası kapatıldı. Yetenek testleri hedefi kendi koşularında açıyor. Şef önizleme testinde ses dinleyicisi kurulum sırası düzeltildi. .NET 82/82, EditMode 61/61 ve Python 15/15. PlayMode ilk koşuda 89/90, son hedefli tekrarda 2/2 geçti. İki koşu 90 ayrı testi doğruladı.
+- Windows Player'da sıfır etkin test hedefi, üç gerçek AI saldırısı, beş tekil öğrenme güncellemesi ve yerel kayıt doğrulandı. Dört AI dosyası SHA-256 eşleşti. [9C kabul raporu](ReviewEvidence/Stage9C/README.md) · [Issue #39](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/39)
