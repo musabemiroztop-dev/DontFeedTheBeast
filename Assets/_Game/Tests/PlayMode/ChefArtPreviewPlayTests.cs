@@ -11,15 +11,33 @@ namespace DontFeedTheBeast.Tests
 {
     public sealed class ChefArtPreviewPlayTests
     {
+        private GameObject listener;
+
+        [SetUp]
+        public void CreatePreviewListener()
+        {
+            // The first coroutine frame can arrive after music from the last scene.
+            if (Object.FindFirstObjectByType<AudioListener>() == null)
+                listener = new GameObject("Chef preview test listener", typeof(AudioListener));
+        }
+
+        [TearDown]
+        public void DestroyPreviewListener()
+        {
+            if (listener != null)
+                Object.Destroy(listener);
+        }
+
         [UnityTest]
         public IEnumerator IsolatedScenePlaysIdleAndWalkOnTheImportedRig()
         {
             const string path = "Assets/_Game/Scenes/Tests/ChefArtPreview.unity";
-            yield return EditorSceneManager.LoadSceneAsyncInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Additive));
-            var scene = SceneManager.GetSceneByPath(path);
+            var scene = default(Scene);
             var bakedBoots = new Mesh();
             try
             {
+                yield return EditorSceneManager.LoadSceneAsyncInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Additive));
+                scene = SceneManager.GetSceneByPath(path);
                 var animator = scene.GetRootGameObjects().SelectMany(root =>
                     root.GetComponentsInChildren<Animator>()).Single();
                 Assert.That(animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"), Is.True);
@@ -89,7 +107,8 @@ namespace DontFeedTheBeast.Tests
             finally
             {
                 Object.Destroy(bakedBoots);
-                SceneManager.UnloadSceneAsync(scene);
+                if (scene.IsValid() && scene.isLoaded)
+                    SceneManager.UnloadSceneAsync(scene);
             }
         }
     }

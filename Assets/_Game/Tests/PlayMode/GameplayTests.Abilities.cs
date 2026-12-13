@@ -12,9 +12,26 @@ namespace DontFeedTheBeast.Tests
     public sealed partial class GameplayTests
     {
         private PlayerAbilities Abilities => player.GetComponent<PlayerAbilities>();
-        private AbilityTestTarget Target => scene.GetRootGameObjects()
-            .Select(root => root.GetComponentInChildren<AbilityTestTarget>())
+        private AbilityTestTarget FindTrainingTarget() => scene.GetRootGameObjects()
+            .Select(root => root.GetComponentInChildren<AbilityTestTarget>(includeInactive: true))
             .First(target => target != null);
+
+        private AbilityTestTarget ActivateTrainingTarget()
+        {
+            var target = FindTrainingTarget();
+            target.gameObject.SetActive(true);
+            return target;
+        }
+
+        [UnityTest]
+        public IEnumerator NormalGameplayKeepsTheTrainingTargetInactive()
+        {
+            var target = FindTrainingTarget();
+            Assert.That(target.gameObject.activeInHierarchy, Is.False);
+            Assert.That(target.GetComponentsInChildren<Renderer>(true).Any(renderer => renderer.gameObject.activeInHierarchy), Is.False);
+            Assert.That(target.GetComponentsInChildren<Collider>(true).Any(collider => collider.gameObject.activeInHierarchy), Is.False);
+            yield break;
+        }
 
         [UnityTest]
         public IEnumerator GameplayChefGrowsWithinLightBandAndBeyond320WithoutScalingController()
@@ -80,7 +97,7 @@ namespace DontFeedTheBeast.Tests
         {
             stats.ResetForRun();
             SetWeight(16d);
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 1.55f);
 
             var mouse = InputSystem.AddDevice<Mouse>();
@@ -117,7 +134,7 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator AttackDeduplicatesSeveralCollidersOnTheSameTarget()
         {
             stats.ResetForRun();
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 1.4f);
             var duplicate = new GameObject("Second hurt collider");
             duplicate.transform.SetParent(target.transform, false);
@@ -135,7 +152,7 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator QStunsAheadAndEHitsAndPushesBehind()
         {
             stats.ResetForRun();
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 1.6f);
             Vector3 start = target.transform.position;
             int health = target.Health;
@@ -207,7 +224,7 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator ResumeCannotChargeAnAttackBeforeSimulationAdvances()
         {
             stats.ResetForRun();
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 1.5f);
             clock.Pause();
             yield return null;
@@ -263,7 +280,7 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator SolidBarrierProtectsTargetFromAttack()
         {
             stats.ResetForRun();
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 1.65f);
             var barrier = new GameObject("Attack obstruction");
             barrier.transform.SetParent(target.transform.parent);
@@ -282,7 +299,7 @@ namespace DontFeedTheBeast.Tests
         public IEnumerator InsufficientEnergyDoesNotStartCooldownHitTargetOrPublishEffect()
         {
             stats.ResetForRun();
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 1.6f);
             stats.ApplyResourceDelta(energy: -99d);
             int health = target.Health;
@@ -317,7 +334,7 @@ namespace DontFeedTheBeast.Tests
             settings.FindPropertyRelative("stunSeconds").floatValue = 0.4f;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
-            AbilityTestTarget target = Target;
+            AbilityTestTarget target = ActivateTrainingTarget();
             PutTargetInDirection(target, player.forward, 2f);
             int health = target.Health;
             Assert.That(Abilities.TryUse(PlayerAttack.BellySlam), Is.True);
