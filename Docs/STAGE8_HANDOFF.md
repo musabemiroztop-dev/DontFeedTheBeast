@@ -1,5 +1,7 @@
 # Aşama 8 devir raporu
 
+> **15 Aralık 2026 güncellemesi:** Bu belge 12 Aralık tarihli tarihsel devir anını korur. 8E ve 9A–9D daha sonra tamamlandı. Sıradaki aktif görev 9E yayın hazırlığıdır. Güncel commit, test ve kalan görevler için [RELEASE_STATUS.md](RELEASE_STATUS.md) esas alınır.
+
 12 Aralık 2026 · Proje sahibi Musab Emir Öztop · Devralan Hüseyin (@huseyinkocakk)
 
 Devir tabanı, onaylı PR #33 birleştirildikten sonra doğrulanan `main` SHA’sı [`39d177ba407cf7172501ac548fad1aa26f3b572b`](https://github.com/musabemiroztop-dev/DontFeedTheBeast/commit/39d177ba407cf7172501ac548fad1aa26f3b572b). İşe başlarken [güncel main](https://github.com/musabemiroztop-dev/DontFeedTheBeast/commits/main/), [ortak sıra](SHARED_TASK_QUEUE.md) ve [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) birlikte kontrol edilir.
