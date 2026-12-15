@@ -7,7 +7,7 @@
     <failure>
       <message><![CDATA[One or more child tests had errors]]></message>
     </failure>
-    <test-suite type="Assembly" id="1104" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/DFTB-8E/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-12 20:24:54Z" end-time="2026-12-12 20:25:55Z" duration="60.198824" total="37" passed="34" failed="1" inconclusive="0" skipped="2" asserts="0">
+    <test-suite type="Assembly" id="1104" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/[local-user]/Documents/Codex/DFTB-8E/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="87" result="Failed" site="Child" start-time="2026-12-12 20:24:54Z" end-time="2026-12-12 20:25:55Z" duration="60.198824" total="37" passed="34" failed="1" inconclusive="0" skipped="2" asserts="0">
       <properties>
         <property name="_PID" value="27508" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -1926,7 +1926,7 @@ There are no audio listeners in the scene. Please ensure there is always one aud
               <output><![CDATA[There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
 There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
 There are no audio listeners in the scene. Please ensure there is always one audio listener in the scene
-Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+Saving results to: C:/Users/[local-user]/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
 ]]></output>
             </test-case>
           </test-suite>

@@ -16,9 +16,9 @@ Aşağıdaki kareler gerçek Unity Gameplay testlerinden alınmıştır; konsept
 
 ## İndirme ve çalıştırma
 
-Onay bekleyen dağıtım paketi: `DontFeedTheBeast-Windows-x64-v1.0.zip` (63.805.259 bayt, 188 dosya). Herkese açık indirme bağlantısı yayın doğrulandıktan sonra burada yer alacaktır.
+Onay bekleyen dağıtım paketi: `DontFeedTheBeast-Windows-x64-v1.0.zip` (63.971.813 bayt, 207 dosya). Yeni paket ve SHA-256 [9E doğrulama kaydında](Docs/ReviewEvidence/Stage9E/README.md#yerel-yayın-adayı--15-aralık-2026) listelenir. Herkese açık indirme bağlantısı yayın doğrulandıktan sonra burada yer alacaktır.
 
-ZIP'in tamamını bir klasöre çıkarın ve oyun EXE'sini çalıştırın. EXE'yi Data klasörü ve diğer çalışma dosyalarından ayırmayın. Unity Editor veya internet bağlantısı gerekmez. Windows x64 sürümü üzerinde temiz açılış, fiziksel ESC/F3, çevrimdışı oynanış, normal çıkış ve ayrı EXE oturumunda AI kaydının yüklenmesi doğrulanmıştır.
+ZIP'in tamamını bir klasöre çıkarın ve oyun EXE'sini çalıştırın. EXE'yi Data klasörü ve diğer çalışma dosyalarından ayırmayın. Unity Editor veya internet bağlantısı gerekmez. 9E paketi temiz ekran tercihleriyle kenarlıksız tam ekranda açıldı. Fiziksel ESC/F3, çevrimdışı oynanış, normal çıkış ve ayrı EXE oturumunda AI kaydının yüklenmesi 9D paketinde doğrulandı.
 
 ## Kontroller
 

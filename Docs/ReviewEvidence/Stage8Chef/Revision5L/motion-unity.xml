@@ -4,7 +4,7 @@
     <properties>
       <property name="platform" value="PlayMode" />
     </properties>
-    <test-suite type="Assembly" id="1099" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-10 08:41:36Z" end-time="2026-12-10 08:43:15Z" duration="99.001533" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1099" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/[local-user]/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="84" result="Passed" start-time="2026-12-10 08:41:36Z" end-time="2026-12-10 08:43:15Z" duration="99.001533" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="24452" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -35,7 +35,7 @@ Chef gait pivot_ik 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving con
 Chef gait pivot_ik 500 kg: walk=3,329, slowed=2,163 m/s, turn=180,0°, moving contacts=364/375
 Chef gait pivot_ik 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=358/355
 Chef gait pivot_ik 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=369/357
-Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+Saving results to: C:/Users/[local-user]/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
 ]]></output>
             </test-case>
           </test-suite>

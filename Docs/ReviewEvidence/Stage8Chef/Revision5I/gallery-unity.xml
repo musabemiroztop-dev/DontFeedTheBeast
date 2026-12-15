@@ -7,7 +7,7 @@
     <failure>
       <message><![CDATA[One or more child tests had errors]]></message>
     </failure>
-    <test-suite type="Assembly" id="1098" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.574793" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1098" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/[local-user]/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:50:20Z" end-time="2026-12-09 09:50:53Z" duration="33.574793" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="11744" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -43,7 +43,7 @@
   Expected: <empty>
   But was:  < "turn_right at 60 kg, repeat 1: only 3 grounded support samples" >
 ]]></message>
-                <stack-trace><![CDATA[at DontFeedTheBeast.Tests.ChefGameplayGaitTests+<RecordsTheImportedChefOverRealGameplayMovement>d__6.MoveNext () [0x015e8] in C:\Users\husey\Documents\Codex\2026-11-22\bursa-tekni-k-ni-versi-tesi\work\DontFeedTheBeast-stage8\Assets\_Game\Tests\PlayMode\ChefGameplayGaitTests.cs:369
+                <stack-trace><![CDATA[at DontFeedTheBeast.Tests.ChefGameplayGaitTests+<RecordsTheImportedChefOverRealGameplayMovement>d__6.MoveNext () [0x015e8] in C:\Users\[local-user]\Documents\Codex\2026-11-22\bursa-tekni-k-ni-versi-tesi\work\DontFeedTheBeast-stage8\Assets\_Game\Tests\PlayMode\ChefGameplayGaitTests.cs:369
 at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
 ]]></stack-trace>
               </failure>
@@ -51,7 +51,7 @@ at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .
 Chef gait pivot_ik 500 kg: walk=3,328, slowed=2,163 m/s, turn=180,0°, moving contacts=302/334
 Chef gait pivot_ik 1000 kg: walk=3,029, slowed=1,969 m/s, turn=180,0°, moving contacts=305/303
 Chef gait pivot_ik 2000 kg: walk=2,896, slowed=1,882 m/s, turn=180,0°, moving contacts=104/120
-Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+Saving results to: C:/Users/[local-user]/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
 ]]></output>
             </test-case>
           </test-suite>

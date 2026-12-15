@@ -302,3 +302,7 @@
 
 - PR #42 `d0a219d` ile birleşti, Issue #41 kapandı. Ayrı EXE oturumunda 5 öğrenme güncellemesi ve normal çıkış doğrulandı. 485 shader uyarısı kabul raporunda sınıflandırıldı. Mevcut ZIP ve test kanıtları korunur.
 - 9E Issue #43 açıldı. README, ortak sıra, güncel teslim kontrol noktası ve yayın taslağı düzenlendi. Oyun kodu veya ZIP değiştirilmedi; bu dokümantasyon çalışmasında Unity testleri yeniden çalıştırılmadı. Yayın güvenliği, proje sahibi onayı ve public bağlantı doğrulaması açık. [Güncel durum](RELEASE_STATUS.md) · [Yayın taslağı](ReviewEvidence/Stage9E/README.md)
+
+## 15 Aralık 2026 · 9E yerel yayın adayı
+
+- Güncel dosyalardaki kişisel meta veriler anonimleştirildi. Git geçmişi korundu. Unity Windows x64 Release, masaüstü ZIP bütünlüğü ve 2560×1600 kenarlıksız temiz açılış doğrulandı. [Paket, lisans ve doğrulama kaydı](ReviewEvidence/Stage9E/README.md#yerel-yayın-adayı--15-aralık-2026).
