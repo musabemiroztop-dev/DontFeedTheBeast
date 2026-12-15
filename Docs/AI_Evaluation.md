@@ -68,3 +68,8 @@ F3, Gameplay'de varsayılan olarak kapalı gözlem panelini açar. Panel canlı 
 Güncel iki profil karşılaştırması aynı başlangıç uzaklıklarını, ağırlıkları, rotaları ve tohumları kullanır. Lokmacı saldırıyı kendi politikasıyla seçer. Ölçüm otomatik oyuncu girdileri ve gerçek Gameplay çarpışmalarıyla yapılır. Yöntem ve sonuçlar [9A kabul raporunda](ReviewEvidence/Stage9A/README.md) yer alır.
 
 48 doğal seçimde 48 benzersiz AttackID, 22 isabet ve 26 ıska kaydedildi. Eğitimsiz kişisel profil 0 → 24, ön eğitimli kişisel profil 108 → 132 oldu. Her sonuç ilgili hücreyi ve sayacı bir kez güncelledi. F3 doğrulaması paneli gerçek karar ve Q değişimiyle karşılaştırdı. [Ham saldırı kaydı](ReviewEvidence/Stage9A/stage9a-attacks.csv)
+
+
+## 9C ve 9D · Nihai Windows doğrulaması
+
+9C tüm test paketleri ve gerçek Windows Player kontrolünde üç saldırı seçildi; beş benzersiz AttackID beş Q güncellemesi üretti ve kayıt yeniden yüklendi. 9D yayın ZIP'inde fiziksel çevrimdışı oynanış kullanıcı tarafından gözlemlendi. Ayrı EXE oturumunda izole eğitimsiz profil 0 → 5 güncellemeye ulaştı; menüden normal çıkış sonrası yeni süreçte 5 güncelleme görüldü ve JSON hash'i değişmedi. Bunlar öğrenme/kalıcılık kanıtıdır, yeni bir performans karşılaştırması değildir. [9C](ReviewEvidence/Stage9C/README.md) · [9D](ReviewEvidence/Stage9D/README.md).

@@ -16,7 +16,7 @@ Issue #27 kapsamındaki 8A–8E ve 9A–9G için Hüseyin, aşamaları sırayla 
 1. `git status --short --branch` ve `git remote -v` ile dalı, çalışma ağacını ve `origin` adresini kontrol edin. Yerel değişiklikler varsa önce hangi işe ait olduklarını belirleyin ve mevcut dalda veya doğrulanmış bir yedekte koruyun. Temiz olmayan ya da kime ait olduğu belirsiz bir çalışma ağacında dal değiştirmeyin.
 2. Temiz çalışma ağacında `git fetch origin`, `git switch main` ve `git pull --ff-only origin main` çalıştırın. `git rev-parse main origin/main` iki eşit SHA göstermeli. İleri sarma mümkün değilse yerel geçmişi koruyun ve uyuşmazlığı birlikte çözün.
 3. Eşitlenen `main` üzerindeki [ortak görev sırasını](SHARED_TASK_QUEUE.md), açık Issue'ları ve PR'ları okuyun. Yeni iş, mevcut işi sürdürme, inceleme veya test kararını bu kayıtlara göre verin. Başka üyenin işi açıkken veya önceki işin PR'ı birleşmemişken sıra ilerlemez.
-4. Üstlenme onaylandıysa ayrı dalı güncel `main` üzerinden açın. Kendi devam eden işinize dönüyorsanız Issue'daki mevcut dalı kullanın ve `main` güncellemelerini o dalın çalışmasını koruyarak alın.
+4. Tek sahiplik doğrulandıysa ayrı dalı güncel `main` üzerinden açın. Kendi devam eden işinize dönüyorsanız Issue'daki mevcut dalı kullanın ve `main` güncellemelerini o dalın çalışmasını koruyarak alın.
 
 ## Üstlenme ve eşzamanlı talepler
 
@@ -24,7 +24,7 @@ Issue #27 kapsamındaki 8A–8E ve 9A–9G için Hüseyin, aşamaları sırayla 
 2. Issue'nun açık olduğunu, atanan kişi ve üstlenme kayıtlarını, bağlı açık PR'ları yeniden kontrol edin. Başka üye atanmışsa veya aktif üstlenme kaydı varsa yalnız inceleme ve test yapabilirsiniz. Sahiplik bu görevle sınırlıdır.
 3. Boş Issue'da kendi hesabınızı atananlara ekleyin ve yorumda `IN_PROGRESS`, aşama, GitHub kullanıcı adı, kullanılacak dal ve dokunulacak sahne/prefab yollarını yazın. Atanmış kullanıcıların tamamını değiştiren bir işlemle başka bir atamayı kaldırmayın.
 4. Dal açıp çalışmaya başlamadan önce Issue'yu GitHub'dan tekrar okuyun. Yalnız kendi hesabınız atanmış olmalı ve çakışan üstlenme kaydı bulunmamalı. İki talep, iki atama veya farklı sahip kayıtları görülürse iki taraf da geliştirmeyi durdurur ve çalışmalarını korur. İki geliştirici aynı Issue yorumları üzerinde geçici sahibi açıkça kararlaştırır. Atamalar anlaşmaya göre düzeltilir ve tek sahip yeniden doğrulanır. Sadece o kişi ilerler.
-5. Devam eden bir işin sahibi değişirse iki geliştirici devri aynı Issue'da onaylar. Yeni sahibin hesabı, devraldığı dal/PR, son test durumu ve açık işler yazılır. Böylece devir aynı görevi ve mevcut çalışmayı korur.
+5. Devam eden bir işin sahibi değişirse iki geliştirici tek aktif sahibi koordine eder; 8A–9G genel yetkisi kapsamında rutin devir için ayrı karşılıklı onay yorumları gerekmez. Devir kaydı ilgili Issue'da güncellenir. Yeni sahibin hesabı, devraldığı dal/PR, son test durumu ve açık işler yazılır. Böylece devir aynı görevi ve mevcut çalışmayı korur.
 
 ## Görevin yaşam döngüsü
 
