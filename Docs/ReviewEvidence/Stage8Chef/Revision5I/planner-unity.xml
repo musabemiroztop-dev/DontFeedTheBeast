@@ -7,7 +7,7 @@
     <failure>
       <message><![CDATA[One or more child tests had errors]]></message>
     </failure>
-    <test-suite type="Assembly" id="1098" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/husey/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.524225" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <test-suite type="Assembly" id="1098" name="DontFeedTheBeast.PlayMode.Tests.dll" fullname="C:/Users/[local-user]/Documents/Codex/2026-11-22/bursa-tekni-k-ni-versi-tesi/work/DontFeedTheBeast-stage8/Library/ScriptAssemblies/DontFeedTheBeast.PlayMode.Tests.dll" runstate="Runnable" testcasecount="83" result="Failed" site="Child" start-time="2026-12-09 09:42:26Z" end-time="2026-12-09 09:44:02Z" duration="95.524225" total="1" passed="0" failed="1" inconclusive="0" skipped="0" asserts="0">
       <properties>
         <property name="_PID" value="23656" />
         <property name="_APPDOMAIN" value="Unity Child Domain" />
@@ -186,7 +186,7 @@ quick_right_again at 2000 kg, repeat 3: 5 pivot samples without a grounded oppos
   Expected: <empty>
   But was:  < "turn_right at 60 kg, repeat 1: 142,9 mm", "turn_left at 60 kg, repeat 1: 388,2 mm", "turn_left at 60 kg, repeat 1: 13 pivot samples without a grounded opposite foot", "reverse_back at 60 kg, repeat 1: 392,7 mm", "reverse_back at 60 kg, repeat 1: 6 pivot samples without a grounded opposite foot", "reverse_forward at 60 kg, repeat 1: 287,2 mm", "reverse_forward at 60 kg, repeat 1: 5 pivot samples without a grounded opposite foot", "quick_right at 60 kg, repeat 1: 341,1 mm", "quick_right at 60 kg, repeat 1: 5 pivot samples without a grounded opposite foot", "quick_left at 60 kg, repeat 1: 345,7 mm"... >
 ]]></message>
-                <stack-trace><![CDATA[at DontFeedTheBeast.Tests.ChefGameplayGaitTests+<RecordsTheImportedChefOverRealGameplayMovement>d__6.MoveNext () [0x016cf] in C:\Users\husey\Documents\Codex\2026-11-22\bursa-tekni-k-ni-versi-tesi\work\DontFeedTheBeast-stage8\Assets\_Game\Tests\PlayMode\ChefGameplayGaitTests.cs:404
+                <stack-trace><![CDATA[at DontFeedTheBeast.Tests.ChefGameplayGaitTests+<RecordsTheImportedChefOverRealGameplayMovement>d__6.MoveNext () [0x016cf] in C:\Users\[local-user]\Documents\Codex\2026-11-22\bursa-tekni-k-ni-versi-tesi\work\DontFeedTheBeast-stage8\Assets\_Game\Tests\PlayMode\ChefGameplayGaitTests.cs:404
 at UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in .\Library\PackageCache\com.unity.test-framework@bd7f943e9647\UnityEngine.TestRunner\NUnitExtensions\Attributes\TestEnumerator.cs:44
 ]]></stack-trace>
               </failure>
@@ -202,7 +202,7 @@ Chef gait preview_plan 60 kg: walk=5,894, slowed=3,832 m/s, turn=180,0°, moving
 Chef gait preview_plan 500 kg: walk=3,328, slowed=2,163 m/s, turn=180,0°, moving contacts=328/323
 Chef gait preview_plan 1000 kg: walk=3,030, slowed=1,969 m/s, turn=180,0°, moving contacts=334/311
 Chef gait preview_plan 2000 kg: walk=2,897, slowed=1,883 m/s, turn=180,0°, moving contacts=340/298
-Saving results to: C:/Users/husey/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
+Saving results to: C:/Users/[local-user]/AppData/LocalLow/DefaultCompany/DontFeedTheBeast\TestResults.xml
 ]]></output>
             </test-case>
           </test-suite>
