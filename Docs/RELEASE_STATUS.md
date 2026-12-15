@@ -49,7 +49,8 @@ Toplam rubrik 100 puandır; gerçek notu öğretim görevlisi belirler. Teknik k
 
 - [x] Teknik Windows paketi ve kabul kaydı.
 - [x] README ve en az iki gerçek Gameplay görüntüsü.
-- [ ] Tüm repo geçmişi, varlık lisansları ve yerel ZIP için yayın güvenliği incelemesi.
+- [x] Yerel 9E ZIP bütünlüğü, temiz açılış ve dağıtılan üçüncü taraf bildirimleri doğrulandı.
+- [ ] Kamuya açık GitHub için geçmiş gizliliği. Geçmişte kalan kişisel e-posta ve yerel kimlik verileri nedeniyle bekliyor.
 - [ ] Proje sahibinin ayrı nihai yayın onayı.
 - [ ] Herkese açık GitHub ve itch.io/denk oyun indirme URL'si; oturum kapalıyken doğrulama.
 - [ ] 2–5 dakikalık herkese açık gerçek Gameplay videosu.

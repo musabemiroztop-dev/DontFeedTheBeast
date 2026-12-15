@@ -28,7 +28,7 @@ README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut ka
 
 Güncel teknik kabul commit'inin recursive Git ağacında 1.303 blob yolu incelendi; .env, özel anahtar uzantıları, kişisel AI JSON adları ve Unity UserSettings/Library/Temp/Logs gibi bilinen hassas yol kalıplarına rastlanmadı. Bu yalnız dosya adı kontrolüdür; içerik, Git geçmişi, ikili varlıklar ve yerel ZIP için kapsamlı yayın güvenliği onayı değildir. Kaynak lisans notları [SFX](../Stage8C/Credits.md) ve [müzik](../Stage8D/Credits.md) içinde bulunuyor. Genel kaynak kodu lisansı ve tüm üçüncü taraf varlıkların dağıtım uygunluğu proje sahibiyle teyit edilmeli. Yeni bir lisans tek taraflı atanmadı.
 
-Kalan: yerelde ZIP SHA-256, repo ve geçmişin hassas veri/anahtar incelemesi, üçüncü taraf varlık lisans doğrulaması, Musab'ın kamuya açma onayı, gerçek public GitHub/itch.io erişimi ve indirme kontrolü. Bu hazırlık PR'ı yayın izni değildir. 9F ve 9G henüz başlamadı.
+İlk taslağın denetim maddeleri aşağıdaki yayın adayı ve yeniden doğrulama kayıtlarında ele alındı. 9F ve 9G henüz başlamadı.
 
 ## Yerel yayın adayı · 15 Aralık 2026
 
@@ -37,3 +37,10 @@ Kalan: yerelde ZIP SHA-256, repo ve geçmişin hassas veri/anahtar incelemesi, �
 - Arşivden çıkarılan EXE, kayıtlı ekran tercihleri geçici olarak ayrıldığında ve çözünürlük argümanı verilmeden 2560×1600 kenarlıksız açıldı. Windows Player yanıt verdi. Kişisel AI dosyaları ve ses ayarları eşleşti. Önceki ekran tercihleri geri yüklendi.
 - Anthousai ve HonorHunter Foley kaynakları CC0 1.0. Özgün müzik ve karakter kredileri, ilgili Unity paket bildirimleri ve tam sürümle eşleşen [Unity Windows Mono yayın bildirimleri](https://unity.com/releases/editor/whats-new/6000.3.29f1#third-party-notices) ZIP içinde `ThirdPartyNotices` altında bulunur.
 - 42 test raporunun XML'i doğrulandı. Yerel kullanıcı adları, bilgisayar adı alanları ve bir GDD dosyasındaki yazar meta verisi anonimleştirildi. Teknik proje yolları tutuldu. Korunan Git geçmişinde önceki yerel kimlik alanları ve kişisel e-posta adresleri hâlâ erişilebilir. Kamuya açık GitHub onayı açık. itch.io yayını yapılmadı.
+
+## Yayın adayı yeniden doğrulaması
+
+- Windows ZIP yeniden derleme yapılmadan doğrulandı. 207 dosyanın CRC kontrolü ve SHA-256 eşleşti. Normal Player sahneleri ve sürümle eşleşen Unity Windows Mono bildirimleri arşivde. Kişisel AI dosyaları, PDB, yerel proje ayarları ve derleme logları arşiv dışında.
+- Anthousai ve HonorHunter kayıtlarının CC0 lisansı [elma](https://freesound.org/people/Anthousai/sounds/398756/) ve [domates](https://freesound.org/people/HonorHunter/sounds/271666/) kaynaklarından doğrulandı. ZIP ilgili Unity paket lisanslarını ve 6000.3.29f1 Windows Mono bildirimlerini içeriyor. Resmî bildirim Mono, DirectML ve Direct3D 12 bileşenlerini de kapsıyor.
+- Güncel değişikliklerde 42 test raporu ayrıştırıldı. İki FBX byte karşılaştırmasında farklar anonimleştirme alanlarıyla sınırlı. Zararsız teknik yollar korundu.
+- Mevcut Git geçmişinin kamuya açılması **BLOCKED**. Önceki commit ve PR başlarından yerel kimlik verileri ile iki kişisel e-posta erişilebilir. Geçmiş korunuyor. Depo özel, itch.io yayını ve nihai yayın onayı açık.
