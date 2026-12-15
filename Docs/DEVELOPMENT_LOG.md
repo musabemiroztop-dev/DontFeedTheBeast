@@ -295,4 +295,4 @@
 
 ## Aşama 9D · Windows x64 yayın paketi
 
-- Unity 6000.3.29f1 ile 63.805.259 baytlık Windows x64 Release ZIP'i hazırlandı. Çıkarılan 188 dosya hash kontrolünden geçti. Kullanıcı çevrimdışı Gameplay, fiziksel F3 ve ESC/Devam Et ile sesleri doğruladı. PresentMon ortalama 553,89 FPS ölçtü. Çıkış ve bağımsız yeniden açılış kabulü bekliyor. [9D kabul raporu](ReviewEvidence/Stage9D/README.md) · [Issue #41](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/41)
+- Unity 6000.3.29f1 ile 63.805.259 baytlık Windows x64 Release ZIP'i hazırlandı. Çıkarılan 188 dosya hash kontrolünden geçti. Kullanıcı çevrimdışı Gameplay, fiziksel F3 ve ESC/Devam Et ile sesleri doğruladı. PresentMon ortalama 553,89 FPS ölçtü. Çıkış iki EXE sürecini normal kapattı. İzole profilde 0 → 5 öğrenme ve yeni süreçte 5 güncellemenin geri yüklenmesi doğrulandı. Üç kişisel AI kaydı ve 21 kullanıcı ayarı korundu. [9D kabul raporu](ReviewEvidence/Stage9D/README.md) · [Issue #41](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/41)

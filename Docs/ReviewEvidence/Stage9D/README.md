@@ -6,7 +6,10 @@
 - Unity Windows x64 derlemesi `BuildOptions.None`, 0 hata ve 485 uyarıyla tamamlandı. Unity, bazı shader varyantları ve diğer derleme girdileri için uyarı verdi. Player başlangıcı MainMenu, etkin test hedefi 0. Burst teşhis klasörü, özel AI kayıtları ve ölçüm betikleri paketin dışında. Paketli ön eğitim MainMenu'de 108 güncelleme ile açıldı.
 - Unity Editor kapalıyken çıkarılan EXE, MainMenu'de eğitimsiz ve ön eğitimli profilleri gösterdi. Normal arena, Şef ile Lokmacı, saldırı uyarısı, sonuç ekranı ve Tekrar Oyna gözlemlendi. Eğitimsiz profil 0'dan başladı. İlk sonuç ekranında +5, sonraki turlarda yerel JSON'da 32 güncelleme gözlemlendi.
 - Kullanıcı internet bağlantısını keserek Gameplay, fiziksel F3, fiziksel ESC, Devam Et, müzik ve efektleri doğruladı. Otomasyonla gönderilen F3 ve ESC girişleri bu koşuda oyuna ulaşmadı. Çevrimdışı ve fiziksel giriş sonucu kullanıcı gözlemidir. Windows Player logunda kritik hata bulunmadı.
-- Tekrar Oyna üzerinden yerel öğrenme korundu. Menüdeki Çıkış düğmesi ve EXE kapatıldıktan sonra yeni süreçte yeniden yükleme bu pakette henüz doğrulanmadı. Fiziksel ESC otomasyon oturumunu durdurdu. Süre sınırı sonunda test kapatıldı. Üç kişisel AI kaydı SHA-256 ile, 21 kullanıcı ayarı değer ve tür karşılaştırmasıyla doğrulanarak geri yerleştirildi.
+- Son kabul koşusunda izole eğitimsiz profil 0 güncellemeyle başladı. 21 saniyelik normal Gameplay turunun sonuç ekranı 5 toplam ve bu turda +5 güncelleme gösterdi. Ana Menüye Dön düğmesinin ardından menüde 5 güncelleme görüldü. Menüdeki Çıkış düğmesi ilk EXE sürecini (PID 1096) normal kapattı. Yeni EXE sürecinin (PID 20044) ana menüsünde aynı profil 5 güncellemeyle açıldı ve ikinci süreç de Çıkış ile normal kapandı.
+
+
+İzole `untrained_personal.json` kaydında 162 Q hücresi, 5 dolu Q hücresi ve 5 ziyaret vardı. İki oturum arasında SHA-256 `0765292A9C9C195678427115D0F873E1FAFC032B24E12C4BFD054FF89B996AC8` değişmedi. Üç kişisel AI kaydının SHA-256 değerleri ve 21 kullanıcı ayarının değer ve türleri eşleşti. Bu koşuda mevcut ZIP kullanıldı.
 
 ## Derleme uyarıları
 
@@ -18,7 +21,7 @@
 | Sentis ScatterND, döngü değişkeni adı çakışması | 1 |
 | Toplam | 485 |
 
-BuildReport toplamıyla 485 shader uyarısı birebir eşleşir. Log ayrıca 11 URP Terrain shader uyumluluk satırı ve 24 platform veya fallback açıklaması içerir. Bunlar ayrı tanısal satırlardır. Oyun içi Q-Learning C# politikası ve yerel profil kaydı Sentis shader'larını çağırmaz. Derleme başarılı ve hata sayısı 0. Doğrulanan Windows x64 koşusunda eksik dosya veya dağıtımı engelleyen bir hata görülmedi. Ayrı süreçte Çıkış ve kayıt yükleme kabulü açık.
+BuildReport toplamıyla 485 shader uyarısı birebir eşleşir. Log ayrıca 11 URP Terrain shader uyumluluk satırı ve 24 platform veya fallback açıklaması içerir. Bunlar ayrı tanısal satırlardır. Oyun içi Q-Learning C# politikası ve yerel profil kaydı Sentis shader'larını çağırmaz. Derleme başarılı ve hata sayısı 0. Doğrulanan Windows x64 koşusunda eksik dosya veya dağıtımı engelleyen bir hata görülmedi. Ayrı süreçte Çıkış ve kayıt yükleme kabulü tamamlandı.
 
 ## Yayın EXE performansı
 
