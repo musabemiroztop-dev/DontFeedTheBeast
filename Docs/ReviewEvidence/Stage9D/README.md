@@ -8,6 +8,18 @@
 - Kullanıcı internet bağlantısını keserek Gameplay, fiziksel F3, fiziksel ESC, Devam Et, müzik ve efektleri doğruladı. Otomasyonla gönderilen F3 ve ESC girişleri bu koşuda oyuna ulaşmadı. Çevrimdışı ve fiziksel giriş sonucu kullanıcı gözlemidir. Windows Player logunda kritik hata bulunmadı.
 - Tekrar Oyna üzerinden yerel öğrenme korundu. Menüdeki Çıkış düğmesi ve EXE kapatıldıktan sonra yeni süreçte yeniden yükleme bu pakette henüz doğrulanmadı. Fiziksel ESC otomasyon oturumunu durdurdu. Süre sınırı sonunda test kapatıldı. Üç kişisel AI kaydı SHA-256 ile, 21 kullanıcı ayarı değer ve tür karşılaştırmasıyla doğrulanarak geri yerleştirildi.
 
+## Derleme uyarıları
+
+| Logdaki shader uyarısı | Adet |
+| --- | ---: |
+| Sentis ConvGeneric, desteklenmeyen TRANSPOSE_OUTPUT varyant birleşimi | 460 |
+| Diğer Sentis shader'ları, işaretli ve işaretsiz değer türü uyuşmazlığı | 15 |
+| Diğer Sentis shader'ları, tamsayı bölme veya mod performansı | 9 |
+| Sentis ScatterND, döngü değişkeni adı çakışması | 1 |
+| Toplam | 485 |
+
+BuildReport toplamıyla 485 shader uyarısı birebir eşleşir. Log ayrıca 11 URP Terrain shader uyumluluk satırı ve 24 platform veya fallback açıklaması içerir. Bunlar ayrı tanısal satırlardır. Oyun içi Q-Learning C# politikası ve yerel profil kaydı Sentis shader'larını çağırmaz. Derleme başarılı ve hata sayısı 0. Doğrulanan Windows x64 koşusunda eksik dosya veya dağıtımı engelleyen bir hata görülmedi. Ayrı süreçte Çıkış ve kayıt yükleme kabulü açık.
+
 ## Yayın EXE performansı
 
 Intel Core i7-13620H, RTX 4060 Laptop GPU, Windows 11, Direct3D 12. Pencereli 1280×720 başlangıç ayarı. PresentMon 2.6.1, gerçek Gameplay'de ana swap chain için 11,990 sn boyunca 6.641 sunum kaydetti. SyncInterval 0. Ölçüm sunumlar arasındaki süreyi kullanır.
