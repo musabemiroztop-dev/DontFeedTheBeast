@@ -2,7 +2,7 @@
 
 15 Aralık 2026 · [Issue #43](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/43) · Durum: IN_PROGRESS.
 
-README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut kanıt dosyalarından kullanıldı. Güncel teknik durum, testler ve kaynak bağlantıları kaydedildi. Bu dokümantasyon çalışması Unity kodunu, varlıkları veya doğrulanmış ZIP'i değiştirmez.
+README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut kanıt dosyalarından kullanıldı. Güncel teknik durum, testler ve kaynak bağlantıları kaydedildi. İlk dokümantasyon PR'ı mevcut varlıkları ve 9D ZIP'ini korudu. Yerel 9E adayının doğrulaması aşağıdadır.
 
 ## itch.io sayfası için taslak
 
@@ -20,7 +20,7 @@ README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut ka
 
 **Görseller:** [Şef](../Stage8A/chef-500kg.png), [Lokmacı](../Stage8B/a3-charge.png), [F3](../Stage9A/f3-learning.png). Bunlar gerçek Gameplay kareleridir.
 
-**Yükleme:** Mevcut `DontFeedTheBeast-Windows-x64-v1.0.zip`, 63.805.259 bayt. [Kabul ve SHA-256](../Stage9D/README.md).
+**Yükleme:** Yerel 9E adayı `DontFeedTheBeast-Windows-x64-v1.0.zip`, 63.971.813 bayt. SHA-256 ve açılış doğrulaması aşağıdadır.
 
 **Fiyat/görünürlük:** Ders teslimine uygun ücretsiz erişilebilir dağıtım önerisi; proje sahibinin yayın kararı ve onayı gerekir. Bu taslak henüz oluşturulmuş bir itch.io sayfası değildir.
 
@@ -29,3 +29,11 @@ README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut ka
 Güncel teknik kabul commit'inin recursive Git ağacında 1.303 blob yolu incelendi; .env, özel anahtar uzantıları, kişisel AI JSON adları ve Unity UserSettings/Library/Temp/Logs gibi bilinen hassas yol kalıplarına rastlanmadı. Bu yalnız dosya adı kontrolüdür; içerik, Git geçmişi, ikili varlıklar ve yerel ZIP için kapsamlı yayın güvenliği onayı değildir. Kaynak lisans notları [SFX](../Stage8C/Credits.md) ve [müzik](../Stage8D/Credits.md) içinde bulunuyor. Genel kaynak kodu lisansı ve tüm üçüncü taraf varlıkların dağıtım uygunluğu proje sahibiyle teyit edilmeli. Yeni bir lisans tek taraflı atanmadı.
 
 Kalan: yerelde ZIP SHA-256, repo ve geçmişin hassas veri/anahtar incelemesi, üçüncü taraf varlık lisans doğrulaması, Musab'ın kamuya açma onayı, gerçek public GitHub/itch.io erişimi ve indirme kontrolü. Bu hazırlık PR'ı yayın izni değildir. 9F ve 9G henüz başlamadı.
+
+## Yerel yayın adayı · 15 Aralık 2026
+
+- Unity 6000.3.29f1 ile Windows x64 Release üretildi. Kaynak `2813fd2f7ce1726b7f296915d3a57f696e5e71d9`. İki FBX'te yalnız gömülü yerel kullanıcı alanı eşit bayt uzunluğuyla anonimleştirildi. Kod, geometri, rig ve animasyon verileri korunuyor.
+- `DontFeedTheBeast-Windows-x64-v1.0.zip`, 63.971.813 bayt, 207 dosya. SHA-256 `99C15086786B24F154BAC630DA4D4B53A5C924D0F99C1E754556D70D7DEEE882`. Arşiv bütünlüğü ve dosya hash'leri doğrulandı. Kişisel AI verileri, yerel proje ayarları ve geliştirme çıktıları paket dışında kaldı.
+- Arşivden çıkarılan EXE, kayıtlı ekran tercihleri geçici olarak ayrıldığında ve çözünürlük argümanı verilmeden 2560×1600 kenarlıksız açıldı. Windows Player yanıt verdi. Kişisel AI dosyaları ve ses ayarları eşleşti. Önceki ekran tercihleri geri yüklendi.
+- Anthousai ve HonorHunter Foley kaynakları CC0 1.0. Özgün müzik ve karakter kredileri, ilgili Unity paket bildirimleri ve tam sürümle eşleşen [Unity Windows Mono yayın bildirimleri](https://unity.com/releases/editor/whats-new/6000.3.29f1#third-party-notices) ZIP içinde `ThirdPartyNotices` altında bulunur.
+- 42 test raporunun XML'i doğrulandı. Yerel kullanıcı adları, bilgisayar adı alanları ve bir GDD dosyasındaki yazar meta verisi anonimleştirildi. Teknik proje yolları tutuldu. Korunan Git geçmişinde önceki yerel kimlik alanları ve kişisel e-posta adresleri hâlâ erişilebilir. Kamuya açık GitHub onayı açık. itch.io yayını yapılmadı.

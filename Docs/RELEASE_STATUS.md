@@ -3,8 +3,8 @@
 **9D COMPLETED; 9E IN_PROGRESS.** Teknik oyun ve Windows paketi hazırdır. Kamuya açık yayın, video, LinkedIn ve bireysel Ekampüs teslimi henüz doğrulanmadı.
 
 - Son teknik kabul main: `d0a219d4d2dca94a919c5b056a767a60865e7385` ([PR #42](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/42)).
-- Windows paketinin kaynak kodu: `1dec5b5570e829568ad813e815dcc2d92709f66a`. Sonraki kayıtlar dokümantasyon ve kabuldür.
-- [9E Issue #43](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/43): tek aktif iş; Hüseyin. [Genel yetki](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581548290) ve [merge yetkisi](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581574668) geçerli; nihai yayın istisnası korunur.
+- 9E Windows paketinin kaynak commit'i `2813fd2f7ce1726b7f296915d3a57f696e5e71d9`. 9D'nin arşiv kaydı kendi kabul belgesinde korunuyor.
+- [9E Issue #43](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/43): tek aktif iş; Musab Emir Öztop. [Genel yetki](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581548290) ve [merge yetkisi](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27#issuecomment-7581574668) geçerli; nihai yayın istisnası korunur.
 
 | Aşama | Durum | PR / kanıt |
 | --- | --- | --- |
@@ -39,11 +39,11 @@ Toplam rubrik 100 puandır; gerçek notu öğretim görevlisi belirler. Teknik k
 
 ## Paket ve kanıt
 
-- `DontFeedTheBeast-Windows-x64-v1.0.zip`: 63.805.259 bayt; 188 dosya.
-- SHA-256: `0F54C900E4CF469BFFA02D2690C12333A136934B5A76388B6AF0CA6CB872F9AF`.
+- `DontFeedTheBeast-Windows-x64-v1.0.zip`: 63.971.813 bayt; 207 dosya.
+- SHA-256: `99C15086786B24F154BAC630DA4D4B53A5C924D0F99C1E754556D70D7DEEE882`.
 - [9D kabulü](ReviewEvidence/Stage9D/README.md): 0 derleme hatası, 485 sınıflandırılmış shader uyarısı, fiziksel çevrimdışı/F3/ESC kullanıcı kabulü, menüden çıkış ve ayrı EXE oturumunda 5 öğrenmenin geri yüklenmesi.
 - [9C kabulü](ReviewEvidence/Stage9C/README.md): 248 farklı kontrol; PlayMode ilk 89/90 ve düzeltme sonrası hedefli 2/2. Tek son tam koşu iddiası yok.
-- ZIP yerel diskte; kaynak repo içine eklenmedi. Yerel paket yeniden hash kontrolü ve dışarıdan indirme testi yayın öncesinde yapılacak.
+- 9E paketinin SHA-256 değeri, arşiv içeriği ve çıkarılan EXE'nin 2560×1600 kenarlıksız temiz açılışı doğrulandı. ZIP yerelde tutuluyor. Dışarıdan indirme kontrolü yayın onayı bekliyor. [9E doğrulama](ReviewEvidence/Stage9E/README.md#yerel-yayın-adayı--15-aralık-2026).
 
 ## Yayın ve teslim kapıları
 
