@@ -292,3 +292,7 @@
 
 - Gameplay test tahtası kapatıldı. Yetenek testleri hedefi kendi koşularında açıyor. Şef önizleme testinde ses dinleyicisi kurulum sırası düzeltildi. .NET 82/82, EditMode 61/61 ve Python 15/15. PlayMode ilk koşuda 89/90, son hedefli tekrarda 2/2 geçti. İki koşu 90 ayrı testi doğruladı.
 - Windows Player'da sıfır etkin test hedefi, üç gerçek AI saldırısı, beş tekil öğrenme güncellemesi ve yerel kayıt doğrulandı. Dört AI dosyası SHA-256 eşleşti. [9C kabul raporu](ReviewEvidence/Stage9C/README.md) · [Issue #39](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/39)
+
+## Aşama 9D · Windows x64 yayın paketi
+
+- Unity 6000.3.29f1 ile 63.805.259 baytlık Windows x64 Release ZIP'i hazırlandı. Çıkarılan 188 dosya hash kontrolünden geçti. Kullanıcı çevrimdışı Gameplay, fiziksel F3 ve ESC/Devam Et ile sesleri doğruladı. PresentMon ortalama 553,89 FPS ölçtü. Çıkış ve bağımsız yeniden açılış kabulü bekliyor. [9D kabul raporu](ReviewEvidence/Stage9D/README.md) · [Issue #41](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/41)
