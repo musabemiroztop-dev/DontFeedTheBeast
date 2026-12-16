@@ -20,7 +20,7 @@ Ortak sırada Aşama 7 BLOCKED. Ana menü, pause paneli, sonuç ekranı, Aşama 
 
 ## Canlı doğrulamadan sonraki durum
 
-Windows geliştirme build'i ve Player'ın oyun döngüsünde izole öğrenme kaydı doğrulandı. Canlı kontrol listesinin bir bölümü ve bağımsız GitHub kabulü açık. Aşama 7 `BLOCKED`. [Canlı kontrol durumu](COMPUTER_USE_FOLLOWUP.md) · [Oturum devri](SESSION_HANDOFF.md)
+Windows geliştirme build'i ve Player'ın oyun döngüsünde izole öğrenme kaydı doğrulandı. Canlı kontrol listesinin bir bölümü ve bağımsız GitHub kabulü açık. Aşama 7 `BLOCKED`. [Canlı kontrol durumu](COMPUTER_USE_FOLLOWUP.md) · [Nihai canlı kanıt](Live/Final/README.md)
 
 ## Kapanış PR'ı
 

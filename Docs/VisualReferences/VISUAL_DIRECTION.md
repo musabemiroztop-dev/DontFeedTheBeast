@@ -13,7 +13,7 @@
 
 ## Geçerli oyun kuralları
 
-Mekanik değerleri, yetenek eşiklerini ve yemek listesini [Ders GDD v1.0](../Dont_Feed_The_Beast_BLM0364_Ders_Projesi_GDD_v1_0.md) belirler. [Tam Oyun GDD v1.2](../Dont_Feed_The_Beast_GDD_Tam_Oyun_v1_2_Gonderime_Hazir.md) gelecekteki genişleme için referanstır. Aşama kapsamını ve başlangıç koşullarını [ortak görev sırası](../SHARED_TASK_QUEUE.md) belirler.
+Mekanik değerleri, yetenek eşiklerini ve yemek listesini [Ders GDD v1.0](../Dont_Feed_The_Beast_BLM0364_Ders_Projesi_GDD_v1_0.md) belirler. [Tam Oyun GDD v1.2](../Dont_Feed_The_Beast_GDD_Tam_Oyun_v1_2_Gonderime_Hazir.md) gelecekteki genişleme için referanstır.
 
 Gövde oranları kilo değiştikçe ayarlanabilir, kesintisiz bir eğriyle güncellenir. 10–39, 40–79 ve 80+ kg üç belirgin genel formu tarif eder. Aynı aralıktaki 16, 26 ve 36 kg görünümleri de sırasıyla dolgunlaşır. 60, 80, 120, 220 ve 320 kg boyunca hacim artar. 500 ve 1.000 kg sonrasında büyüme azalan hızla sürer. Görsel oranlar oyuncu kökünden ve `CharacterController` boyutundan ayrı yönetilir. Ayakların zeminle teması, hareket, duvar çarpışmaları ve kamera kadrajı yüksek kilolarda da korunur.
 
