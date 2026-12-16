@@ -1,6 +1,6 @@
 # 9E · Yayın hazırlığı
 
-15 Aralık 2026 · [Issue #43](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/43) · Durum: IN_PROGRESS.
+15 Aralık 2026 · [Issue #43](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/43) · Durum: COMPLETED.
 
 README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut kanıt dosyalarından kullanıldı. Güncel teknik durum, testler ve kaynak bağlantıları kaydedildi. İlk dokümantasyon PR'ı mevcut varlıkları ve 9D ZIP'ini korudu. Yerel 9E adayının doğrulaması aşağıdadır.
 
@@ -22,7 +22,7 @@ README güncellendi; gerçek Şef, Lokmacı ve F3 ekran görüntüleri mevcut ka
 
 **Yükleme:** Yerel 9E adayı `DontFeedTheBeast-Windows-x64-v1.0.zip`, 63.971.813 bayt. SHA-256 ve açılış doğrulaması aşağıdadır.
 
-**Fiyat/görünürlük:** Ders teslimine uygun ücretsiz erişilebilir dağıtım önerisi; proje sahibinin yayın kararı ve onayı gerekir. Bu taslak henüz oluşturulmuş bir itch.io sayfası değildir.
+**Fiyat/görünürlük:** Ders teslimine uygun ücretsiz erişilebilir dağıtım önerisi; proje sahibinin yayın kararı ve onayı gerekir. Bu metin, aşağıdaki yayın kabulünden önce hazırlanmış taslaktır.
 
 ## Yayın öncesi kontrol
 
@@ -43,4 +43,10 @@ Güncel teknik kabul commit'inin recursive Git ağacında 1.303 blob yolu incele
 - Windows ZIP yeniden derleme yapılmadan doğrulandı. 207 dosyanın CRC kontrolü ve SHA-256 eşleşti. Normal Player sahneleri ve sürümle eşleşen Unity Windows Mono bildirimleri arşivde. Kişisel AI dosyaları, PDB, yerel proje ayarları ve derleme logları arşiv dışında.
 - Anthousai ve HonorHunter kayıtlarının CC0 lisansı [elma](https://freesound.org/people/Anthousai/sounds/398756/) ve [domates](https://freesound.org/people/HonorHunter/sounds/271666/) kaynaklarından doğrulandı. ZIP ilgili Unity paket lisanslarını ve 6000.3.29f1 Windows Mono bildirimlerini içeriyor. Resmî bildirim Mono, DirectML ve Direct3D 12 bileşenlerini de kapsıyor.
 - Güncel değişikliklerde 42 test raporu ayrıştırıldı. İki FBX byte karşılaştırmasında farklar anonimleştirme alanlarıyla sınırlı. Zararsız teknik yollar korundu.
-- Mevcut Git geçmişinin kamuya açılması **BLOCKED**. Önceki commit ve PR başlarından yerel kimlik verileri ile iki kişisel e-posta erişilebilir. Geçmiş korunuyor. Depo özel, itch.io yayını ve nihai yayın onayı açık.
+- Yeniden doğrulama sırasında GitHub yayını ekip onayını bekliyordu. Daha sonra alınan onay ve kullanıcı kabulü aşağıda kayıtlıdır.
+
+## Yayın ve kullanıcı kabulü
+
+- GitHub deposu ortak onayla herkese açıldı ve oturum açmadan erişim doğrulandı. [Ortak onay](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/43#issuecomment-7746058692)
+- Musab, yayımlanan Windows x64 oyununu itch.io üzerinden indirdiğini ve başarıyla çalıştırdığını bildirdi. 9E kullanıcı kabulü tamamlandı. Bağımsız oturum açmadan sayfa erişimi HTTP 200 döndürdü. [itch.io oyun sayfası](https://musabemiroztop.itch.io/dont-feed-the-beast)
+- 9F kapsamında 4:29 uzunluğundaki video yayımlandı. YouTube oynatılabilirlik kontrolü oturum açmadan geçti. LinkedIn paylaşımı bekliyor. [Oynanış videosu](https://www.youtube.com/watch?v=x4AwnhSWK3w)

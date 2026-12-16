@@ -2,7 +2,9 @@
 
 Bursa Teknik Üniversitesi BLM0364 Oyun Programlama dersi için geliştirilen, tek oyunculu 3D izometrik hayatta kalma oyunu. Büyük Açık Büfe arenasında Şef'i yönet, yemek topla, kaynaklarını dengede tut ve oynadıkça saldırı seçimini güncelleyen Lokmacı'dan kaçın. Kilo değişimi karakterin görünümünü, hareketini ve yeteneklerini etkiler.
 
-**Ders sürümü:** 9D Windows x64 teknik kabulü tamamlandı. Dağıtım ZIP'i hazır; herkese açık yayın ve ders teslimi henüz tamamlanmadı. [Güncel teslim durumu](Docs/RELEASE_STATUS.md)
+**[Windows x64 oyunu indir (itch.io)](https://musabemiroztop.itch.io/dont-feed-the-beast)** · **[Oynanış videosunu izle (YouTube, 4:29)](https://www.youtube.com/watch?v=x4AwnhSWK3w)**
+
+**Ders sürümü** Windows x64 yayında. [Güncel teslim durumu](Docs/RELEASE_STATUS.md)
 
 ## Oyun içi görüntüler
 
@@ -16,7 +18,7 @@ Aşağıdaki kareler gerçek Unity Gameplay testlerinden alınmıştır; konsept
 
 ## İndirme ve çalıştırma
 
-Onay bekleyen dağıtım paketi: `DontFeedTheBeast-Windows-x64-v1.0.zip` (63.971.813 bayt, 207 dosya). Yeni paket ve SHA-256 [9E doğrulama kaydında](Docs/ReviewEvidence/Stage9E/README.md#yerel-yayın-adayı--15-aralık-2026) listelenir. Herkese açık indirme bağlantısı yayın doğrulandıktan sonra burada yer alacaktır.
+`DontFeedTheBeast-Windows-x64-v1.0.zip` (63.971.813 bayt, 207 dosya) itch.io üzerinden indirilebilir. [Oyunu indir](https://musabemiroztop.itch.io/dont-feed-the-beast) · [Paket doğrulaması ve SHA-256](Docs/ReviewEvidence/Stage9E/README.md#yerel-yayın-adayı--15-aralık-2026)
 
 ZIP'in tamamını bir klasöre çıkarın ve oyun EXE'sini çalıştırın. EXE'yi Data klasörü ve diğer çalışma dosyalarından ayırmayın. Unity Editor veya internet bağlantısı gerekmez. 9E paketi temiz ekran tercihleriyle kenarlıksız tam ekranda açıldı. Fiziksel ESC/F3, çevrimdışı oynanış, normal çıkış ve ayrı EXE oturumunda AI kaydının yüklenmesi 9D paketinde doğrulandı.
 
@@ -64,7 +66,7 @@ Ana menüde eğitimsiz veya 108 güncellemelik ön eğitimli başlangıç profil
 
 ## Kaynak koddan çalıştırma
 
-1. Depoyu erişim izninizle klonlayın.
+1. Herkese açık depoyu klonlayın.
 2. Unity Hub ile Unity 6000.3.29f1 sürümünü kurun ve proje kökünü açın. Proje URP kullanır.
 3. MainMenu sahnesinden Play Mode başlatın.
 4. .NET 10 SDK ile `dotnet test Tests/Repository.Tests/Repository.Tests.csproj --configuration Release` çalıştırılabilir. Unity EditMode ve PlayMode testleri Unity Test Runner'da ayrı yürütülür.
@@ -82,4 +84,4 @@ Katkılar PR ve commit geçmişinde ayrıntılı kayıtlıdır. Unity/C#, Blende
 
 [Güncel durum](Docs/RELEASE_STATUS.md) · [Ortak sıra](Docs/SHARED_TASK_QUEUE.md) · [Geliştirme günlüğü](Docs/DEVELOPMENT_LOG.md) · [Ekip protokolü](Docs/TEAM_WORKFLOW.md) · [Ders GDD](Docs/Dont_Feed_The_Beast_BLM0364_Ders_Projesi_GDD_v1_0.md)
 
-Public oyun indirme, 2–5 dakikalık gerçek oynanış videosu ve LinkedIn bağlantıları yayınlandığında eklenecektir.
+LinkedIn ekip paylaşımı ve bireysel Ekampüs teslimleri bekliyor.

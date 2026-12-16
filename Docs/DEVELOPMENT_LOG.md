@@ -306,3 +306,8 @@
 ## 15 Aralık 2026 · 9E yerel yayın adayı
 
 - Güncel dosyalardaki kişisel meta veriler anonimleştirildi. Git geçmişi korundu. Unity Windows x64 Release, masaüstü ZIP bütünlüğü ve 2560×1600 kenarlıksız temiz açılış doğrulandı. [Paket, lisans ve doğrulama kaydı](ReviewEvidence/Stage9E/README.md#yerel-yayın-adayı--15-aralık-2026).
+
+## 16 Aralık 2026 · 9E yayın kabulü ve 9F oynanış videosu
+
+- GitHub herkese açık. Musab itch.io üzerinden Windows oyununu indirip başarıyla çalıştırdı. 9E kullanıcı kabulü kaydedildi. [Oyun](https://musabemiroztop.itch.io/dont-feed-the-beast) · [9E kabul kaydı](ReviewEvidence/Stage9E/README.md#yayın-ve-kullanıcı-kabulü)
+- 4:29 oynanış videosu yayımlandı. README’ye oyun ve video bağlantıları eklendi. LinkedIn, 9G nihai depo temizliği ve iki bireysel Ekampüs teslimi bekliyor. [Video](https://www.youtube.com/watch?v=x4AwnhSWK3w) · [Güncel teslim durumu](RELEASE_STATUS.md)
