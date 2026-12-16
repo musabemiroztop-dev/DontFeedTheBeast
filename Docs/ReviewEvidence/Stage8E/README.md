@@ -1,6 +1,6 @@
 # Aşama 8E · Bütünleşik kabul
 
-Devir belgeleri PR #34 ile `81ff63f` üzerinden main'e birleşti. 8E testleri bu tabandaki normal Gameplay ve MainMenu sahnelerini kullanır. [Devir](../../STAGE8_HANDOFF.md) · [PR #34](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/34)
+Devir belgeleri PR #34 ile `81ff63f` üzerinden main'e birleşti. 8E testleri bu tabandaki normal Gameplay ve MainMenu sahnelerini kullanır. [PR #34](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/34)
 
 | Kontrol | Kanıt |
 | --- | --- |

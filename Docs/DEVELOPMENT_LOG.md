@@ -28,11 +28,6 @@
 - Unity 6000.3.29f1 ile EditMode 5/5, PlayMode 13/13 geçti. PlayMode, Gameplay sahnesini ve önceki WASD, sprint, kamera ve arena sınırı testlerini de çalıştırdı. Yerel .NET Release 10/10 geçti. Cooldown eşiği ve uzun karede kaçınma süresi aynı C# kaynağıyla ayrıca test edildi.
 - Gameplay sahnesi Unity Editor Game ekranında görsel olarak kontrol edildi. Aynı açık Editor oturumunda Test Runner, sanal Input System klavyesiyle PlayMode koşusunu 13/13 tamamladı. Console 0 hata ve 0 uyarı gösterdi.
 
-## 22 Kasım 2026 · Ortak geliştirme sırası
-
-- P0 görev sırası ve güncel görev durumları [ortak sıra dosyasında](SHARED_TASK_QUEUE.md) tutulur. Üstlenme, inceleme ve devir kuralları [ekip iş akışındadır](TEAM_WORKFLOW.md).
-- Aşama 0, 1A ve 1B'nin `main` dalına birleştirildiği GitHub'da doğrulandı. Sonraki P0 işinde kaynak çekirdeği Aşama 2A, yetenekler ve HUD Aşama 2B olarak sıralandı. Aşama 2A Issue'su atanmadan açıldı. [Altyapı Issue #6](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/6) · [Aşama 2A Issue #7](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/7)
-
 ## 22 Kasım 2026 · Aşama 2A
 
 - `PlayerStats` kilo, açlık, enerji ve sağlığın Unity tarafındaki tek erişim noktasıdır. Saf C# `PlayerResources` kuralları Unity ve .NET tarafından paylaşılır. Player prefabı `PlayerStatsBalance` varlığını, Gameplay sahnesi de bileşenin GameClock bağlantısını tutar.
@@ -273,7 +268,7 @@
 ## 12 Aralık 2026 · 8C ve 8D kabulü ve ekip devri
 
 - Musab son Windows sürümünde Şef ve Lokmacı efektlerini, yemek, yürüme/koşma, Gameplay ve ana menü müziğini, pause/resume/restart ve menüye dönüşü kabul etti. 8C ve 8D teknik ve işitsel olarak COMPLETED. [Son dinleme ve testler](ReviewEvidence/Stage8D/ListeningReview.md) · [PR #33](https://github.com/musabemiroztop-dev/DontFeedTheBeast/pull/33).
-- [Issue #27](https://github.com/musabemiroztop-dev/DontFeedTheBeast/issues/27) Hüseyin’e devrediliyor. Sıradaki iş normal Gameplay’de 8E bütünleşik kabul. F3 canlı AI paneli 9A kapsamındadır. [Güncel devir raporu](STAGE8_HANDOFF.md).
+- 8E bütünleşik kabul normal Gameplay sahnesinde yürütüldü. F3 canlı AI panelinin kanıtları 9A kabulünde kayıtlıdır. [8E kabulü](ReviewEvidence/Stage8E/README.md) · [9A kabulü](ReviewEvidence/Stage9A/README.md)
 
 ## Aşama 8E · Bütünleşik kabul
 

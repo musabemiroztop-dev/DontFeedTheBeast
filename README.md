@@ -80,8 +80,10 @@ GitHub Actions .NET ve Python gait analiz testlerini çalıştırır; yerel Unit
 
 Katkılar PR ve commit geçmişinde ayrıntılı kayıtlıdır. Unity/C#, Blender ve Python kullanılmıştır. Karakterler proje kapsamında üretilmiştir. Ses ve müzik kaynakları: [SFX ve CC0 Foley kredileri](Docs/ReviewEvidence/Stage8C/Credits.md), [özgün müzik kredileri](Docs/ReviewEvidence/Stage8D/Credits.md). Kaynak kod için ayrıca genel bir açık kaynak lisansı ilan edilmiş değildir; kamuya açık erişim otomatik yeniden kullanım izni anlamına gelmez.
 
-## Geliştirme ve teslim
+## Geliştirmede yapay zekâ kullanımı
 
-[Güncel durum](Docs/RELEASE_STATUS.md) · [Ortak sıra](Docs/SHARED_TASK_QUEUE.md) · [Geliştirme günlüğü](Docs/DEVELOPMENT_LOG.md) · [Ekip protokolü](Docs/TEAM_WORKFLOW.md) · [Ders GDD](Docs/Dont_Feed_The_Beast_BLM0364_Ders_Projesi_GDD_v1_0.md)
+Ekip, geliştirme ve doğrulama çalışmalarında Codex desteğinden yararlandı. Lokmacı’nın saldırı seçimi ve öğrenmesi yukarıda açıklanan oyun içi C# Q-Learning sistemiyle çalışır.
 
-LinkedIn ekip paylaşımı ve bireysel Ekampüs teslimleri bekliyor.
+## Proje belgeleri ve ekip paylaşımı
+
+[Ders GDD](Docs/Dont_Feed_The_Beast_BLM0364_Ders_Projesi_GDD_v1_0.md) · [Teknik kabul ve dağıtım](Docs/RELEASE_STATUS.md) · [Teknik geliştirme geçmişi](Docs/DEVELOPMENT_LOG.md) · [LinkedIn ekip paylaşımı](https://lnkd.in/p/gR_8HkBD)
